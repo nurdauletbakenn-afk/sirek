@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сирек</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<meta name="theme-color" content="#ffd400">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Сирек">
+<meta name="description" content="Қазақша достармен ойнайтын party ойын: тақырып бойынша жауап жазасың, ал достарың ойламаған жауап көп ұпай әкеледі. Кодпен кіретін онлайн бөлме және бір телефонды кезекпен беретін режим бар. Сары түсті, қара жиекті батыл карточкалар мен қазақ оюы. Крыллион, Jackbox сияқты сөз викторинасы.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--y:#ffd400;--r:#ff3b2f;--b:#1f5bff;--bg:light-dark(#ffd400,#121212);--paper:light-dark(#ffffff,#1d1d1d);--ink:light-dark(#111111,#f4f4f4);--edge:light-dark(#111111,#f4f4f4);--mute:light-dark(#555,#b3b3b3);--soft:light-dark(#fff3a8,#2a2a2a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3,.disp{font-family:Montserrat,system-ui,sans-serif;font-weight:900;line-height:1.02;margin:0;letter-spacing:-.02em}
+button,input{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;border:3px solid var(--edge);border-radius:16px;min-height:48px;padding:10px 20px;font-family:Montserrat,sans-serif;font-weight:800;background:var(--paper);box-shadow:4px 4px 0 var(--edge);transition:transform .08s,box-shadow .08s}
+button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--edge)}
+button:disabled{opacity:.45;cursor:default}
+button.go{background:var(--r);color:#fff}
+button.blue{background:var(--b);color:#fff}
+input{min-height:54px;border:3px solid var(--edge);border-radius:16px;background:var(--paper);padding:0 16px;font-weight:800;width:100%}
+:focus-visible{outline:4px solid var(--b);outline-offset:3px}
+.card{background:var(--paper);border:3px solid var(--edge);border-radius:24px;box-shadow:6px 6px 0 var(--edge);padding:22px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.hide{display:none!important}
+.mute{color:var(--mute)}
+.orn{height:34px;background:var(--edge);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 34'%3E%3Cpath d='M34 30V20c0-8-6-12-12-12S10 12 10 18s5 8 8 8 5-3 5-6-2-4-4-4M34 20c0-8 6-12 12-12s12 4 12 10-5 8-8 8-5-3-5-6 2-4 4-4M0 31h68' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/68px 34px repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 34'%3E%3Cpath d='M34 30V20c0-8-6-12-12-12S10 12 10 18s5 8 8 8 5-3 5-6-2-4-4-4M34 20c0-8 6-12 12-12s12 4 12 10-5 8-8 8-5-3-5-6 2-4 4-4M0 31h68' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/68px 34px repeat-x}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
+.logo{font-size:28px;border:0;box-shadow:none;background:none;padding:0;min-height:44px;font-weight:900}
+.logo span{color:var(--r)}
+.status{font-weight:800;font-size:14px;display:flex;gap:8px;align-items:center}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--mute)}.dot.on{background:#18b45b}
+.nav{min-height:40px;padding:6px 12px;font-size:14px;box-shadow:3px 3px 0 var(--edge);border-radius:12px;position:relative}
+.nav i{position:absolute;top:-7px;right:-7px;width:16px;height:16px;border-radius:50%;background:var(--r);border:2px solid var(--edge)}
+@media(max-width:520px){.status{display:none}.logo{font-size:24px}}
+.mini{min-height:36px;padding:4px 12px;font-size:13px;box-shadow:3px 3px 0 var(--edge);border-radius:12px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;width:min(460px,calc(100% - 24px));display:flex;gap:10px;align-items:center;background:var(--paper);border:3px solid var(--edge);border-radius:18px;box-shadow:5px 5px 0 var(--edge);padding:12px 14px;font-weight:800}
+.toast span{flex:1}
+.sheet{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto;padding-bottom:40px}
+.sheet .top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:16px}
+.sheet h2{font-size:clamp(32px,6vw,48px)}
+.sheet .card{margin-bottom:18px}
+.frow{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:2px solid var(--soft)}
+.frow:first-child{border-top:0}
+.frow b{flex:1;font-family:Montserrat,sans-serif}
+.frow small{color:var(--mute);font-weight:700;margin-left:6px}
+.rrow{border:3px solid var(--edge);border-radius:16px;background:var(--paper);padding:10px 14px;margin:10px 0;cursor:pointer}
+.rrow.me{background:var(--ink);color:var(--paper)}
+.rrow .h{display:flex;align-items:center;gap:12px;font-weight:800}
+.rrow .n{font-family:Montserrat,sans-serif;font-weight:900;font-size:20px;min-width:1.6em}
+.rrow .h .nm{flex:1}
+.rrow .h .w{font-family:Montserrat,sans-serif;font-weight:900}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.stats div{border:2px solid currentColor;border-radius:12px;padding:6px 8px;text-align:center;font-size:12px;font-weight:800}
+.stats b{display:block;font-family:Montserrat,sans-serif;font-size:22px}
+.inv{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
+.inv button{min-height:36px;padding:4px 12px;font-size:14px;box-shadow:3px 3px 0 var(--edge);border-radius:999px}
+.inv button.ok{background:var(--ink);color:var(--paper)}
+</style>
+<div class="wrap bar"><button class="logo" id="home">Сирек<span>.</span></button><div style="display:flex;gap:10px;align-items:center"><div class="status" id="status"></div><button class="nav" id="nFriends">Достар<i id="frBadge" class="hide"></i></button><button class="nav" id="nRank">Рейтинг</button></div></div>
+
+<!-- HOME -->
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:center;padding-block:12px 36px}
+.hero h1{font-size:clamp(40px,7vw,76px)}
+.hero h1 em{font-style:normal;background:var(--r);color:#fff;padding:0 .12em;border-radius:12px;display:inline-block;transform:rotate(-2deg)}
+.hero p{font-size:19px;margin:18px 0 22px;max-width:30em;font-weight:700}
+.namebox{max-width:420px}
+.namebox label{font-weight:800;font-size:14px;display:block;margin-bottom:6px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.acts button{font-size:17px}
+.stage{position:relative;min-height:390px}
+.ans{position:absolute;width:min(300px,80%);padding:16px 18px;font-weight:800;font-size:20px;font-family:Montserrat,sans-serif}
+.ans small{display:block;font-family:Nunito,sans-serif;font-size:14px;color:var(--mute);font-weight:700;margin-top:4px}
+.ans .pt{position:absolute;right:14px;top:14px;font-size:18px}
+.ans:nth-child(1){left:2%;top:10px;transform:rotate(-4deg)}
+.ans:nth-child(2){right:0;top:120px;transform:rotate(3deg)}
+.ans:nth-child(3){left:8%;top:240px;transform:rotate(-1deg);background:var(--r);color:#fff}
+.ans:nth-child(3) small{color:#ffe1de}
+.stamp{position:absolute;right:6%;top:250px;font-family:Montserrat,sans-serif;font-weight:900;font-size:22px;border:4px solid var(--edge);background:var(--y);color:#111;padding:6px 12px;border-radius:12px;transform:rotate(9deg);box-shadow:4px 4px 0 var(--edge)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding-block:28px 40px}
+.steps b{font-family:Montserrat,sans-serif;font-size:44px;font-weight:900;color:var(--r);display:block;line-height:1}
+.steps h3{font-size:22px;margin:8px 0 6px}
+.steps p{margin:0;font-weight:700}
+@media(max-width:780px){.hero{grid-template-columns:1fr}.stage{min-height:330px}.ans{font-size:17px}.ans:nth-child(2){top:105px}.ans:nth-child(3){top:205px}.stamp{top:210px}.steps{grid-template-columns:1fr}}
+</style>
+<main id="sHome">
+  <section class="wrap hero">
+    <div>
+      <h1>Достарың <em>ойламайтынды</em> айт.</h1>
+      <p>Тақырып шығады — бәрің бір уақытта жауап жазасыңдар. Сен айтқанды басқалар айтпаса, ұпай сенікі. Қазақтың тарихы, тілі, табиғаты, дәстүрі — 42 тақырып.</p>
+      <div class="namebox"><label for="myName">Атың</label><input id="myName" maxlength="14" placeholder="Мысалы, Айгерім"></div>
+      <div class="acts">
+        <button class="go" id="bCreate">Бөлме ашу</button>
+        <button id="bJoin">Кодпен кіру</button>
+        <button class="blue" id="bLocal">Бір телефонда</button>
+      </div>
+      <form id="joinForm" class="acts hide" autocomplete="off"><input id="joinCode" maxlength="4" inputmode="numeric" pattern="[0-9]*" placeholder="4 цифр" style="max-width:200px;letter-spacing:.3em"><button class="go">Кіру</button></form>
+      <p class="mute" id="homeMsg" style="font-size:15px;margin-top:12px"></p>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="ans card">Бешбармақ<small>Айгерім, Дәурен, Алия, Ерлан</small><span class="pt">+1</span></div>
+      <div class="ans card">Қаспақ<small>Дәурен, Алия</small><span class="pt">+3</span></div>
+      <div class="ans card">Ежігей<small>Ерлан</small><span class="pt">+4</span></div>
+      <div class="stamp">ТЕК СЕН!</div>
+    </div>
+  </section>
+  <div class="orn"></div>
+  <section class="wrap steps">
+    <div><b>1</b><h3>Жина</h3><p>Бөлме аш та, кодты достарыңа айт. Немесе бір телефонды кезекпен ұстатып ойна.</p></div>
+    <div><b>2</b><h3>Жаз</h3><p>Берілген уақытта тақырыпқа сай есіңе түскеннің бәрін жаз. Біреуі де бірдей болмаса — жақсы.</p></div>
+    <div><b>3</b><h3>Салыстыр</h3><p>Сирек жауап көп ұпай береді, ал оны достарыңның ешқайсысы жазбаса, тағы +2 бонус. Тізімде жоқ жауапты дауыспен шешесіңдер.</p></div>
+  </section>
+</main>
+
+<!-- LOBBY -->
+<style>
+.lobby{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding-block:16px 48px;align-items:start}
+.code{font-family:Montserrat,sans-serif;font-weight:900;font-size:clamp(64px,12vw,120px);letter-spacing:.08em;line-height:1;margin:6px 0}
+.lbl{font-weight:800;font-size:14px;text-transform:none}
+.pls{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.pl{border:3px solid var(--edge);border-radius:999px;padding:8px 16px;font-weight:800;background:var(--soft)}
+.pl.me{background:var(--r);color:#fff}
+.seg{display:flex;gap:8px;margin:8px 0 18px}
+.seg button{flex:1;box-shadow:3px 3px 0 var(--edge)}
+.seg button.on{background:var(--ink);color:var(--paper)}
+.step{display:flex;align-items:center;gap:14px;margin:8px 0 18px}
+.step b{font-family:Montserrat,sans-serif;font-size:34px;min-width:2ch;text-align:center}
+.step button{width:56px;font-size:26px;padding:0}
+.tog{display:flex;gap:10px;align-items:center;font-weight:800;margin:0 0 18px;cursor:pointer}
+.tog input{width:24px;height:24px;min-height:0;accent-color:var(--r)}
+@media(max-width:780px){.lobby{grid-template-columns:1fr}}
+</style>
+<main id="sLobby" class="hide"><div class="wrap lobby">
+  <div class="card">
+    <div class="lbl">Бөлме коды — достарыңа айт</div>
+    <div class="code" id="lCode"></div>
+    <p class="mute" style="margin:0">Олар осы сайтты ашып, «Кодпен кіру» батырмасын басады.</p>
+  </div>
+  <div class="card">
+    <div class="lbl">Ойыншылар · <span id="lCount"></span></div>
+    <div class="pls" id="lPlayers"></div>
+    <div class="lbl">Досты шақыру</div>
+    <div class="inv" id="lInv"></div>
+    <div id="lHost">
+      <div class="lbl">Раунд саны</div>
+      <div class="step" id="lR"><button data-d="-1" aria-label="Азайту">−</button><b>5</b><button data-d="1" aria-label="Көбейту">+</button></div>
+      <div class="lbl">Раундтағы уақыт, секунд</div>
+      <div class="seg" id="lSec"><button data-n="30">30</button><button data-n="45" class="on">45</button><button data-n="60">60</button><button data-n="90">90</button></div>
+      <label class="tog"><input type="checkbox" id="lCnt" checked> Ойын кезінде басқалардың жауап санын көрсету</label>
+      <button class="go" id="lStart" style="width:100%;font-size:19px">Бастау</button>
+      <p class="mute" id="lHint" style="font-size:14px"></p>
+    </div>
+    <p id="lWait" class="hide" style="font-weight:800">Жүргізуші ойынды бастағанша күте тұр…</p>
+  </div>
+</div></main>
+
+<!-- PASS (local) -->
+<style>
+.pass{min-height:70vh;display:grid;place-items:center;text-align:center;padding-block:24px}
+.pass h2{font-size:clamp(40px,8vw,72px);margin:10px 0 22px}
+</style>
+<main id="sPass" class="hide"><div class="wrap pass"><div>
+  <div class="lbl" id="pRound"></div>
+  <h2>Телефонды <span id="pName" style="color:var(--r)"></span> ұстасын</h2>
+  <p style="font-weight:700;margin:-8px 0 22px">Басқалар қарамасын!</p>
+  <button class="go" id="pReady" style="font-size:20px;padding:14px 34px">Дайынмын</button>
+</div></div></main>
+
+<!-- PLAY -->
+<style>
+.play{padding-block:12px 48px}
+.play .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.play .top>div:first-child{flex:1}
+.theme{font-size:clamp(32px,6vw,60px);margin-top:6px;max-width:16em}
+.clock{font-family:Montserrat,sans-serif;font-weight:900;font-size:56px;line-height:1}
+.clock.low{color:var(--r);animation:pulse .5s infinite alternate}
+@keyframes pulse{to{transform:scale(1.08)}}
+.tbar{height:16px;border:3px solid var(--edge);border-radius:10px;background:var(--paper);margin:16px 0 18px;overflow:hidden}
+.tbar i{display:block;height:100%;background:var(--r);width:100%}
+.inrow{display:flex;gap:10px}
+.inrow input{font-size:22px;min-height:64px}
+.inrow button{font-size:18px}
+.msg{min-height:28px;margin:10px 2px;font-weight:800}
+.msg.bad{color:var(--r)}
+.shake{animation:shk .35s}
+@keyframes shk{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.mine{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.chip{border:3px solid var(--edge);border-radius:14px;padding:6px 14px;font-weight:800;background:var(--paper);animation:pop .25s}
+@keyframes pop{from{transform:scale(.5) rotate(-6deg);opacity:0}}
+.live{display:flex;flex-wrap:wrap;gap:6px;margin:-6px 0 14px;font-size:13px;font-weight:800}
+.live span{background:var(--paper);border:2px solid var(--edge);border-radius:999px;padding:1px 10px}
+.live span.me{background:var(--ink);color:var(--paper)}
+.live b{font-family:Montserrat,sans-serif;margin-left:4px}
+</style>
+<main id="sPlay" class="hide"><div class="wrap play">
+  <div class="top"><div><div class="lbl" id="gRound"></div><h2 class="theme" id="gTheme"></h2></div><div style="text-align:right"><div class="clock" id="gClock">45</div><button class="mini hide" id="gSkip">Раундты аяқтау</button></div></div>
+  <div class="tbar"><i id="gBar"></i></div>
+  <div class="live" id="gLive"></div>
+  <form class="inrow" id="gForm" autocomplete="off"><input id="gIn" placeholder="Жаз да, Enter бас" enterkeyhint="enter" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><button class="go">Айту</button></form>
+  <div class="msg" id="gMsg"></div>
+  <div class="lbl" id="gMineL"></div>
+  <div class="mine" id="gMine"></div>
+  <p id="gDone" class="hide" style="font-weight:800;font-size:20px">Уақыт бітті! Нәтиже есептелуде…</p>
+</div></main>
+
+<!-- RESULTS -->
+<style>
+.res{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;padding-block:12px 48px;align-items:start}
+.res h2{font-size:clamp(30px,5vw,48px);margin:4px 0 16px}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;border:3px solid var(--edge);border-radius:16px;padding:10px 14px;background:var(--paper)}
+.row b{font-family:Montserrat,sans-serif;font-size:18px}
+.row .who{grid-column:1;font-size:14px;color:var(--mute);font-weight:700}
+.row .p{grid-row:1/3;grid-column:2;font-family:Montserrat,sans-serif;font-weight:900;font-size:22px}
+.row.uniq{background:var(--r);color:#fff;transform:rotate(-.6deg)}
+.row.uniq .who{color:#ffe1de}
+.row.uniq .who::before{content:'ТЕК ';font-weight:900;color:#fff}
+.row .tag{display:inline-block;font-size:12px;font-weight:900;border:2px solid currentColor;border-radius:8px;padding:0 6px;margin-left:8px;vertical-align:middle}
+.row.no{opacity:.55}.row.no b{text-decoration:line-through}
+.chip.q{border-style:dashed;background:var(--soft)}
+.fact{background:var(--b);color:#fff;border:3px solid var(--edge);border-radius:20px;padding:16px 18px;font-weight:700;margin-top:18px;box-shadow:5px 5px 0 var(--edge)}
+.fact b{display:block;font-family:Montserrat,sans-serif;font-size:14px;opacity:.85}
+.board h3{font-size:24px;margin-bottom:12px}
+.brow{display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr) 3em;gap:10px;align-items:center;margin:10px 0;font-weight:800}
+.brow div{height:22px;border:3px solid var(--edge);border-radius:8px;background:var(--soft);overflow:hidden}
+.brow div i{display:block;height:100%;background:var(--y);transition:width .8s}
+.brow .g{font-size:13px;color:var(--r);font-weight:900}
+.brow span:last-child{text-align:right;font-family:Montserrat,sans-serif}
+@media(max-width:780px){.res{grid-template-columns:1fr}}
+</style>
+<main id="sRes" class="hide"><div class="wrap res">
+  <div><div class="lbl" id="rRound"></div><h2 id="rTheme"></h2><div class="rows" id="rRows"></div>
+    <div class="fact"><b>Білесің бе?</b><span id="rFact"></span></div></div>
+  <div class="card board"><h3>Ұпай кестесі</h3><div id="rBoard"></div>
+    <button class="go" id="rNext" style="width:100%;margin-top:16px;font-size:18px">Келесі раунд</button>
+    <p class="mute hide" id="rWait" style="font-weight:800">Жүргізуші келесі раундты ашады…</p></div>
+</div></main>
+
+<!-- VOTE -->
+<style>
+.vote{padding-block:12px 48px;max-width:760px}
+.vote h2{font-size:clamp(30px,5vw,46px);margin:4px 0 6px}
+.vrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;border:3px solid var(--edge);border-radius:16px;padding:10px 14px;background:var(--paper);margin:10px 0}
+.vrow b{font-family:Montserrat,sans-serif;font-size:19px}
+.vrow small{grid-column:1;color:var(--mute);font-weight:700}
+.vrow .vb{grid-row:1/3;grid-column:2;display:flex;gap:8px}
+.vrow .vb button{width:56px;font-size:22px;padding:0}
+.vrow .vb button.on.y{background:#18b45b;color:#fff}.vrow .vb button.on.n{background:var(--r);color:#fff}
+</style>
+<main id="sVote" class="hide"><div class="wrap vote">
+  <div class="lbl" id="vRound"></div>
+  <h2>Дауыс беру</h2>
+  <p style="font-weight:700;margin:0 0 6px" id="vHint">Бұл жауаптар тізімде жоқ. Тақырыпқа сай ма? ✓ немесе ✗ басыңдар.</p>
+  <div class="tbar" id="vBarW"><i id="vBar"></i></div>
+  <div id="vList"></div>
+  <button class="mini hide" id="vSkip" style="margin-top:8px">Дауысты аяқтау</button>
+  <button class="go" id="vDone" style="width:100%;font-size:19px;margin-top:10px">Дайын</button>
+  <p class="mute hide" id="vWait" style="font-weight:800">Дауысың жіберілді. Басқаларды күтеміз…</p>
+</div></main>
+
+<!-- END -->
+<style>
+.end{padding-block:12px 48px;text-align:center}
+.end h2{font-size:clamp(40px,8vw,80px);margin:8px 0}
+.pod{display:flex;justify-content:center;align-items:flex-end;gap:12px;margin:28px auto 22px;max-width:560px}
+.pod div{flex:1;border:3px solid var(--edge);border-radius:18px 18px 0 0;background:var(--paper);box-shadow:5px 5px 0 var(--edge);padding:12px 6px;font-weight:800;display:flex;flex-direction:column;justify-content:flex-start;gap:4px}
+.pod div b{font-family:Montserrat,sans-serif;font-size:34px;font-weight:900}
+.pod .p1{height:220px;background:var(--r);color:#fff}.pod .p2{height:160px}.pod .p3{height:120px}
+.endlist{max-width:560px;margin:0 auto;text-align:left}
+</style>
+<main id="sEnd" class="hide"><div class="wrap end">
+  <div class="lbl">Ойын аяқталды</div>
+  <h2><span id="eWin" style="color:var(--r)"></span> жеңді!</h2>
+  <div class="pod" id="ePod"></div>
+  <div class="endlist" id="eRest"></div>
+  <div class="acts" style="justify-content:center"><button class="go" id="eAgain">Тағы ойнау</button><button id="eHome">Басты бетке</button></div>
+</div></main>
+
+<!-- FRIENDS -->
+<div id="sFriends" class="sheet hide"><div class="wrap" style="max-width:640px">
+  <div class="top"><h2>Достар</h2><button class="mini" data-close>Жабу</button></div>
+  <div class="card"><div class="lbl">Сенің дос кодың</div><div class="code" id="fMy" style="font-size:56px"></div>
+    <p class="mute" style="margin:0 0 12px">Осы кодты досыңа жібер, ол сені қосады.</p><button class="mini" id="fCopy">Көшіру</button></div>
+  <form class="card" id="fAdd" autocomplete="off"><div class="lbl">Дос қосу</div>
+    <div class="inrow" style="margin-top:8px"><input id="fCode" inputmode="numeric" maxlength="7" placeholder="Досыңның коды"><button class="go">Қосу</button></div>
+    <p class="msg" id="fMsg" style="margin-bottom:0"></p></form>
+  <div class="card" id="fReqC"><div class="lbl">Сұраныстар</div><div id="fReq"></div></div>
+  <div class="card"><div class="lbl">Достар тізімі</div><div id="fList"></div></div>
+</div></div>
+
+<!-- RANK -->
+<div id="sRank" class="sheet hide"><div class="wrap" style="max-width:640px">
+  <div class="top"><h2>Рейтинг</h2><button class="mini" data-close>Жабу</button></div>
+  <div class="seg" id="rkSeg"><button data-n="1" class="on">Осы апта</button><button data-n="0">Барлық уақыт</button></div>
+  <p class="mute" style="font-weight:700;margin:0">Сен қатысқан онлайн ойындар бойынша. Ойыншыны бассаң, толық статистикасы ашылады.</p>
+  <div id="rkList"></div>
+</div></div>
+<div id="toast" class="toast hide"></div>
+
+<!-- LOCAL SETUP -->
+<style>
+.setup{max-width:560px;padding-block:12px 48px}
+.setup h2{font-size:44px;margin-bottom:8px}
+.prow{display:flex;gap:8px;margin:10px 0}
+.prow button{width:54px;padding:0}
+</style>
+<main id="sSetup" class="hide"><div class="wrap setup">
+  <h2>Бір телефонда</h2>
+  <p style="font-weight:700">Әр раундта телефонды кезекпен ұстатасыңдар: әркім жасырын жазады, соңында бәрін салыстырамыз.</p>
+  <div id="sList"></div>
+  <div class="lbl" style="margin-top:14px">Раунд саны</div>
+  <div class="step" id="sR"><button data-d="-1" aria-label="Азайту">−</button><b>5</b><button data-d="1" aria-label="Көбейту">+</button></div>
+  <div class="lbl">Раундтағы уақыт, секунд</div>
+  <div class="seg" id="sSec"><button data-n="30">30</button><button data-n="45" class="on">45</button><button data-n="60">60</button><button data-n="90">90</button></div>
+  <div class="acts"><button id="sAdd">+ Ойыншы</button><button class="go" id="sGo">Бастау</button></div>
+</div></main>
+
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script>
+{
+const T=[
+{t:'Қазақстан облыстары',f:'2022 жылы үш жаңа облыс құрылды: Абай, Жетісу және Ұлытау. Қазір елде 17 облыс бар.',
+c:'Алматы облысы|Алматы;Қарағанды;Ақмола;Шығыс Қазақстан|ШҚО;Түркістан',
+m:'Ақтөбе;Атырау;Батыс Қазақстан|БҚО;Жамбыл;Қостанай;Павлодар;Солтүстік Қазақстан|СҚО;Маңғыстау;Қызылорда',
+r:'Абай;Жетісу;Ұлытау'},
+{t:'Қазақстан қалалары',f:'Елорда Алматыдан Ақмолаға 1997 жылы көшті, ал 1998 жылы қала Астана деп аталды.',
+c:'Астана|Нұр-Сұлтан|Ақмола|Целиноград;Алматы;Шымкент;Қарағанды',
+m:'Ақтөбе;Атырау;Ақтау;Павлодар;Өскемен|Усть-Каменогорск;Семей|Семипалатинск;Тараз;Қостанай;Қызылорда;Орал|Уральск;Петропавл|Петропавловск;Көкшетау;Түркістан;Талдықорған;Жезқазған;Қонаев|Қапшағай;Екібастұз;Теміртау;Балқаш;Жаңаөзен;Рудный',
+r:'Кентау;Сәтбаев;Риддер|Лениногорск;Арқалық;Степногорск;Байқоңыр;Жаркент;Ақсу;Шу;Сарыағаш;Құлсары;Лисаков|Лисаковск;Шахтинск;Аягөз;Зайсан;Арал|Аральск;Ембі|Эмба;Есік|Есик;Талғар;Қаскелең|Каскелен;Щучинск|Щучье;Сарань;Абай;Приозерск;Қаражал;Қандыағаш;Шалқар;Хромтау;Алға;Атбасар;Есіл|Есиль;Макинск;Степняк;Ерейментау;Ақкөл|Акколь;Жітіқара|Житикара;Тобыл|Тобол;Форт-Шевченко|Форт Шевченко;Арыс|Арысь;Шардара;Ленгер;Жетісай;Қазалы|Казалинск;Жаңатас;Қаратау;Үштөбе;Текелі;Сарқант|Саркан;Үшарал|Ушарал;Шар|Чарск;Серебрянск;Шемонайха;Курчатов;Алтай|Зыряновск;Қарқаралы|Каркаралинск;Ақсай;Тайынша;Булаев|Булаево;Мамлют|Мамлютка;Сергеевка;Державинск;Темір|Темир;Жем'},
+{t:'Ұлттық тағамдар мен сусындар',f:'Бешбармақтың қазақтың өзіндегі атауы — жай ғана «ет» немесе «қазақша ет». Табақты сыйлы қонаққа мүшесіне қарай тартады.',
+c:'бешбармақ|ет|қазақша ет;бауырсақ;қымыз;қазы;құрт;шұбат;айран',
+m:'қарта;жал;жая;шұжық;ірімшік;талқан;жент;қуырдақ;сорпа;наурыз көже|көже;шелпек;таба нан;сүзбе;қаймақ;сары май;палау;сірне;шай|шәй',
+r:'сүр ет;ежігей;уыз;қаспақ;малта;бал қаймақ|балқаймақ;сүт көже;қарын май;құйрық-бауыр|құйрық бауыр;қымыран;кеспе;тоқаш;күлше;қақ;көмбе|көмбе нан;шалап'},
+{t:'Ұлттық музыкалық аспаптар',f:'Қобызды аңыз бойынша Қорқыт ата жасаған. Ол — қазақтың ең көне аспаптарының бірі.',
+c:'домбыра;қобыз;сыбызғы',
+m:'жетіген;шаңқобыз|шаң қобыз;сазсырнай;дауылпаз;асатаяқ;сырнай;дабыл;керней',
+r:'шертер;адырна;кепшік;үскірік;нар қобыз;қыл қобыз|қылқобыз;тұяқтас;шыңдауыл;мүйіз сырнай'},
+{t:'Ұлттық ойындар',f:'Тоғызқұмалақ — 162 құмалақпен ойналатын логикалық ойын. Оның халықаралық федерациясы бар.',
+c:'көкпар;асық ату|асық;тоғызқұмалақ|тоғыз құмалақ;қазақ күресі|күрес|қазақша күрес;бәйге;қыз қуу',
+m:'аударыспақ;теңге алу;алтыбақан;ақсүйек;бес тас;арқан тартыс;садақ ату;жамбы ату;хан талапай;саятшылық|құсбегілік',
+r:'сақина салмақ;ләңгі;соқыр теке;ақ серек көк серек;орамал тастау|түйілген орамал;жаяу жарыс;күміс алу;тымпи;жорға жарыс;аламан бәйге'},
+{t:'Қазақ хандары',f:'Қазақ хандығын 1465 жылы Керей мен Жәнібек сұлтандар құрды. 2015 жылы хандықтың 550 жылдығы тойланды.',
+c:'Абылай;Керей;Жәнібек;Кенесары;Тәуке',
+m:'Қасым;Хақназар;Есім;Тәуекел;Әбілқайыр;Жәңгір;Бөкей',
+r:'Бұрындық;Тахир;Мамаш;Бұйдаш;Шығай;Тұрсын;Әбілмәмбет;Қайып;Болат;Уәли;Сәмеке;Нұралы'},
+{t:'Батырлар',f:'Бауыржан Момышұлының соғыс тәсілдері туралы кітаптар шетелдегі әскери оқу орындарында да оқылған.',
+c:'Қабанбай;Бөгенбай;Наурызбай;Райымбек;Бауыржан Момышұлы|Момышұлы|Бауыржан',
+m:'Исатай|Исатай Тайманұлы;Махамбет;Шақшақ Жәнібек;Малайсары;Олжабай;Қарасай;Ағынтай;Әлия Молдағұлова|Әлия|Молдағұлова;Мәншүк Мәметова|Мәншүк|Мәметова;Сырым Датұлы|Сырым;Есет',
+r:'Жасыбай;Баян;Рақымжан Қошқарбаев|Қошқарбаев|Рақымжан;Талғат Бигелдинов|Бигелдинов;Сағадат Нұрмағамбетов|Нұрмағамбетов;Сұраншы;Амангелді Иманов|Амангелді|Иманов;Тайлақ'},
+{t:'Ақындар мен жазушылар',f:'Абайдың 45 қара сөзі — қазақ әдебиетіндегі философиялық прозаның шыңы.',
+c:'Абай|Абай Құнанбайұлы|Абай Құнанбаев|Құнанбаев|Құнанбайұлы;Мұхтар Әуезов|Әуезов|Ауэзов;Мұқағали Мақатаев|Мұқағали|Мақатаев;Жамбыл|Жамбыл Жабаев;Шәкәрім|Шәкәрім Құдайбердіұлы',
+m:'Ілияс Есенберлин|Есенберлин;Сәбит Мұқанов|Мұқанов;Ғабит Мүсірепов|Мүсірепов;Мағжан Жұмабаев|Мағжан|Жұмабаев;Ахмет Байтұрсынұлы|Байтұрсынұлы|Байтұрсынов;Міржақып Дулатұлы|Дулатұлы|Дулатов;Сұлтанмахмұт Торайғыров|Торайғыров;Ыбырай Алтынсарин|Алтынсарин|Ыбырай;Сәкен Сейфуллин|Сейфуллин|Сәкен;Бейімбет Майлин|Майлин;Ілияс Жансүгіров|Жансүгіров;Олжас Сүлейменов|Сүлейменов|Олжас;Қадыр Мырза Әли|Қадыр;Махамбет Өтемісұлы|Махамбет;Тұманбай Молдағалиев|Тұманбай;Фариза Оңғарсынова|Фариза;Мұхтар Шаханов|Шаханов',
+r:'Төлеген Айбергенов|Айбергенов;Жұбан Молдағалиев|Жұбан;Әбіш Кекілбаев|Кекілбаев;Оралхан Бөкей|Оралхан;Тахауи Ахтанов|Ахтанов;Әбдіжәміл Нұрпейісов|Нұрпейісов;Шерхан Мұртаза|Мұртаза;Дулат Исабеков|Исабеков;Қасым Аманжолов|Аманжолов;Асан қайғы;Бұқар жырау|Бұқар;Дулат Бабатайұлы;Шортанбай;Мұрат Мөңкеұлы;Ақан сері|Ақан;Біржан сал|Біржан;Жүсіпбек Аймауытов|Аймауытов;Сара Тастанбекқызы'},
+{t:'Күйшілер мен композиторлар',f:'Құрманғазының «Адай» күйі — ең танымал қазақ күйлерінің бірі. Ал Дина Нұрпейісова — тұңғыш әйел күйші-композиторлардың бірі.',
+c:'Құрманғазы;Дина Нұрпейісова|Дина|Нұрпейісова;Шәмші Қалдаяқов|Шәмші|Қалдаяқов;Нұрғиса Тілендиев|Нұрғиса|Тілендиев',
+m:'Тәттімбет;Қазанғап;Дәулеткерей;Сейтек;Ахмет Жұбанов|Жұбанов;Мұқан Төлебаев|Төлебаев;Ғазиза Жұбанова|Ғазиза;Сүгір;Ықылас;Тоқа',
+r:'Байжігіт;Қожеке;Абыл;Есір;Мамен;Қорқыт|Қорқыт ата;Бақытжан Байқадамов|Байқадамов;Латиф Хамиди|Хамиди;Евгений Брусиловский|Брусиловский;Сыдық Мұхамеджанов;Ескендір Хасанғалиев|Ескендір;Ілия Жақанов|Жақанов'},
+{t:'Өзендер',f:'Ертіс — Қазақстандағы ең ұзын өзен: жалпы ұзындығы 4248 км, Қытайдан басталып Обь өзеніне құяды.',
+c:'Ертіс|Иртыш;Іле;Сырдария;Жайық|Урал;Есіл',
+m:'Тобыл;Шу;Талас;Нұра;Қаратал;Ақсу;Лепсі;Сарысу;Торғай;Ырғыз;Ембі;Елек|Ілек;Шарын;Арыс;Бұқтырма',
+r:'Ойыл;Шілік;Түрген;Үлбі;Тентек;Келес;Бадам;Сағыз;Аягөз;Қара Ертіс;Өсек;Текес;Шідерті;Сілеті;Қорғас;Бөген;Үржар'},
+{t:'Көлдер мен теңіздер',f:'Балқаш — бір көлде екі түрлі су: батыс бөлігі тұщы, шығыс бөлігі тұзды.',
+c:'Балқаш;Каспий|Каспий теңізі;Арал|Арал теңізі;Алакөл;Бурабай',
+m:'Зайсан;Марқакөл;Көлсай;Қайыңды;Теңіз;Сасықкөл;Үлкен Алматы көлі|Үлкен Алматы;Қапшағай су қоймасы|Қапшағай;Шортан;Жасыбай',
+r:'Қорғалжын;Сілетітеңіз|Сілеті теңіз;Құсмұрын;Шалқар;Тұзкөл;Бұқтырма су қоймасы|Бұқтырма;Шардара су қоймасы|Шардара;Қамыстыбас;Сұлукөл'},
+{t:'Таулар мен шыңдар',f:'Хан Тәңірі (7010 м) — Қазақстандағы ең биік нүкте. Күн батарда шың қызғылт түске боялады.',
+c:'Алатау|Іле Алатауы;Хан Тәңірі|Хан Тенгри;Алтай;Қаратау;Ұлытау',
+m:'Тарбағатай;Жетісу Алатауы|Жоңғар Алатауы;Мұзтау|Белуха;Талғар;Көкшетау;Баянауыл;Қарқаралы;Мұғалжар;Ерейментау;Күнгей Алатауы;Талас Алатауы;Сауыр;Шыңғыстау',
+r:'Кетпен;Өгем;Қаржантау;Шолақ;Қазығұрт;Шу-Іле таулары|Шу Іле;Бесшоқы'},
+{t:'Қорықтар мен ұлттық парктер',f:'Ақсу-Жабағылы — Орталық Азиядағы ең көне қорық, ол 1926 жылы құрылған.',
+c:'Бурабай;Көлсай көлдері|Көлсай;Шарын;Ақсу-Жабағылы|Ақсу Жабағылы',
+m:'Алтынемел|Алтын Емел;Іле-Алатау|Іле Алатау;Қорғалжын;Наурызым;Барсакелмес;Баянауыл;Қарқаралы;Алматы қорығы;Марқакөл',
+r:'Батыс Алтай;Үстірт;Қаратау;Жоңғар-Алатау;Сайрам-Өгем|Сайрам Өгем;Бұйратау;Тарбағатай;Көкшетау;Катонқарағай|Қатонқарағай;Алакөл;Ертіс орманы;Алтын Дала;Ақжайық'},
+{t:'Киіз үйдің бөліктері',f:'Шаңырақ — отбасы мен ұрпақ сабақтастығының белгісі. Ол Қазақстан Елтаңбасының ортасында бейнеленген.',
+c:'шаңырақ;уық;кереге;есік',
+m:'түндік;туырлық;үзік;басқұр;бақан;киіз;іргелік;белдеу',
+r:'сықырлауық;бау;ши|шым ши;дөдеге;желбау|жел бау;босаға;табалдырық;маңдайша'},
+{t:'Ұлттық киім мен әшекей',f:'Сәукеле — қалыңдықтың салтанатты бас киімі. Ертеде асыл тастармен әшекейленген сәукеле бір үйір жылқыға бағаланған деседі.',
+c:'шапан;тақия;сәукеле;кимешек;тымақ;сырға;білезік;жүзік',
+m:'бөрік;қамзол;кебіс;мәсі;етік;белбеу;күпі;ішік;шекпен;жаулық;тон;алқа;шолпы;шашбау;сақина;тұмар|бойтұмар',
+r:'жарғақ шалбар|жарғақ;кәмшат бөрік;желек;қасаба;бешпент;өңіржиек;қапсырма;түйреуіш;кебенек'},
+{t:'Жылқыға қатысты атаулар',f:'Жылқы жасына қарай аталады: құлын, жабағы, тай, құнан, дөнен, бесті. Қазақта жылқының түсін білдіретін ондаған сөз бар.',
+c:'құлын;тай;айғыр;бие;ат;тұлпар',
+m:'жабағы;құнан;дөнен;бесті;байтал;арғымақ;жорға;сәйгүлік;торы;жирен;құла;кер;қасқа;ақбоз;күрең',
+r:'шабдар;баран;сұр ат;бурыл;ала;қарагер;үйір;ақта;шобыр'},
+{t:'Туыстық атаулар',f:'Қазақта «жеті ата» дәстүрі бар: әркім жеті атасын білуге тиіс, ал жеті атаға дейін туыстар некелеспейді.',
+c:'ата;әже;әке;шеше|ана;аға;апа;іні;қарындас;сіңлі;бауыр',
+m:'немере;шөбере;жиен;нағашы;құда;құдағи;жезде;жеңге;келін;күйеу бала|күйеу;бөле;балдыз;қайын ата;қайын ене|ене;қайын аға;абысын;бажа',
+r:'шөпшек;немене;туажат;жүрежат;жекжат;құдаша;қайын сіңлі;қайын іні|қайыні;нағашы ата;жамағайын;ағайын'},
+{t:'Салт-дәстүрлер мен жоралар',f:'Тұсаукесерде баланың аяғына байланған ала жіпті ең пысық, жүйрік адам кеседі — бала соған тартсын деп.',
+c:'тұсаукесер;бесікке салу|бесік той;шілдехана;беташар;сүндет той|сүндет;құдалық;қыз ұзату;шашу',
+m:'қырқынан шығару;тілашар;сырға салу;көрімдік;сүйінші;ерулік;қонақасы;байғазы;асар;ас беру;сәлем салу|сәлем беру;келін түсіру;бата;жылу жинау|жылу',
+r:'тоқым қағар;ат тергеу;қалың мал|қалыңмал;жасау;сарқыт;көрісу|көріс;жоқтау;киіт;соғым;бастаңғы;ұрын бару|ұрын;селт еткізер'},
+{t:'Ою-өрнек атаулары',f:'«Қошқар мүйіз» — ең көп тараған қазақ оюы. Ол молшылық пен береке белгісі саналады.',
+c:'қошқар мүйіз;түйе табан;құс қанат;сынық мүйіз',
+m:'қос мүйіз;сыңар мүйіз;ит құйрық;тұмарша;айшық;бота мойын;құс тұмсық;өркеш;жұлдыз',
+r:'арқар мүйіз;балдақ;қармақ;шырмауық;жүрек;қырық мүйіз'},
+{t:'Қазақстанның аңдары мен құстары',f:'Ақбөкен саны 2015 жылғы жаппай қырылудан кейін қайта өсіп, бүгінде миллионнан асты.',
+c:'ақбөкен|сайғақ;қасқыр;түлкі;бүркіт;қар барысы|ілбіс|барыс;аю;арқар',
+m:'құлан;қоян;марал|бұғы;тау ешкі|тау теке|теке;елік;борсық;қарсақ;сілеусін;қарақал;қабан;бұлан;тырна|ақ тырна;қоқиқаз;бірқазан;дуадақ;безгелдек;ителгі;лашын;ақсұңқар|сұңқар;үкі',
+r:'сабаншы|манул;қызыл қасқыр;жайран;тұран жолбарысы|жолбарыс;қарақұйрық;құндыз;сусар;күзен;ақкіс;жыланжегіш;қарақұс;бөдене;қырғауыл;құр;жорға дуадақ;құмай'},
+{t:'Ғұламалар, ойшылдар, ғарышкерлер',f:'Тоқтар Әубәкіров 1991 жылы ғарышқа ұшқан тұңғыш қазақ ғарышкері болды.',
+c:'Әл-Фараби|Фараби;Шоқан Уәлиханов|Шоқан|Уәлиханов;Қаныш Сәтбаев|Сәтбаев|Қаныш;Қожа Ахмет Ясауи|Ясауи;Тоқтар Әубәкіров|Әубәкіров|Тоқтар',
+m:'Ыбырай Алтынсарин|Алтынсарин;Әлихан Бөкейхан|Бөкейхан|Бөкейханов;Ахмет Байтұрсынұлы|Байтұрсынұлы;Мұхаммед Хайдар Дулати|Дулати;Жүсіп Баласағұн|Баласағұн;Талғат Мұсабаев|Мұсабаев;Айдын Айымбетов|Айымбетов;Әлкей Марғұлан|Марғұлан;Төле би|Төле;Қазыбек би|Қазыбек;Әйтеке би|Әйтеке',
+r:'Мұстафа Шоқай|Шоқай;Халел Досмұхамедұлы|Досмұхамедұлы;Санжар Асфендияров|Асфендияров;Мұхаммед Салық Бабажанов|Бабажанов;Жиренше шешен|Жиренше;Майқы би|Майқы;Ақжан Машани|Машани;Тұрар Рысқұлов|Рысқұлов;Темірбек Жүргенов|Жүргенов;Смағұл Сәдуақасов|Сәдуақасов'},
+{t:'Қазақстанның жер байлығы',f:'Қазақстан — 2009 жылдан бері әлемдегі ең ірі уран өндіруші ел.',
+c:'мұнай;газ|табиғи газ;көмір;уран;мыс;темір|темір кені;алтын',
+m:'мырыш;қорғасын;хром;марганец;күміс;боксит;вольфрам;тұз',
+r:'титан;бериллий;тантал;молибден;фосфорит;асбест;никель;кобальт;висмут'},
+{t:'Әншілер мен топтар',f:'Әміре Қашаубаев 1925 жылы Парижде өнер көрсетіп, қазақ әнін Еуропаға алғаш таныстырғандардың бірі болды.',
+c:'Димаш Құдайберген|Димаш|Құдайберген;Роза Рымбаева|Роза|Рымбаева;Батырхан Шөкенов|Батырхан|Шөкенов;Қайрат Нұртас|Қайрат|Нұртас;Ninety One|Найнти уан|91',
+m:'Мақпал Исабекова|Мақпал;Нұрлан Абдуллин;Мейрамбек Беспаев|Мейрамбек;Тоқтарәлі Таңжарықов|Тоқтарәлі;Ғалымжан Молданазар|Молданазар;Мұзарт;Дос-Мұқасан|Дос Мұқасан;Скриптонит;Jah Khalib|Джах Халиб;Ирина Кайратовна;Ерке Есмахан|Ерке;Бибігүл Төлегенова|Бибігүл;Ермек Серкебаев|Серкебаев;Imanbek|Иманбек;Raim & Artur|Raim|Раим|Раим и Артур;Ali Okapov|Али Окапов|Окапов;Мирас Жүгінісов|Мирас|Жүгінісов;Жанар Дугалова|Дугалова;Қарақат Әбілдина|Қарақат|Әбілдина;Қазыбек Құрайыш|Қазыбек|Құрайыш;Жазира Байырбекова|Жазира|Байырбекова;Ерболат Құдайберген|Ерболат;Динара Сұлтан;Төреғали Төреәлі|Төреғали;Айқын Төлепберген|Айқын|Төлепберген;Мадина Садуақасова|Садуақасова;A’Studio|A Studio|А студио|Астудио;Рахат Тұрлыханов|Тұрлыханов',
+r:'Күләш Байсейітова|Күләш|Байсейітова;Әміре Қашаубаев|Әміре|Қашаубаев;Жүсіпбек Елебеков|Елебеков;Ғарифолла Құрманғалиев|Құрманғалиев;Хамит Шангалиев|Шангалиев;Алтынай Жорабаева|Алтынай;Майра Ілиясова;Медеу Арынбаев;Кеш You|Кешью;Dequine|Декуин;Sadraddin|Садраддин;Нұрлан Өнербаев|Өнербаев;Бейбіт Қорған|Бейбит Корган;Жігер Ауыпбаев|Жігер|Ауыпбаев;Ерлан Көкеев|Көкеев;Нағима Есқалиева|Нағима|Есқалиева;Майра Мұхамедқызы|Мұхамедқызы;Ләйлә Сұлтанқызы|Ләйлә;V $ X V PRiNCE|VSXV Prince|Принц;M’Dee|MDee|Мди;Масло черного тмина|МЧТ;Жанар Айжанова|Айжанова;Сәкен Майғазиев|Майғазиев'},
+{t:'Қайрат Нұртастың әндері',f:'Қайрат Нұртас сахнаға 10 жасында Байқоңырда шыққан. 2013 жылы оның төрт альбомы бір мезгілде «Меломан» сатылымының үздіктер тізіміне кірді.',
+c:'Ол сен емес;Бара алмадым|Баралмадым қасыңа|Бара алмадым қасыңа;Қайда қайда|Қайда-қайда;Ауырмайды жүрек;Сені сүйем;Жаным',
+m:'Аңсайды жаным;Мазала;Жаңбыр төкті;Аэропорт;Шыда жүрек;Кешірейін;Өкініш;Жолықпадың ертерек;Маскүнем;Кім ойлаған',
+r:'Байка;My Universe|Моя вселенная;Отаным Қазақ елі|Отаным;Кешегі;Сен мені түсінбедің;Жүрегімді аяймын;Қызылорда'},
+{t:'Қазақстандық тиктокерлер',f:'Алматылық Алина Ким (Хома) — қазақстандық тиктокерлер арасында жазылушысы ең көп блогер, оның аккаунтында 50 миллионнан астам жазылушы бар.',
+c:'Хома|Хомяк|Алина Ким|homm9k;Kagiris Twins|Кагирис|Кагирис Твинс;Даша Дошик|Дошик|i am doshik;Kika Kim|Кика Ким',
+m:'Ерболат Жанабылов|Ерболат|Жанабылов;Adaliatta|Адалят Бакиева|Адалят;Raides|Райдес;Batyr White|Батыр Уайт;Гузи;Таир|Takatta|Таир Кали;Мона;Daqlet|Даклет;Zheka|Жека',
+r:'Санжар Жунусов|Санжар Жүнісов|Санжар|Жунусов!6;Rakhat Masaq|Рахат Масақ;mr keks|Мистер Кекс;Anastassia Kasper|Анастасия Каспер;Adam|Адам;Айша Байдильдаева|Aisha Bookpies;Мирлан Джусамбаев|physicsphenom;Diassa|Диасса;Даник|Danik;Римов|r1m0v;Anilokki|Анилокки'},
+{t:'Ninety One әндері',f:'Ninety One — Q-pop жанрын қалыптастырған алғашқы қазақ бойбенді. Олар 2015 жылы «Айыптама» синглымен шықты.',
+c:'Айыптама|Aiyptama;Қайтадан|Katyadan;Мұз|Mooz;Қалай қарайсың|Kalay Karaisyn;Баяу|Bayau;Мен емес|Men Emes',
+m:'Бәрі біледі|Bari Biled;Қиялман|Qiyalman;Табу|Taboo;Сұрақтар|Suraqtar;Жүрек|Jurek;Сеньорита|Senorita;E Yeah|И йе;Ескі таспа би|Yeski Taspa Bii;Ah Yah Mah|А я ма',
+r:'Darn|Дарн;Abuse|Абьюз;Drift|Дрифт;Сынбаймын|Synbaim|Сынбайм;Әпәрем ай|Aperem Ai;Біз|Biz;Why M|Уай м;Emoji|Эмоджи;All I Need;Су асты|Su Asty;Өрік|Orik;Бата|Bata;Ойнамақ|Oinamaqoo'},
+{t:'Қазақ топтары',f:'«Мұзарт» тобының репертуарында тек қазақша әндер бар, ал «Дос-Мұқасан» 1967 жылдан бері сахнада.',
+c:'Мұзарт|Музарт|МузАРТ;Ninety One|Найнти уан|91;Дос-Мұқасан|Дос Мұқасан;КешYou|Кешью|Кеш ю;Орда',
+m:'А Студио|A Studio|Астудио;Ұлытау|Ulytau;Роксонаки;Ирина Кайратовна;The Jigits|Джигитс|Жигитс;Ziruza|Зируза;Жігіттер|Жігіттер квартеті;Нұрлан мен Марат',
+r:'All Давай|Олл давай|Дискотека All Давай;101|Сто один;RinGo|Ринго;Mysterions|Мистерионс;Highway|Хайвей;Хассак|Hassak;Туран|Turan'},
+{t:'Миллиард жинаған қазақстандық фильмдер',f:'Қазақстан киносының прокат көшбасшысы — «Таптым-ау сені»: фильм 1,8 миллиард теңгеден астам жинады.',
+c:'Таптым-ау сені|Таптым ау сені;Дәстүр;Заманback|Заманбэк|Заман back;Брат или брак 3|Брат или брак;Бизнес по-казахски в Индии|Қазақша бизнес Үндістанда',
+m:'Ыстық ұя;Патруль|Патруль последний приказ;Молда;Қолыңнан келсе алып қаш;Qazaq alemi|Қазақ әлемі;Таптым-ау сені 2;Бизнес по-казахски в Турции|Қазақша бизнес Түркияда;Жездуха;Қазақша бизнес Бразилияда|Бизнес по-казахски в Бразилии',
+r:'Qaitadan|Қайтадан;Рэкетир 3|Рэкетир;Хотя бы в кино 2|Хотя бы в кино;Пейіш;Ауру;Жездуха Кореяда;Заманback 2|Заманбэк 2'},
+{t:'Salem Social Media сериалдары',f:'Salem social media 6 жылда 30-дан астам сериал шығарды. «Игрок» Лондондағы халықаралық веб-фестивальдің шорт-листіне өткен алғашқы қазақстандық веб-жоба болды.',
+c:'Сержан Братан|Serjan bratan;Игрок;Бажа;Аппақ келін|Әппақ келін;5:32|532|Пять тридцать два',
+m:'Черный двор|Қара аула;Sheker|Шекер;Няня;Mystan|Мыстан;Salem men Nurlan Koyanbayev|Нұрлан Қоянбаев|Салем мен Нурлан;Шеше;Qarga|Қарға',
+r:'МСБ;Suikimdi Stories|Сүйікімді;Алас;Зомбеты|Zомбеты;Алғашқы махаббат;Саке;Пракурор|Прокурор'},
+{t:'Қазнет сленгі мен тренд фразалар',f:'LiveDune сервисі 2024 жылғы 200 мыңнан астам пікірді талдағанда, «Базар жоқ» сленгтегі ең танымал фраза болып шықты.',
+c:'Базар жоқ;Құрсын;Қасқа;Бро;Жаным;Ойбай|Ойбай-ай',
+m:'Қуу;Жару;Шай қойыңдар|Чай поставьте|Шәй қой;Масқара;Сұмдық;Бәрекелді;Айналайын;Кереметсің|Керемет;Қойшы;Шын ба|Шынымен бе',
+r:'Жаман емес;Әшейін;Ағатай;Апатай;Тәтті;Не дейін;Әй;Қатты;Мықты;Нағыз;Білмеймін ғой|Білмеймін'},
+{t:'Тойда болатын нәрселер',f:'Беташар — келіннің бетін ашу салты: жыршы туыстарды атап, келінді таныстырады, ал келін әрқайсысына сәлем салады.',
+c:'асаба|тамада;шашу;беташар;конверт|ақша;қара жорға;торт;тост|тілек',
+m:'бата;құда;құдағи;келін;күйеу|күйеу бала;конкурс;сыйлық;фотограф;видеограф|оператор;мейрамхана|ресторан|той зал|банкет зал;бешбармақ|ет;сарқыт;әнші;би|билеу;гүл|букет',
+r:'шымылдық;сәукеле;ақ көйлек|неке көйлегі;жүзік|неке жүзігі;неке қию|неке;той бастар;кешігіп келу|кешігу;тойдан кейінгі той;лимузин|кортеж;домбыра;салют|отшашу'},
+{t:'Қазақстандық брендтер',f:'2025 жылы Kaspi.kz сауда саласындағы ең ірі салық төлеуші болды: компания 138,4 миллиард теңге салық төледі.',
+c:'Kaspi|Каспи|Kaspi.kz;Magnum|Магнум;Рахат|Rakhat;Баян Сұлу|Баян Сулу;Halyk|Халық банк|Халык;Air Astana|Эйр Астана',
+m:'Kcell|Кселл;Казахтелеком|Қазақтелеком;Sulpak|Сулпак;Технодом|Technodom;Мечта|Mechta;Колёса|Kolesa|Колеса;Крыша|Krisha;Chocofamily|Чокофэмили|Chocolife;Айналайын;Food Master|Фудмастер;Helios|Гелиос;Small|Смолл;Kinopark|Кинопарк;Меломан|Meloman;Bereke|Береке;BCC|Центркредит|ЦентрКредит|БЦК;Activ|Актив;FlyArystan|Флай Арыстан|Арыстан;Evrika|Эврика;Kazpost|Қазпошта|Казпочта;Salam Bro|Салам Бро;Del Papa|Дель Папа;Rahmet|Рахмет;Aviata|Авиата;Otbasy|Отбасы банк|Отбасы;Market.kz|Маркет кз;Шымкентпиво|Шымкент пиво;Анвар|Anvar;Sinooil|Синоил',
+r:'Bahandi|Баханди;Coffee Boom|Кофе бум;Marwin|Марвин;Arbuz|Арбуз;Галмарт|Galmart;Тоймарт|Toimart;Alser|Альсер;Altel|Алтел;Jusan|Жусан;Freedom|Фридом;ForteBank|Форте;Тассай|Tassay;ҚТЖ|КТЖ|Қазақстан темір жолы;ҚазМұнайГаз|KazMunayGas|КМГ;Chocotravel|Чокотревел|Чокотрэвел;Qazaq Air|Казак Эйр|Қазақ Эйр;SCAT|Скат;Chaplin|Чаплин;Eurasian Bank|Евразийский банк|Еуразиялық банк;Қазатомпром|Kazatomprom|Казатомпром;Қазақмыс|Kazakhmys|Казахмыс;Самұрық-Қазына|Самрук Казына|Samruk;Astana Motors|Астана Моторс;Allur|Аллюр;Zebra Coffee|Зебра;Navat|Нават;Mega|Мега;Dostyk Plaza|Достык Плаза;Keruen|Керуен;Шин-Лайн|Shin-Line|Шинлайн;Raimbek|Раимбек;Derbes|Дербес;Kaz Minerals|Каз Минералз'},
+{t:'Алматы көшелері',f:'Алматының басты даңғылдарының бірі — Абай даңғылы. Ал Достық даңғылы бұрын Ленин даңғылы деп аталған.',
+c:'Абай|Абай даңғылы|Абая;Әл-Фараби|Аль-Фараби|Әл Фараби;Достық|Достык;Төле би|Толе би;Райымбек|Райымбек батыр|Райымбека;Сәтбаев|Сатпаева;Абылай хан|Абылай хана',
+m:'Жандосов|Жандосова;Тимирязев|Тимирязева;Жібек жолы|Жибек жолы;Желтоқсан|Желтоксан;Байтұрсынұлы|Байтурсынова;Наурызбай батыр;Қабанбай батыр|Кабанбай батыра;Бөгенбай батыр|Богенбай батыра;Шевченко;Құрманғазы|Курмангазы;Розыбакиев|Розыбакиева;Гагарин|Гагарина;Сейфуллин|Сейфуллина;Жароков|Жарокова;Саин|Саина;Момышұлы|Момышулы;Рысқұлов|Рыскулова;Әуезов|Ауэзова',
+r:'Мақатаев|Макатаева;Бекмаханов|Бекмаханова;Навои;Торайғыров|Торайгырова;Байзақов|Байзакова;Масанчи;Панфилов|Панфилова;Зенков|Зенкова;Қонаев|Кунаева;Қазыбек би|Казыбек би;Бөкейханов|Букейханова;Шарипов|Шарипова;Сүйінбай|Суюнбая;Гоголь|Гоголя;Жамбыл|Жамбыла;Абдуллиндер|Абдуллиных;Мұратбаев|Муратбаева;Пушкин|Пушкина'},
+{t:'Астана көшелері',f:'Астанадағы ең кептелісті көше — Мәңгілік Ел даңғылы, екінші орында Тұран даңғылы.',
+c:'Мәңгілік Ел|Мангилик Ел;Тұран|Туран;Қабанбай батыр|Кабанбай батыра;Республика|Республики|Республика даңғылы;Абай|Абая;Кенесары',
+m:'Сарайшық|Сарайшык;Сығанақ|Сыганак;Тәуелсіздік|Тауелсиздик;Бөгенбай батыр|Богенбай батыра;Сарыарқа|Сарыарка;Бейбітшілік|Бейбитшилик;Сейфуллин|Сейфуллина;Иманов|Иманова;Жеңіс|Женис;Қонаев|Кунаева;Түркістан|Туркестан;Уәлиханов|Валиханова;Құдайбердіұлы|Кудайбердыулы;Достық|Достык',
+r:'Мұхамедханов|Мухамедханова;Арай;Керей Жәнібек хандар|Керей Жанибек хандар;Айтматов|Айтматова;Ұлы Дала|Улы Дала;Абылай хан|Абылай хана;Жұмабаев|Жумабаева;Райымбек батыр|Райымбек;Төле би|Толе би;Рысқұлов|Рыскулова;Әнет баба|Анет баба;Сарын;Бейсекова;Тілендиев|Тлендиева;Қалдаяков|Калдаякова;Орынбор'},
+{t:'Шымкент көшелері',f:'Шымкенттің орталығы бұрын Ленин алаңы деп аталған, қазір бұл — Әл-Фараби алаңы.',
+c:'Тәуке хан|Тауке хана;Республика|Республики;Қазыбек би|Казыбек би;Байдибек би|Бәйдібек би;Абай|Абая',
+m:'Төле би|Толе би;Ақназар хан|Акназар хана;Қойкелді батыр|Койкелди батыра;Желтоқсан|Желтоксан;Жібек жолы|Жибек жолы;Момышұлы|Момышулы;Назарбаев|Назарбаева;Байтұрсынов|Байтурсынова;Қонаев|Кунаева;Арбат',
+r:'Рысқұлбеков|Рыскулбекова;Молдағұлова|Молдагуловой;Казиев|Казиева;Әйтеке би|Айтеке би;Әл-Фараби алаңы|Аль-Фараби;Ордабасы|Ордабасы алаңы;Тамерлан тас жолы|Тамерлановское шоссе;Сайрам|Сайрамская'},
+{t:'«Әдемі» сөзінің синонимдері',f:'Қазақ тілінде сұлулықты сипаттайтын сөз өте көп. Қыз сұлулығын «ай десе аузы бар, күн десе көзі бар» деп те суреттейді.',
+c:'сұлу;көркем;әсем;керемет;тамаша',
+m:'көрікті;ажарлы;сымбатты;келбетті;ару;сүйкімді;ғажап;тартымды;сәнді;ұнамды;нәзік;шырайлы',
+r:'жарасымды;айшықты;келісті;мүсінді;жайнаған;ғажайып;көз тартарлық;нұрлы;аққұба;қыпша бел;айдай;гүлдей;ай десе аузы бар|ай десе аузы бар күн десе көзі бар;пері|періштедей'},
+{t:'«Ақылды» сөзінің синонимдері',f:'«Сұңғыла», «кемеңгер», «көреген» сияқты сөздер ақыл-парасаттың әртүрлі қырын білдіреді.',
+c:'дана;данышпан;білімді;зерек;ақылман',
+m:'алғыр;парасатты;ойлы;есті;зейінді;кемеңгер;сұңғыла;көреген;ұшқыр;тапқыр;зерделі',
+r:'көсем;кемел;ғұлама;пайымды;байыпты;салиқалы;сара;ақылгөй;ақыл-ойлы;оқымысты;ойшыл'},
+{t:'«Батыл» сөзінің синонимдері',f:'Батырлық туралы қазақ мақалы бар: «Ер жігіт елі үшін туады, елі үшін өледі».',
+c:'батыр;ер;ержүрек;қайсар;өжет',
+m:'қаһарман;тайсалмас;жүректі;қорықпайтын;айбынды;намысты;жүрек жұтқан;ер жүрек',
+r:'ерен;қайратты;жасымайтын;сескенбейтін;алып;қас батыр;арыстан жүректі;жау жүрек;мойымайтын'},
+{t:'Қазақ ғалымдары',f:'Қаныш Сәтбаев 1946 жылы құрылған Қазақ КСР Ғылым академиясының тұңғыш президенті болды.',
+c:'Қаныш Сәтбаев|Сәтбаев|Қаныш;Шоқан Уәлиханов|Шоқан|Уәлиханов;Әл-Фараби|Фараби;Ахмет Байтұрсынұлы|Байтұрсынұлы|Байтұрсынов',
+m:'Әлкей Марғұлан|Марғұлан;Ақжан Машани|Машани;Евней Бөкетов|Бөкетов|Букетов;Шапық Шөкин|Шөкин;Өмірзақ Сұлтанғазин|Сұлтанғазин;Мұхтар Әуезов|Әуезов;Ахмет Жұбанов|Жұбанов;Ыбырай Алтынсарин|Алтынсарин;Халел Досмұхамедұлы|Досмұхамедұлы;Санжар Асфендияров|Асфендияров',
+r:'Ісмет Кеңесбаев|Кеңесбаев;Қажым Жұмалиев|Жұмалиев;Асқар Жұмаділдаев|Жұмаділдаев;Ермахан Бекмаханов|Бекмаханов;Манаш Қозыбаев|Қозыбаев;Мұхаммед Хайдар Дулати|Дулати;Жүсіп Баласағұн|Баласағұн;Махмұд Қашқари|Қашқари'},
+{t:'Қазақтың билері мен шешендері',f:'Атақты үш би: Ұлы жүзден Төле би, Орта жүзден Қазыбек би, Кіші жүзден Әйтеке би.',
+c:'Төле би|Төле;Қазыбек би|Қазыбек;Әйтеке би|Әйтеке',
+m:'Майқы би|Майқы;Жиренше шешен|Жиренше;Бөлтірік шешен|Бөлтірік;Бәйдібек би|Бәйдібек;Аяз би|Аяз;Құнанбай|Құнанбай би;Досбол би|Досбол',
+r:'Шорман би|Шорман;Шоң би|Шоң;Торайғыр би|Торайғыр;Едіге би|Едіге;Сырымбет|Сырымбет би;Бала би;Әнет баба|Әнет;Асан қайғы;Ақтайлақ би|Ақтайлақ;Жанқұтты шешен|Жанқұтты'},
+{t:'Қазақстандық актерлер',f:'Самал Еслямова 2018 жылы «Айка» фильміндегі рөлі үшін Канн кинофестивалінде үздік әйел рөлі сыйлығын алды.',
+c:'Асанәлі Әшімов|Әшімов|Асанәлі;Шәкен Айманов|Айманов;Нұрлан Қоянбаев|Қоянбаев;Досхан Жолжақсынов|Жолжақсынов',
+m:'Нұрмұхан Жантөрин|Жантөрин;Тұңғышбай Жаманқұлов|Жаманқұлов|Тұңғышбай;Нұржұман Ықтымбаев|Ықтымбаев;Фарида Шәріпова|Шәріпова;Самал Еслямова|Еслямова;Нұрлан Алтаев|Алтаев;Санжар Мади|Мади;Шерхан Пірназаров|Пірназаров;Дулыға Ақмолда|Ақмолда',
+r:'Әсел Сағатова|Сағатова;Жанель Сергазина|Сергазина;Марат Оралғазин|Оралғазин;Жан Байжанбаев|Байжанбаев;Ерік Жолжақсынов;Карлығаш Мұхамеджанова|Мұхамеджанова;Фатима Кулибали|Кулибали;Абай Асылхан|Асылхан'},
+{t:'Қазақстандық режиссерлер',f:'«Таптым-ау сені» — Дариға Бадықованың фильмі; ол бүгінге дейін қазақстандық прокаттың рекордын ұстап тұр.',
+c:'Ақан Сатаев|Сатаев;Шәкен Айманов|Айманов;Нұртас Адамбай|Адамбай;Әділхан Ержанов|Ержанов',
+m:'Сұлтан Қожықов|Қожықов;Абдолла Қарсақбаев|Қарсақбаев;Мәжит Бегалин|Бегалин;Ермек Шынарбаев|Шынарбаев;Дәрежан Өмірбаев|Өмірбаев;Тимур Бекмамбетов|Бекмамбетов;Дариға Бадықова|Бадықова;Серік Ибрагимов|Ибрагимов',
+r:'Серік Апрымов|Апрымов;Рүстем Әбдірашев|Әбдірашев;Анвар Матжанов|Матжанов;Думан Еркімбек|Еркімбек;Дархан Сәркенов|Сәркенов;Гүлшат Омарова|Омарова;Эмир Байғазин|Байғазин;Жанна Исабаева|Исабаева;Диас Бертис|Бертис'}
+];
+const MAP={'ә':'а','ғ':'г','қ':'к','ң':'н','ө':'о','ұ':'у','ү':'у','һ':'х','і':'и','ё':'е','й':'и'};
+const STOP=new Set(['облысы','облыс','каласы','кала','коли','кол','озени','озен','тауы','таулары','батыр','хан','би','жырау','акын','корыгы','парки','улттык','коимасы','су','шыны']);
+function norm(s){let x=s.toLowerCase().replace(/[әғқңөұүһіёй]/g,c=>MAP[c]).replace(/[^a-zа-я0-9 ]/g,' ').trim().split(/\s+/).filter(Boolean);while(x.length>1&&STOP.has(x[x.length-1]))x.pop();return x.join('')}
+function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=q}return p[b.length]}
+const TIER={c:1,m:2,r:3};
+const TH=T.map(th=>{const e=[];for(const k of['c','m','r'])th[k].split(';').map(s=>s.trim()).filter(Boolean).forEach(s=>{let fx=0;const m=s.match(/!(\d+)$/);if(m){fx=+m[1];s=s.slice(0,m.index)}const al=s.split('|');e.push({name:al[0],keys:al.map(norm),fx,tr:TIER[k]})});return{t:th.t,f:th.f,e}});
+function find(th,raw){const n=norm(raw);if(n.length<2)return -1;let i=th.e.findIndex(x=>x.keys.includes(n));if(i>=0||n.length<5)return i;let best=-1,bd=9;th.e.forEach((x,k)=>x.keys.forEach(key=>{if(key.length<5)return;const d=lev(n,key),lim=Math.min(n.length,key.length)>=9?2:1;if(d<=lim&&d<bd){bd=d;best=k}}));return best}
+
+const VOTE_SECS=20,MAXP=20;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SCR=['sHome','sLobby','sPass','sPlay','sRes','sEnd','sSetup','sVote'];
+function show(id){SCR.forEach(s=>$(s).classList.toggle('hide',s!==id));window.scrollTo(0,0)}
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function shuffle(n){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function seg(id){const el=$(id);el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});return()=>+el.querySelector('.on').dataset.n}
+function stepper(id,def,min,max){const el=$(id),b=el.querySelector('b');let v=def;b.textContent=v;el.addEventListener('click',e=>{const x=e.target.closest('button');if(!x)return;v=Math.min(max,Math.max(min,v+(+x.dataset.d)));b.textContent=v});return()=>v}
+const lRounds=stepper('lR',5,1,15),sRounds=stepper('sR',5,1,15),lSec=seg('lSec'),sSec=seg('sSec');
+$('myName').value=store.get('sirek-name')||'';
+const myName=()=>{const v=$('myName').value.trim().slice(0,14);store.set('sirek-name',v);return v||'Ойыншы'};
+
+/* ---------- ортақ: ұпай есептеу ---------- */
+// list: әр ойыншының {a:[тізімдегі жауаптар], u:[тізімде жоқ мәтіндер]}
+// жол: [x, m, p, f] — x: жауап нөмірі не мәтін, m: кім жазды (бит-маска), p: ұпай, f: 1 бірегей, 2 дауыспен өтті, 4 өтпеді
+const bits=m=>{const r=[];for(let i=0;m;i++,m=Math.floor(m/2))if(m%2)r.push(i);return r};
+function disputes(list,th){const g={};list.forEach((o,pi)=>(o.u||[]).forEach(t=>{const s=String(t).slice(0,30).trim(),n=norm(s);if(n.length<2||find(TH[th],s)>=0)return;if(!g[n])g[n]=[s,0];g[n][1]|=(1<<pi)}));return Object.values(g).slice(0,15)}
+function score(list,th,items,acc){const E=TH[th].e,N=list.length,cnt={},gain=list.map(()=>0),rows=[];
+  list.forEach((o,pi)=>(o.a||[]).forEach(k=>{cnt[k]=(cnt[k]||0)|(1<<pi)}));
+  const add=(x,m,base,f)=>{const who=bits(m),u=who.length===1&&N>1&&base>0&&!(f&8);const p=base?base+(u?2:0):0;who.forEach(i=>gain[i]+=p);rows.push([x,m,p,(f&7)|(u?1:0)])};
+  for(const k in cnt){const e=E[k];add(+k,cnt[k],e.fx||e.tr,e.fx?8:0)}
+  (items||[]).forEach((it,i)=>acc&&acc[i]?add(it[0],it[1],2,2):rows.push([it[0],it[1],0,4]));
+  rows.sort((a,b)=>b[2]-a[2]);return{rows,gain}}
+function renderRes(o){ // o:{round,R,th,rows,gain,names,total,me,isHost,last}
+  const th=TH[o.th];
+  $('rRound').textContent=`Раунд ${o.round} / ${o.R}`;
+  $('rTheme').textContent=th.t;$('rFact').textContent=th.f;
+  $('rRows').innerHTML=o.rows.length?o.rows.map(r=>{const name=typeof r[0]==='number'?th.e[r[0]].name:r[0];const f=r[3];return`<div class="row ${f&1?'uniq':''} ${f&4?'no':''}"><b>${esc(name)}${f&2?'<span class="tag">дауыспен</span>':''}${f&4?'<span class="tag">өтпеді</span>':''}</b><span class="who">${bits(r[1]).map(i=>esc(o.names[i])).join(', ')}</span><span class="p">+${r[2]}</span></div>`}).join(''):'<p style="font-weight:800">Бұл раундта ешкім жауап бермеді.</p>';
+  const ord=o.names.map((n,i)=>i).sort((a,b)=>o.total[b]-o.total[a]),mx=Math.max(1,...o.total);
+  $('rBoard').innerHTML=ord.map(i=>`<div class="brow"><span>${esc(o.names[i])}${i===o.me?' (сен)':''} <span class="g">+${o.gain[i]||0}</span></span><div><i style="width:${o.total[i]/mx*100}%"></i></div><span>${o.total[i]}</span></div>`).join('');
+  $('rNext').classList.toggle('hide',!o.isHost);$('rWait').classList.toggle('hide',o.isHost);
+  $('rNext').textContent=o.last?'Қорытынды':'Келесі раунд';
+  show('sRes');
+}
+/* ---------- дауыс беру экраны ---------- */
+let V=null,vtick=null; // V:{items,names,v:[],group,endsAt,onDone}
+function startVote(o){
+  V=o;V.v=o.items.map(()=>0);V.sent=false;
+  $('vRound').textContent=o.label;$('vHint').textContent=o.group?'Бұл жауаптар тізімде жоқ. Бірге шешіңдер: тақырыпқа сай ма?':'Бұл жауаптар тізімде жоқ. Тақырыпқа сай ма? ✓ немесе ✗ бас.';
+  $('vList').innerHTML=o.items.map((it,i)=>`<div class="vrow"><b>${esc(it[0])}</b><small>${bits(it[1]).map(j=>esc(o.names[j])).join(', ')}</small><div class="vb"><button class="y" data-i="${i}" data-v="1" aria-label="Иә">✓</button><button class="n" data-i="${i}" data-v="-1" aria-label="Жоқ">✗</button></div></div>`).join('');
+  $('vDone').classList.remove('hide');$('vWait').classList.add('hide');$('vSkip').classList.toggle('hide',!o.canSkip);$('vBarW').classList.toggle('hide',!o.endsAt);
+  show('sVote');clearInterval(vtick);
+  if(o.endsAt)vtick=setInterval(()=>{const left=Math.max(0,o.endsAt()-Date.now());$('vBar').style.width=left/(VOTE_SECS*10)+'%';if(!left){clearInterval(vtick);voteDone()}},200);
+}
+$('vList').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b||!V||V.sent)return;const i=+b.dataset.i,v=+b.dataset.v;V.v[i]=V.v[i]===v?0:v;b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.v===V.v[i]))});
+function voteDone(){if(!V||V.sent)return;V.sent=true;clearInterval(vtick);$('vDone').classList.add('hide');$('vWait').classList.remove('hide');V.onDone&&V.onDone(V.v.slice())}
+$('vDone').addEventListener('click',voteDone);
+function renderEnd(names,total){
+  const ord=names.map((n,i)=>i).sort((a,b)=>total[b]-total[a]);
+  $('eWin').textContent=names[ord[0]];
+  const pod=[ord[1],ord[0],ord[2]];
+  $('ePod').innerHTML=pod.map((i,k)=>i===undefined?'':`<div class="p${[2,1,3][k]}"><b>${[2,1,3][k]}</b>${esc(names[i])}<span>${total[i]} ұпай</span></div>`).join('');
+  $('eRest').innerHTML=ord.slice(3).map((i,k)=>`<div class="brow"><span>${k+4}. ${esc(names[i])}</span><div><i style="width:0"></i></div><span>${total[i]}</span></div>`).join('');
+  show('sEnd');
+}
+
+/* ---------- жауап жазу экраны ---------- */
+let P=null,tick=null; // P:{th, ans:[], onAns, endsAt()}
+function startPlay(o){
+  P=o;P.ans=[];P.u=[];const th=TH[o.th];
+  $('gRound').textContent=o.label;$('gTheme').textContent=th.t;$('gMine').innerHTML='';$('gMineL').textContent='';
+  $('gMsg').textContent='';$('gIn').value='';$('gForm').classList.remove('hide');$('gDone').classList.add('hide');$('gLive').innerHTML='';$('gSkip').classList.toggle('hide',!o.canSkip);
+  show('sPlay');setTimeout(()=>$('gIn').focus(),60);
+  clearInterval(tick);tick=setInterval(()=>{const left=Math.max(0,P.endsAt()-Date.now());$('gClock').textContent=Math.ceil(left/1000);$('gClock').classList.toggle('low',left<10000);$('gBar').style.width=left/(P.secs*10)+'%';if(!left){clearInterval(tick);$('gForm').classList.add('hide');$('gDone').classList.remove('hide');P.onEnd&&P.onEnd()}},150);
+}
+function msg(t,bad){$('gMsg').textContent=t;$('gMsg').className='msg'+(bad?' bad':'')}
+$('gForm').querySelector('button').addEventListener('pointerdown',e=>e.preventDefault());
+$('gForm').addEventListener('submit',e=>{
+  e.preventDefault();const inp=$('gIn');inp.focus();const v=inp.value.trim();if(!v||!P)return;inp.value='';
+  const k=find(TH[P.th],v);
+  if(k<0){const n=norm(v);if(n.length<2){msg('Тым қысқа.',true);return}
+    if(P.u.some(x=>norm(x)===n)){msg('Мұны жазып қойдың.',true);return}
+    if(P.u.length>=15){msg('Тізімде жоқ жауаптар тым көп.',true);return}
+    P.u.push(v.slice(0,30));msg('Тізімде жоқ — раунд соңында дауысқа түседі.');
+    $('gMine').insertAdjacentHTML('afterbegin',`<span class="chip q">${esc(v.slice(0,30))} ?</span>`);
+    $('gMineL').textContent=`Сенің жауаптарың · ${P.ans.length+P.u.length}`;P.onAns&&P.onAns(P.ans,P.u);return}
+  if(P.ans.includes(k)){msg('Мұны жазып қойдың.',true);return}
+  P.ans.push(k);msg('Қабылданды!');
+  $('gMine').insertAdjacentHTML('afterbegin',`<span class="chip">${esc(TH[P.th].e[k].name)}</span>`);
+  $('gMineL').textContent=`Сенің жауаптарың · ${P.ans.length+P.u.length}`;
+  P.onAns&&P.onAns(P.ans,P.u);
+});
+
+/* ---------- БІР ТЕЛЕФОН ---------- */
+let L=null,lnames=store.get('sirek-local')||['','',''];
+function renderSetup(){$('sList').innerHTML=lnames.map((n,i)=>`<div class="prow"><input data-i="${i}" value="${esc(n)}" placeholder="Ойыншы ${i+1}" maxlength="14"><button data-x="${i}" aria-label="Өшіру" ${lnames.length<=2?'disabled':''}>×</button></div>`).join('')}
+$('sList').addEventListener('input',e=>{if(e.target.dataset.i)lnames[+e.target.dataset.i]=e.target.value});
+$('sList').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(b&&lnames.length>2){lnames.splice(+b.dataset.x,1);renderSetup()}});
+$('sAdd').addEventListener('click',()=>{if(lnames.length<MAXP){lnames.push('');renderSetup()}});
+$('bLocal').addEventListener('click',()=>{if(!lnames[0])lnames[0]=$('myName').value.trim();renderSetup();show('sSetup')});
+$('sGo').addEventListener('click',()=>{
+  store.set('sirek-local',lnames);
+  const names=lnames.map((n,i)=>n.trim()||`Ойыншы ${i+1}`);
+  L={names,R:sRounds(),sec:sSec(),round:0,ord:shuffle(TH.length),total:names.map(()=>0)};mode='local';localRound();
+});
+function localRound(){L.round++;L.th=L.ord[(L.round-1)%L.ord.length];L.answers=[];L.cur=0;localPass()}
+function localPass(){$('pRound').textContent=`Раунд ${L.round} / ${L.R}`;$('pName').textContent=L.names[L.cur];show('sPass');$('pReady').focus()}
+$('pReady').addEventListener('click',()=>{
+  const ends=Date.now()+L.sec*1000;
+  startPlay({th:L.th,secs:L.sec,label:`Раунд ${L.round} / ${L.R} · ${L.names[L.cur]}`,endsAt:()=>ends,onEnd:()=>setTimeout(()=>{L.answers.push({a:P.ans.slice(),u:P.u.slice()});L.cur++;L.cur<L.names.length?localPass():localResults()},1200)});
+});
+function localResults(){
+  const items=disputes(L.answers,L.th);
+  if(items.length){startVote({items,names:L.names,group:true,label:`Раунд ${L.round} / ${L.R} · ${TH[L.th].t}`,onDone:v=>localFinish(items,v.map(x=>x>0))});return}
+  localFinish([],[]);
+}
+function localFinish(items,acc){
+  const s=score(L.answers,L.th,items,acc);s.gain.forEach((g,i)=>L.total[i]+=g);
+  renderRes({round:L.round,R:L.R,th:L.th,rows:s.rows,gain:s.gain,names:L.names,total:L.total,me:-1,isHost:true,last:L.round>=L.R});
+}
+
+/* ---------- ХАБАР ЖЕТКІЗУ: екі ашық MQTT сервері қатар ---------- */
+const BROKERS=window.__BROKERS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+const TPFX='sirek-kz/v3/';
+let MQ=[],roomTopic='',wasConn=false;const mqSubs=new Set(),seenMid=new Set();
+const rid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
+function mqInit(){
+  if(typeof mqtt==='undefined'){setTimeout(()=>{$('homeMsg').textContent='Байланыс кітапханасы жүктелмеді. Интернетті тексеріп, бетті жаңарт.'},500);return}
+  MQ=BROKERS.map(u=>{const c=mqtt.connect(u,{clientId:'sk_'+rid(),clean:true,keepalive:30,reconnectPeriod:2500,connectTimeout:10000});
+    c.on('connect',()=>{if(mqSubs.size)c.subscribe([...mqSubs]);mqStatus()});
+    c.on('message',(t,p)=>mqMsg(t,p));c.on('close',mqStatus);c.on('offline',mqStatus);c.on('error',()=>{});return c});
+  setTimeout(()=>{if(!MQ.some(c=>c.connected))ntStart()},9000);
+}
+// MQTT ашылмаса — ntfy.sh арқылы жұмыс істейміз
+let NT=null;const ntTopic=t=>'sirek-kz-v3-'+t.slice(TPFX.length).replace(/[^a-z0-9]/gi,'-');
+function ntStart(){if(NT)return;NT={};mqSubs.forEach(t=>{if(!t.includes('+'))ntSub(t)})}
+function ntSub(t){if(!NT||NT[t])return;const es=new EventSource('https://ntfy.sh/'+ntTopic(t)+'/sse');NT[t]=es;
+  es.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}if(m.event==='message')mqMsg(t,m.message)};
+  es.onopen=()=>{if(!MQ.some(c=>c.connected)){conn=true;setStatus();if(mode==='online'&&t===roomTopic)roomOpen()}}}
+function mqStatus(){const now=MQ.some(c=>c.connected)||!!(NT&&roomTopic&&NT[roomTopic]&&NT[roomTopic].readyState===1);conn=now;setStatus();if(now&&!wasConn&&mode==='online')roomOpen();wasConn=now}
+function mqSub(t){mqSubs.add(t);MQ.forEach(c=>{if(c.connected)c.subscribe(t)});if(NT&&!t.includes('+'))ntSub(t)}
+function mqUnsub(t){if(!t)return;mqSubs.delete(t);MQ.forEach(c=>{if(c.connected)c.unsubscribe(t)});if(NT&&NT[t]){NT[t].close();delete NT[t]}}
+function mqPub(t,o,retain){o.mid=rid();const s=JSON.stringify(o);seenMid.add(o.mid);MQ.forEach(c=>c.publish(t,s,{qos:0,retain:!!retain}));if(NT&&!MQ.some(c=>c.connected)&&!t.startsWith(TPFX+'u/'))fetch('https://ntfy.sh/'+ntTopic(t),{method:'POST',body:s}).catch(()=>{})}
+function mqMsg(t,p){let o;try{o=JSON.parse(p.toString())}catch(e){return}if(!o||typeof o!=='object'||!o.mid||seenMid.has(o.mid))return;
+  seenMid.add(o.mid);if(seenMid.size>4000)seenMid.clear();
+  if(t===roomTopic)onMsg(o);else if(t.startsWith(TPFX+'u/'))onUMsg(o)}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;MQ.forEach(c=>{if(!c.connected)c.reconnect()})});
+
+/* ---------- ДОСТАР, ШАҚЫРУ, РЕЙТИНГ ---------- */
+const UPFX=TPFX+'u/';
+let UID=store.get('sirek-uid');if(!/^[0-9]{7}$/.test(UID||'')){UID=String(1000000+Math.floor(Math.random()*9000000));store.set('sirek-uid',UID)}
+const fr={get list(){return store.get('sirek-friends')||[]},set list(v){store.set('sirek-friends',v)},get req(){return store.get('sirek-req')||[]},set req(v){store.set('sirek-req',v)},get out(){return store.get('sirek-out')||[]},set out(v){store.set('sirek-out',v)}};
+function usend(u,o){o.u=UID;o.n=myName();o.at=Date.now();mqPub(UPFX+u+'/'+UID,o,true)}
+let tTimer=null;
+function toast(html,acts){const t=$('toast');acts=acts||[];t.innerHTML=`<span>${html}</span>`+acts.map((a,i)=>`<button class="mini ${a.go?'go':''}" data-i="${i}">${a.t}</button>`).join('')+`<button class="mini" data-x aria-label="Жабу">×</button>`;t.classList.remove('hide');
+  t.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.i!==undefined)acts[+b.dataset.i].f();t.classList.add('hide')};clearTimeout(tTimer);tTimer=setTimeout(()=>t.classList.add('hide'),acts.length?30000:4000)}
+function addFriend(u,n){const l=fr.list.filter(x=>x.u!==u);l.unshift({u,n:String(n||'Дос').slice(0,14)});fr.list=l;fr.req=fr.req.filter(x=>x.u!==u);fr.out=fr.out.filter(x=>x!==u);renderFriends();renderInv()}
+function seen(id){const s=store.get('sirek-seen')||[];if(s.includes(id))return true;s.push(id);store.set('sirek-seen',s.slice(-300));return false}
+function onUMsg(o){if(!/^[0-9]{7}$/.test(o.u||'')||o.u===UID||seen(o.mid))return;
+  const n=String(o.n||'Дос').slice(0,14),age=(Date.now()-(+o.at||0))/1000;
+  if(fr.list.some(x=>x.u===o.u))fr.list=fr.list.map(x=>x.u===o.u?{u:x.u,n}:x);
+  if(o.t==='fr'){
+    if(fr.list.some(x=>x.u===o.u)){usend(o.u,{t:'fa'});return}
+    if(fr.out.includes(o.u)){addFriend(o.u,n);usend(o.u,{t:'fa'});return}
+    fr.req=[{u:o.u,n},...fr.req.filter(x=>x.u!==o.u)];renderFriends();
+    toast(`${esc(n)} сені дос қылып қосқысы келеді`,[{t:'Қабылдау',go:1,f:()=>{addFriend(o.u,n);usend(o.u,{t:'fa'})}}]);
+  }else if(o.t==='fa'){if(fr.out.includes(o.u)||fr.req.some(x=>x.u===o.u)){addFriend(o.u,n);toast(`${esc(n)} енді досың`)}}
+  else if(o.t==='inv'&&/^[0-9]{4}$/.test(o.code||'')&&age<900){if(mode==='online'&&code===o.code)return;
+    toast(`${esc(n)} сені ойынға шақырды · ${o.code}`,[{t:'Кіру',go:1,f:()=>{if(mode)leave();enterRoom(o.code,false)}}]);}
+}
+function uconnect(){mqSub(UPFX+UID+'/+')}
+function renderFriends(){
+  $('fMy').textContent=UID;const rq=fr.req;$('frBadge').classList.toggle('hide',!rq.length);$('fReqC').classList.toggle('hide',!rq.length);
+  $('fReq').innerHTML=rq.map(x=>`<div class="frow"><b>${esc(x.n)}<small>${x.u}</small></b><button class="mini go" data-acc="${x.u}">Қабылдау</button><button class="mini" data-rej="${x.u}" aria-label="Бас тарту">×</button></div>`).join('');
+  const l=fr.list,out=fr.out;
+  $('fList').innerHTML=(l.length?l.map(x=>`<div class="frow"><b>${esc(x.n)}<small>${x.u}</small></b><button class="mini go" data-inv="${x.u}">Шақыру</button><button class="mini" data-del="${x.u}" aria-label="Өшіру">×</button></div>`).join(''):'<p class="mute" style="margin:6px 0 0;font-weight:700">Әзірге дос жоқ. Досыңның кодын жоғарыға жаз.</p>')
+    +out.map(u=>`<div class="frow"><b class="mute">${u}<small>жауап күтуде</small></b><button class="mini" data-cx="${u}" aria-label="Болдырмау">×</button></div>`).join('');
+}
+let invited=new Set();
+function inviteFriend(u){
+  const go=()=>{usend(u,{t:'inv',code});const f=fr.list.find(x=>x.u===u);toast(`${esc(f?f.n:u)} шақырылды`);invited.add(u);renderInv()};
+  if(mode==='online'&&code)go();else{if(mode)leave();enterRoom(newCode(),true);setTimeout(go,600)}
+}
+function renderInv(){const l=fr.list;$('lInv').innerHTML=l.length?l.map(x=>`<button data-inv="${x.u}" class="${invited.has(x.u)?'ok':''}">${esc(x.n)} ${invited.has(x.u)?'✓':'+'}</button>`).join(''):'<span class="mute" style="font-weight:700;font-size:14px">Жоғарыдағы «Достар» бетінен дос қос, сосын осы жерден бір басумен шақырасың.</span>'}
+$('lInv').addEventListener('click',e=>{const b=e.target.closest('[data-inv]');if(b)inviteFriend(b.dataset.inv)});
+$('fList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.inv){$('sFriends').classList.add('hide');inviteFriend(b.dataset.inv)}
+  else if(b.dataset.del){fr.list=fr.list.filter(x=>x.u!==b.dataset.del);renderFriends();renderInv()}
+  else if(b.dataset.cx){fr.out=fr.out.filter(x=>x!==b.dataset.cx);renderFriends()}});
+$('fReq').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.acc){const r=fr.req.find(x=>x.u===b.dataset.acc);if(r){addFriend(r.u,r.n);usend(r.u,{t:'fa'})}}else if(b.dataset.rej){fr.req=fr.req.filter(x=>x.u!==b.dataset.rej);renderFriends()}});
+$('fAdd').addEventListener('submit',e=>{e.preventDefault();const c=$('fCode').value.replace(/\D/g,'');const m=(t,b)=>{$('fMsg').textContent=t;$('fMsg').className='msg'+(b?' bad':'')};
+  if(!/^[0-9]{7}$/.test(c))return m('Дос коды 7 цифрдан тұрады.',1);
+  if(c===UID)return m('Бұл өзіңнің кодың :)',1);
+  if(fr.list.some(x=>x.u===c))return m('Бұл адам қазірдің өзінде досың.',1);
+  const rq=fr.req.find(x=>x.u===c);if(rq){addFriend(c,rq.n);usend(c,{t:'fa'});$('fCode').value='';return m('Досың қосылды!')}
+  fr.out=[c,...fr.out.filter(x=>x!==c)];usend(c,{t:'fr'});$('fCode').value='';renderFriends();m('Сұраныс жіберілді. Досың қабылдаса, тізімге түседі.')});
+$('fCopy').addEventListener('click',()=>{const t=`Сирек ойынында мені дос қылып қос: ${UID}\nhttps://sirek-kz.netlify.app`;(navigator.share?navigator.share({text:t}):navigator.clipboard.writeText(t).then(()=>toast('Көшірілді'))).catch(()=>{})});
+$('nFriends').addEventListener('click',()=>{renderFriends();$('sFriends').classList.remove('hide')});
+$('nRank').addEventListener('click',()=>{renderRank();$('sRank').classList.remove('hide')});
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('.sheet').classList.add('hide')));
+// рейтинг: әр онлайн ойыннан кейін нәтиже осы құрылғыда сақталады
+function saveGame(key,ud,nm,total){const g=store.get('sirek-games')||[];if(g.some(x=>x.k===key))return;g.push({k:key,at:Date.now(),p:ud.map((u,i)=>[u||('?'+nm[i]),nm[i],total[i]])});store.set('sirek-games',g.slice(-400))}
+const rkSeg=seg('rkSeg');$('rkSeg').addEventListener('click',()=>setTimeout(renderRank));
+let rkOpen='';
+function renderRank(){
+  const wk=rkSeg()===1;const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));const from=wk?d.getTime():0;
+  const A={};(store.get('sirek-games')||[]).filter(g=>g.at>=from).forEach(g=>{const mx=Math.max(...g.p.map(p=>p[2]));g.p.forEach(([u,n,s])=>{const a=A[u]=A[u]||{u,n,g:0,s:0,w:0};a.n=n;a.g++;a.s+=s;if(s===mx&&mx>0)a.w++})});
+  const L=Object.values(A).sort((a,b)=>b.w-a.w||b.s/b.g-a.s/a.g);
+  $('rkList').innerHTML=L.length?L.map((a,i)=>`<div class="rrow ${a.u===UID?'me':''}" data-u="${esc(a.u)}"><div class="h"><span class="n">${i+1}</span><span class="nm">${esc(a.n)}${a.u===UID?' (сен)':''}</span><span class="w">${a.w} жеңіс</span></div>${rkOpen===a.u?`<div class="stats"><div><b>${(a.s/a.g).toFixed(1)}</b>орташа ұпай</div><div><b>${a.g}</b>ойын саны</div><div><b>${a.w}</b>1-орын</div></div>`:''}</div>`).join('')
+    :`<p style="font-weight:800;margin-top:18px">${wk?'Осы аптада':'Әзірге'} онлайн ойын болмады. Достарыңды жинап, бір ойын ойнаңдар!</p>`}
+$('rkList').addEventListener('click',e=>{const r=e.target.closest('.rrow');if(!r)return;rkOpen=rkOpen===r.dataset.u?'':r.dataset.u;renderRank()});
+// ойын кезінде кім қанша жауап жазды
+let live={},liveKey='',cntT=null,cntLast=0;
+function renderLive(){const st=S;if(mode!=='online'||!st||!st.sc||st.ph!=='play'){$('gLive').innerHTML='';return}
+  const rows=st.pl.map((id,i)=>[st.nm[i],live[id]||0,id===myId]).sort((a,b)=>b[1]-a[1]);
+  $('gLive').innerHTML=rows.map(r=>`<span class="${r[2]?'me':''}">${esc(r[2]?'Сен':r[0])}<b>${r[1]}</b></span>`).join('')}
+function sendCnt(){if(!S||!S.sc)return;const go=()=>{cntLast=Date.now();send({t:'cnt',rd:liveKey,n:live[myId]||0})};clearTimeout(cntT);const w=1200-(Date.now()-cntLast);w<=0?go():cntT=setTimeout(go,w)}
+setTimeout(()=>{renderFriends();renderInv();mqInit();uconnect()});
+
+/* ---------- ОНЛАЙН БӨЛМЕ (ntfy.sh арқылы) ---------- */
+let mode=null,code='',isHost=false,myId=Math.random().toString(36).slice(2,10),gid='',lastPh='',myRd='',myAns=[],myU=[],myV=null,sentRd='',conn=false,lastCnt=0,vRd='';
+let H=null,S=null,sAt=0,hostTimer=null,joinTimer=null; // H — жүргізушінің күйі, S — соңғы алынған күй
+const ABC='abcdefghjkmnpqrstuvwxyz23456789';
+const newCode=()=>String(1000+Math.floor(Math.random()*9000));
+function setStatus(){$('status').innerHTML=mode==='online'?`<span class="dot ${conn?'on':''}"></span>${esc(code)}${S?' · '+S.nm.length+' ойыншы':''}`:''}
+function send(o){o.g=o.g||gid;o.from=myId;mqPub(roomTopic,o);return Promise.resolve()}
+let helloTimer=null,helloUntil=0;
+function enterRoom(c,host){
+  code=c;isHost=host;mode='online';gid=host?Math.random().toString(36).slice(2,8):'';S=null;lastPh='';myRd='';sentRd='';
+  $('homeMsg').textContent='Қосылуда…';
+  connect();
+  if(isHost){clearInterval(hostTimer);hostTimer=setInterval(hostLoop,500)}
+  else{helloUntil=Date.now()+180000;clearInterval(helloTimer);helloTimer=setInterval(()=>{if(mode!=='online'||isHost||Date.now()>helloUntil){clearInterval(helloTimer);return}if(!S||(!S.pl.includes(myId)&&S.ph==='lobby'))send({t:'hello',nm:myName(),u:UID})},3000)}
+  $('lCode').textContent=c;
+}
+function connect(){
+  mqUnsub(roomTopic);roomTopic=TPFX+'r/'+code;mqSub(roomTopic);
+  if(MQ.some(c=>c.connected))setTimeout(roomOpen,300);
+}
+function roomOpen(){
+  conn=MQ.some(c=>c.connected)||!!(NT&&NT[roomTopic]&&NT[roomTopic].readyState===1);setStatus();if(mode!=='online'||!conn)return;
+  {
+    if(isHost){if(!H){H={ph:'lobby',R:5,sec:45,sc:1,gn:1,round:0,th:-1,left:0,pl:[myId],nm:[myName()],ud:[UID],total:[0],res:null};H.ord=shuffle(TH.length)}hostBroadcast()}
+    else{send({t:'hello',nm:myName(),u:UID});clearTimeout(joinTimer);joinTimer=setTimeout(()=>{if(!S){$('homeMsg').textContent='Жүргізушіні күтудеміз… Кодты тексер, ал жүргізуші ойын бетін ашық ұстасын.';}},8000)}
+  }
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||mode!=='online')return;setTimeout(()=>{if(isHost)hostBroadcast();else send({t:'hello',nm:myName(),u:UID})},800)});
+function onMsg(o){
+  if(o.from===myId)return;
+  if(o.t==='cnt'){if(o.rd===liveKey&&Number.isInteger(o.n)&&(!gid||o.g===gid)){live[o.from]=Math.min(99,o.n);renderLive()}return}
+  if(isHost){
+    if(o.g&&o.g!==gid)return;
+    if(o.t==='hello'&&typeof o.nm==='string'){
+      const uu=/^[0-9]{7}$/.test(o.u||'')?o.u:'';
+      if(!H.pl.includes(o.from)&&H.pl.length<MAXP&&(H.ph==='lobby')){H.pl.push(o.from);H.nm.push(o.nm.slice(0,14)||'Ойыншы');H.ud.push(uu);H.total.push(0)}
+      else if(!H.pl.includes(o.from)){H.wait=H.wait||{};H.wait[o.from]=[o.nm.slice(0,14)||'Ойыншы',uu]}
+      if(Date.now()-lastSend>1500)hostBroadcast();else{clearTimeout(window.__hb);window.__hb=setTimeout(hostBroadcast,1600)}
+    }else if(o.t==='ans'&&H.ph==='play'&&o.rd===H.round+'-'+H.th&&Array.isArray(o.a)){
+      const i=H.pl.indexOf(o.from);if(i>=0)H.got[i]={a:o.a.filter(k=>Number.isInteger(k)&&k>=0&&k<TH[H.th].e.length).slice(0,200),u:(Array.isArray(o.u)?o.u:[]).filter(s=>typeof s==='string').slice(0,15).map(s=>s.slice(0,30))};
+    }else if(o.t==='vote'&&H.ph==='vote'&&o.rd===H.round+'-'+H.th&&Array.isArray(o.v)){
+      const i=H.pl.indexOf(o.from);if(i>=0)H.votes[i]=o.v.slice(0,15).map(x=>x>0?1:x<0?-1:0);
+    }
+    return;
+  }
+  if(o.t==='st'&&o.st){
+    if(!gid)gid=o.g;if(o.g!==gid)return;
+    clearTimeout(joinTimer);S=o.st;sAt=Date.now();$('homeMsg').textContent='';render();
+  }
+}
+let lastSend=0;
+function hostBroadcast(){if(!H)return;H.left=H.ph==='play'?Math.max(0,H.ends-Date.now()):H.ph==='vote'?Math.max(0,H.vends-Date.now()):0;const st={...H};delete st.got;delete st.wait;delete st.ends;delete st.vends;delete st.votes;delete st.ord;
+  if(st.res){let rows=st.res.rows;while(JSON.stringify(st).length>3600&&rows.length>5){rows=rows.slice(0,Math.floor(rows.length*0.8));st.res={...st.res,rows}}}
+  S=st;sAt=Date.now();lastSend=Date.now();send({t:'st',st});render()}
+function hostFinish(acc){
+  const list=H.got.map(o=>o||{a:[],u:[]});const s=score(list,H.th,H.items||[],acc);s.gain.forEach((g,i)=>H.total[i]+=g);H.res=s;H.ph='res';H.vt=null;hostBroadcast();
+}
+function hostLoop(){
+  if(!H)return;
+  if(H.ph==='play'&&Date.now()>H.ends+4000){
+    H.got[0]={a:myAns.slice(),u:myU.slice()};
+    H.items=disputes(H.got.map(o=>o||{a:[],u:[]}),H.th);
+    if(H.items.length){H.ph='vote';H.vends=Date.now()+VOTE_SECS*1000;H.votes=H.pl.map(()=>null);H.vt=H.items;hostBroadcast()}
+    else hostFinish([]);
+  }else if(H.ph==='vote'){
+    if(myV)H.votes[0]=myV;
+    const all=H.votes.every(v=>v);
+    if(all||Date.now()>H.vends+3000){const acc=H.items.map((_,j)=>{let y=0,n=0;H.votes.forEach(v=>{if(v){if(v[j]>0)y++;else if(v[j]<0)n++}});return y>n});hostFinish(acc)}
+    else if(Date.now()-lastSend>15000)hostBroadcast();
+  }else if(Date.now()-lastSend>15000)hostBroadcast(); // жаңа келгендер үшін
+}
+function hostStartRound(){
+  if(H.wait){for(const id in H.wait)if(!H.pl.includes(id)&&H.pl.length<MAXP){H.pl.push(id);H.nm.push(H.wait[id][0]);H.ud.push(H.wait[id][1]);H.total.push(0)}H.wait=null}
+  H.round++;H.th=H.ord[(H.round-1)%H.ord.length];H.ends=Date.now()+H.sec*1000;H.ph='play';H.res=null;H.vt=null;H.items=null;myV=null;H.got=H.pl.map(()=>null);hostBroadcast();
+}
+function render(){
+  setStatus();const st=S;if(!st)return;
+  const myIdx=st.pl.indexOf(myId);
+  if(st.ph==='lobby'){
+    myRd='';lastPh='';show('sLobby');
+    $('lCount').textContent=st.nm.length;
+    $('lPlayers').innerHTML=st.nm.map((n,i)=>`<span class="pl ${st.pl[i]===myId?'me':''}">${esc(n)}${i===0?' ★':''}</span>`).join('');
+    $('lHost').classList.toggle('hide',!isHost);$('lWait').classList.toggle('hide',isHost);$('lWait').textContent='Жүргізуші ойынды бастағанша күте тұр…';
+    $('lStart').disabled=st.nm.length<2;$('lHint').textContent=st.nm.length<2?'Кемінде 2 ойыншы керек. Кодты достарыңа жібер.':'';
+  }else if(st.ph==='play'){
+    const key=st.round+'-'+st.th;
+    if(myIdx<0){show('sLobby');$('lHost').classList.add('hide');$('lWait').classList.remove('hide');$('lWait').textContent='Ойын жүріп жатыр — келесі раундтан қосыласың.';return}
+    curEnd=sAt+st.left;
+    if(myRd!==key){
+      myRd=key;myAns=[];myU=[];myV=null;live={};liveKey=key;
+      startPlay({th:st.th,secs:st.sec||45,canSkip:isHost,label:`Раунд ${st.round} / ${st.R}`,endsAt:()=>isHost?H.ends:curEnd,
+        onAns:(a,u)=>{myAns=a.slice();myU=u.slice();live[myId]=myAns.length+myU.length;renderLive();sendCnt()},
+        onEnd:()=>{if(!isHost&&sentRd!==key){sentRd=key;send({t:'ans',rd:key,a:myAns,u:myU})}}});
+    }
+    renderLive();
+  }else if(st.ph==='vote'&&st.vt){
+    const key='v'+st.round+'-'+st.th;
+    if(myIdx<0){show('sLobby');$('lHost').classList.add('hide');$('lWait').classList.remove('hide');$('lWait').textContent='Ойын жүріп жатыр — келесі раундтан қосыласың.';return}
+    curVEnd=sAt+st.left;
+    if(vRd!==key){vRd=key;clearInterval(tick);
+      startVote({items:st.vt,names:st.nm,label:`Раунд ${st.round} / ${st.R} · ${TH[st.th].t}`,endsAt:()=>isHost?H.vends:curVEnd,canSkip:isHost,
+        onDone:v=>{myV=v;if(!isHost)send({t:'vote',rd:st.round+'-'+st.th,v})}});
+    }
+  }else if(st.ph==='res'&&st.res){
+    clearInterval(tick);clearInterval(vtick);
+    renderRes({round:st.round,R:st.R,th:st.th,rows:st.res.rows,gain:st.res.gain,names:st.nm,total:st.total,me:myIdx,isHost,last:st.round>=st.R});
+  }else if(st.ph==='end'){if(st.ud)saveGame(gid+'-'+(st.gn||1),st.ud,st.nm,st.total);renderEnd(st.nm,st.total)}
+  if(st.ph==='lobby')renderInv();
+}
+let curEnd=0,curVEnd=0;
+$('gSkip').addEventListener('click',()=>{if(isHost&&H&&H.ph==='play'){H.ends=Math.min(H.ends,Date.now());hostBroadcast()}});
+$('vSkip').addEventListener('click',()=>{if(isHost&&H&&H.ph==='vote'){H.vends=Math.min(H.vends,Date.now());hostBroadcast()}});
+$('lStart').addEventListener('click',()=>{H.R=lRounds();H.sec=lSec();H.sc=$('lCnt').checked?1:0;hostStartRound()});
+$('rNext').addEventListener('click',()=>{
+  if(mode==='local'){L.round>=L.R?renderEnd(L.names,L.total):localRound();return}
+  if(!isHost)return;if(H.round>=H.R){H.ph='end';hostBroadcast()}else hostStartRound();
+});
+$('eAgain').addEventListener('click',()=>{
+  if(mode==='local'){L.round=0;L.total=L.names.map(()=>0);L.ord=shuffle(TH.length);localRound();return}
+  if(isHost){H.round=0;H.gn=(H.gn||1)+1;H.total=H.total.map(()=>0);H.ord=shuffle(TH.length);H.ph='lobby';H.res=null;hostBroadcast()}else{$('lWait').textContent='Жүргізуші жаңа ойын ашқанша күте тұр…'}
+});
+function leave(){clearInterval(vtick);vRd='';invited=new Set();clearInterval(helloTimer);clearInterval(tick);clearInterval(hostTimer);clearTimeout(joinTimer);mqUnsub(roomTopic);roomTopic='';mode=null;isHost=false;H=null;S=null;myRd='';gid='';conn=false;setStatus();show('sHome')}
+$('eHome').addEventListener('click',leave);
+$('home').addEventListener('click',leave);
+$('bCreate').addEventListener('click',()=>enterRoom(newCode(),true));
+$('bJoin').addEventListener('click',()=>{$('joinForm').classList.toggle('hide');$('joinCode').focus()});
+$('joinForm').addEventListener('submit',e=>{e.preventDefault();const c=$('joinCode').value.replace(/\D/g,'');if(!/^[0-9]{4}$/.test(c)){$('homeMsg').textContent='Код 4 цифрдан тұрады.';return}enterRoom(c,false)});
+}
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script>
+</body>
+</html>
