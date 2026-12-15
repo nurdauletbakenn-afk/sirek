@@ -98,6 +98,12 @@ input{min-height:54px;border:3px solid var(--edge);border-radius:16px;background
 .steps b{font-family:Montserrat,sans-serif;font-size:44px;font-weight:900;color:var(--r);display:block;line-height:1}
 .steps h3{font-size:22px;margin:8px 0 6px}
 .steps p{margin:0;font-weight:700}
+.mds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 4px;max-width:560px}
+.mds button{min-height:62px;padding:8px 6px;border-radius:14px;box-shadow:3px 3px 0 var(--edge);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:14px;line-height:1.15;text-align:center}
+.mds button small{font-family:Nunito,sans-serif;font-size:12px;font-weight:800;opacity:.75}
+.mds button.on{background:var(--ink);color:var(--paper)}
+.hero p.mdd,.mdd{font-size:15px;margin:8px 0 0;max-width:34em;font-weight:700;min-height:2.8em}
+@media(max-width:520px){.mds{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:780px){.hero{grid-template-columns:1fr}.stage{min-height:330px}.ans{font-size:17px}.ans:nth-child(2){top:105px}.ans:nth-child(3){top:205px}.stamp{top:210px}.steps{grid-template-columns:1fr}}
 </style>
 <main id="sHome">
@@ -106,6 +112,7 @@ input{min-height:54px;border:3px solid var(--edge);border-radius:16px;background
       <h1>Достарың <em>ойламайтынды</em> айт.</h1>
       <p>Тақырып шығады — бәрің бір уақытта жауап жазасыңдар. Сен айтқанды басқалар айтпаса, ұпай сенікі. Қазақтың тарихы, тілі, табиғаты, дәстүрі, бүгінгі мәдениеті — <span id="thN">52</span> тақырып, 2500-ге жуық жауап.</p>
       <div class="namebox"><label for="myName">Атың</label><input id="myName" maxlength="14" placeholder="Мысалы, Айгерім"></div>
+      <div class="mds" id="hMd" role="group" aria-label="Ойын режимі"></div><p class="mdd" id="hMdD"></p>
       <div class="acts">
         <button class="go" id="bCreate">Бөлме ашу</button>
         <button id="bJoin">Кодпен кіру</button>
@@ -145,6 +152,14 @@ input{min-height:54px;border:3px solid var(--edge);border-radius:16px;background
 .step button{width:56px;font-size:26px;padding:0}
 .tog{display:flex;gap:10px;align-items:center;font-weight:800;margin:0 0 18px;cursor:pointer}
 .tog input{width:24px;height:24px;min-height:0;accent-color:var(--r)}
+.teams{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;width:100%}
+.team{border:3px solid var(--edge);border-radius:16px;padding:8px 10px;background:var(--soft)}
+.team h4{margin:0 0 6px;font-family:Montserrat,sans-serif;font-size:15px}
+.team.t0 h4{color:var(--r)}.team.t1 h4{color:var(--b)}
+.team .pls{margin:0;gap:6px}.team .pl{padding:4px 10px;font-size:14px;cursor:pointer}
+.tb{display:inline-block;color:#fff;border-radius:8px;padding:0 8px;margin-left:8px;font-size:12px;font-weight:900;vertical-align:middle;font-family:Montserrat,sans-serif}
+.tb.t0,.dt.t0{background:var(--r)}.tb.t1,.dt.t1{background:var(--b)}
+.dt{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;border:2px solid var(--edge);vertical-align:-1px;flex:none}
 @media(max-width:780px){.lobby{grid-template-columns:1fr}}
 </style>
 <main id="sLobby" class="hide"><div class="wrap lobby">
@@ -154,15 +169,20 @@ input{min-height:54px;border:3px solid var(--edge);border-radius:16px;background
     <p class="mute" style="margin:0">Олар осы сайтты ашып, «Кодпен кіру» батырмасын басады.</p>
   </div>
   <div class="card">
+    <p id="lMode" style="font-weight:700;margin:0 0 12px"></p>
     <div class="lbl">Ойыншылар · <span id="lCount"></span></div>
     <div class="pls" id="lPlayers"></div>
+    <button class="mini hide" id="lSwap" style="margin:-4px 0 14px">Команданы ауыстыру</button>
     <div class="lbl">Досты шақыру</div>
     <div class="inv" id="lInv"></div>
     <div id="lHost">
+      <div class="lbl">Режим</div>
+      <div class="mds" id="lMd"></div><p class="mdd mute" id="lMdD" style="margin-bottom:14px"></p>
       <div class="lbl">Раунд саны</div>
       <div class="step" id="lR"><button data-d="-1" aria-label="Азайту">−</button><b>5</b><button data-d="1" aria-label="Көбейту">+</button></div>
-      <div class="lbl">Раундтағы уақыт, секунд</div>
-      <div class="seg" id="lSec"><button data-n="30">30</button><button data-n="45" class="on">45</button><button data-n="60">60</button><button data-n="90">90</button></div>
+      <div id="lSecW"><div class="lbl">Раундтағы уақыт, секунд</div>
+      <div class="seg" id="lSec"><button data-n="30">30</button><button data-n="45" class="on">45</button><button data-n="60">60</button><button data-n="90">90</button></div></div>
+      <p class="lbl hide" id="lSecN" style="margin:0 0 18px"></p>
       <label class="tog"><input type="checkbox" id="lCnt" checked> Ойын кезінде басқалардың жауап санын көрсету</label>
       <button class="go" id="lStart" style="width:100%;font-size:19px">Бастау</button>
       <p class="mute" id="lHint" style="font-size:14px"></p>
@@ -208,11 +228,17 @@ input{min-height:54px;border:3px solid var(--edge);border-radius:16px;background
 .live span{background:var(--paper);border:2px solid var(--edge);border-radius:999px;padding:1px 10px}
 .live span.me{background:var(--ink);color:var(--paper)}
 .live b{font-family:Montserrat,sans-serif;margin-left:4px}
+.live span.t0b{background:var(--r);color:#fff}.live span.t1b{background:var(--b);color:#fff}
+.feed{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 14px;font-size:13px;font-weight:800}
+.feed .fc{border:2px dashed var(--edge);border-radius:10px;padding:1px 8px;background:var(--paper)}
+.feed .fc small{opacity:.6;margin-left:4px;font-weight:700}
+.feed .fh{width:100%;font-size:12px;opacity:.75}
 </style>
 <main id="sPlay" class="hide"><div class="wrap play">
   <div class="top"><div><div class="lbl" id="gRound"></div><h2 class="theme" id="gTheme"></h2></div><div style="text-align:right"><div class="clock" id="gClock">45</div><button class="mini hide" id="gSkip">Раундты аяқтау</button></div></div>
   <div class="tbar"><i id="gBar"></i></div>
   <div class="live" id="gLive"></div>
+  <div class="feed" id="gFeed"></div>
   <form class="inrow" id="gForm" autocomplete="off"><input id="gIn" placeholder="Жаз да, Enter бас" enterkeyhint="enter" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><button class="go">Айту</button></form>
   <div class="msg" id="gMsg"></div>
   <div class="lbl" id="gMineL"></div>
@@ -233,7 +259,8 @@ input{min-height:54px;border:3px solid var(--edge);border-radius:16px;background
 .row.uniq .who{color:#ffe1de}
 .row.uniq .who::before{content:'ТЕК ';font-weight:900;color:#fff}
 .row .tag{display:inline-block;font-size:12px;font-weight:900;border:2px solid currentColor;border-radius:8px;padding:0 6px;margin-left:8px;vertical-align:middle}
-.row.no{opacity:.55}.row.no b{text-decoration:line-through}
+.row.no{opacity:.55}.row.no b{text-decoration:line-through}.row.dup{opacity:.6}
+.bsep{border-top:2px dashed var(--edge);margin:14px 0 6px;opacity:.4}
 .chip.q{border-style:dashed;background:var(--soft)}
 .fact{background:var(--b);color:#fff;border:3px solid var(--edge);border-radius:20px;padding:16px 18px;font-weight:700;margin-top:18px;box-shadow:5px 5px 0 var(--edge)}
 .fact b{display:block;font-family:Montserrat,sans-serif;font-size:14px;opacity:.85}
@@ -287,7 +314,7 @@ input{min-height:54px;border:3px solid var(--edge);border-radius:16px;background
 </style>
 <main id="sEnd" class="hide"><div class="wrap end">
   <div class="lbl">Ойын аяқталды</div>
-  <h2><span id="eWin" style="color:var(--r)"></span> жеңді!</h2>
+  <h2 id="eH"></h2>
   <div class="pod" id="ePod"></div>
   <div class="endlist" id="eRest"></div>
   <div class="acts" style="justify-content:center"><button class="go" id="eAgain">Тағы ойнау</button><button id="eHome">Басты бетке</button></div>
@@ -324,11 +351,14 @@ input{min-height:54px;border:3px solid var(--edge);border-radius:16px;background
 <main id="sSetup" class="hide"><div class="wrap setup">
   <h2>Бір телефонда</h2>
   <p style="font-weight:700">Әр раундта телефонды кезекпен ұстатасыңдар: әркім жасырын жазады, соңында бәрін салыстырамыз.</p>
+  <div class="lbl">Режим</div>
+  <div class="mds" id="sMd"></div><p class="mdd mute" id="sMdD"></p>
   <div id="sList"></div>
   <div class="lbl" style="margin-top:14px">Раунд саны</div>
   <div class="step" id="sR"><button data-d="-1" aria-label="Азайту">−</button><b>5</b><button data-d="1" aria-label="Көбейту">+</button></div>
-  <div class="lbl">Раундтағы уақыт, секунд</div>
-  <div class="seg" id="sSec"><button data-n="30">30</button><button data-n="45" class="on">45</button><button data-n="60">60</button><button data-n="90">90</button></div>
+  <div id="sSecW"><div class="lbl">Раундтағы уақыт, секунд</div>
+  <div class="seg" id="sSec"><button data-n="30">30</button><button data-n="45" class="on">45</button><button data-n="60">60</button><button data-n="90">90</button></div></div>
+  <p class="lbl hide" id="sSecN" style="margin:0 0 18px"></p>
   <div class="acts"><button id="sAdd">+ Ойыншы</button><button class="go" id="sGo">Бастау</button></div>
 </div></main>
 
@@ -572,7 +602,7 @@ function find(th,raw){const n=norm(raw);if(n.length<2)return -1;
   th.e.forEach((x,k)=>x.keys.forEach(key=>test(key,k)));th.w.forEach((k,word)=>test(word,k));
   return one(best)}
 
-const VOTE_SECS=20,MAXP=20;
+const VOTE_SECS=20,MAXP=20,BLZ=10;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SCR=['sHome','sLobby','sPass','sPlay','sRes','sEnd','sSetup','sVote'];
@@ -580,7 +610,7 @@ function show(id){SCR.forEach(s=>$(s).classList.toggle('hide',s!==id));window.sc
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 function shuffle(n){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function seg(id){const el=$(id);el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});return()=>+el.querySelector('.on').dataset.n}
-function stepper(id,def,min,max){const el=$(id),b=el.querySelector('b');let v=def;b.textContent=v;el.addEventListener('click',e=>{const x=e.target.closest('button');if(!x)return;v=Math.min(max,Math.max(min,v+(+x.dataset.d)));b.textContent=v});return()=>v}
+function stepper(id,def,min,max){const el=$(id),b=el.querySelector('b');let v=def;b.textContent=v;el.addEventListener('click',e=>{const x=e.target.closest('button');if(!x)return;v=Math.min(max,Math.max(min,v+(+x.dataset.d)));b.textContent=v});const g=()=>v;g.set=n=>{v=n;b.textContent=v};return g}
 const lRounds=stepper('lR',5,1,15),sRounds=stepper('sR',5,1,15),lSec=seg('lSec'),sSec=seg('sSec');
 $('myName').value=store.get('sirek-name')||'';
 const myName=()=>{const v=$('myName').value.trim().slice(0,14);store.set('sirek-name',v);return v||'Ойыншы'};
@@ -590,19 +620,27 @@ const myName=()=>{const v=$('myName').value.trim().slice(0,14);store.set('sirek-
 // жол: [x, m, p, f] — x: жауап нөмірі не мәтін, m: кім жазды (бит-маска), p: ұпай, f: 1 бірегей, 2 дауыспен өтті, 4 өтпеді
 const bits=m=>{const r=[];for(let i=0;m;i++,m=Math.floor(m/2))if(m%2)r.push(i);return r};
 function disputes(list,th){const g={};list.forEach((o,pi)=>(o.u||[]).forEach(t=>{const s=String(t).slice(0,30).trim(),n=norm(s);if(n.length<2||find(TH[th],s)>=0)return;if(!g[n])g[n]=[s,0];g[n][1]|=(1<<pi)}));return Object.values(g).slice(0,15)}
-function score(list,th,items,acc){const E=TH[th].e,N=list.length,cnt={},gain=list.map(()=>0),rows=[];
+// o.md: 0 классика, 1 блиц, 2 командалық, 3 жалғыз жауап; o.tm: әр ойыншының командасы (0/1). f&16 — қайталанды
+function score(list,th,items,acc,o){o=o||{};const md=o.md||0,tm=o.tm||[];const E=TH[th].e,N=list.length,cnt={},gain=list.map(()=>0),rows=[];
   list.forEach((o,pi)=>(o.a||[]).forEach(k=>{cnt[k]=(cnt[k]||0)|(1<<pi)}));
-  const add=(x,m,base,f)=>{const who=bits(m),u=who.length===1&&N>1&&base>0&&!(f&8);const p=base?base+(u?2:0):0;who.forEach(i=>gain[i]+=p);rows.push([x,m,p,(f&7)|(u?1:0)])};
+  const add=(x,m,base,f)=>{const who=bits(m);let fl=f&7,p=0;
+    if(md===2){const ts=new Set(who.map(i=>tm[i]||0));let dup=false;ts.forEach(t=>{const mem=who.filter(i=>(tm[i]||0)===t);if(mem.length>1){dup=true;return}const q=base?base+(ts.size===1&&!(f&8)?2:0):0;gain[mem[0]]+=q;p=Math.max(p,q)});if(ts.size===1&&!dup&&base)fl|=1;if(dup)fl|=16}
+    else if(md===3){const u=who.length===1&&base>0;p=u?base+(f&8?0:2):0;if(u)fl|=1;else if(base)fl|=16;who.forEach(i=>gain[i]+=p)}
+    else{const u=who.length===1&&N>1&&base>0&&!(f&8);p=base?base+(u?2:0):0;who.forEach(i=>gain[i]+=p);if(u)fl|=1}
+    rows.push([x,m,p,fl])};
   for(const k in cnt){const e=E[k];add(+k,cnt[k],e.fx||e.tr,e.fx?8:0)}
   (items||[]).forEach((it,i)=>acc&&acc[i]?add(it[0],it[1],2,2):rows.push([it[0],it[1],0,4]));
   rows.sort((a,b)=>b[2]-a[2]);return{rows,gain}}
-function renderRes(o){ // o:{round,R,th,rows,gain,names,total,me,isHost,last}
+function renderRes(o){ // o:{round,R,th,rows,gain,names,total,me,isHost,last,tm}
+  const dot=i=>o.tm?`<i class="dt t${o.tm[i]||0}"></i>`:'';
   const th=TH[o.th];
   $('rRound').textContent=`Раунд ${o.round} / ${o.R}`;
   $('rTheme').textContent=th.t;$('rFact').textContent=th.f;
-  $('rRows').innerHTML=o.rows.length?o.rows.map(r=>{const name=typeof r[0]==='number'?th.e[r[0]].name:r[0];const f=r[3];return`<div class="row ${f&1?'uniq':''} ${f&4?'no':''}"><b>${esc(name)}${f&2?'<span class="tag">дауыспен</span>':''}${f&4?'<span class="tag">өтпеді</span>':''}</b><span class="who">${bits(r[1]).map(i=>esc(o.names[i])).join(', ')}</span><span class="p">+${r[2]}</span></div>`}).join(''):'<p style="font-weight:800">Бұл раундта ешкім жауап бермеді.</p>';
+  $('rRows').innerHTML=o.rows.length?o.rows.map(r=>{const name=typeof r[0]==='number'?th.e[r[0]].name:r[0];const f=r[3];return`<div class="row ${f&1?'uniq':''} ${f&4?'no':''} ${f&16?'dup':''}"><b>${esc(name)}${f&2?'<span class="tag">дауыспен</span>':''}${f&4?'<span class="tag">өтпеді</span>':''}${f&16?'<span class="tag">қайталанды</span>':''}</b><span class="who">${bits(r[1]).map(i=>dot(i)+esc(o.names[i])).join(', ')}</span><span class="p">+${r[2]}</span></div>`}).join(''):'<p style="font-weight:800">Бұл раундта ешкім жауап бермеді.</p>';
   const ord=o.names.map((n,i)=>i).sort((a,b)=>o.total[b]-o.total[a]),mx=Math.max(1,...o.total);
-  $('rBoard').innerHTML=ord.map(i=>`<div class="brow"><span>${esc(o.names[i])}${i===o.me?' (сен)':''} <span class="g">+${o.gain[i]||0}</span></span><div><i style="width:${o.total[i]/mx*100}%"></i></div><span>${o.total[i]}</span></div>`).join('');
+  let tb='';if(o.tm){const tt=[0,0],tg=[0,0];o.names.forEach((n,i)=>{tt[o.tm[i]||0]+=o.total[i];tg[o.tm[i]||0]+=o.gain[i]||0});const tx=Math.max(1,...tt);
+    tb=[0,1].map(t=>`<div class="brow"><span style="color:var(--${t?'b':'r'})">${TEAMS[t]} <span class="g">+${tg[t]}</span></span><div><i style="width:${tt[t]/tx*100}%;background:var(--${t?'b':'r'})"></i></div><span>${tt[t]}</span></div>`).join('')+'<div class="bsep"></div>'}
+  $('rBoard').innerHTML=tb+ord.map(i=>`<div class="brow"><span>${dot(i)}${esc(o.names[i])}${i===o.me?' (сен)':''} <span class="g">+${o.gain[i]||0}</span></span><div><i style="width:${o.total[i]/mx*100}%"></i></div><span>${o.total[i]}</span></div>`).join('');
   $('rNext').classList.toggle('hide',!o.isHost);$('rWait').classList.toggle('hide',o.isHost);
   $('rNext').textContent=o.last?'Қорытынды':'Келесі раунд';
   show('sRes');
@@ -620,9 +658,14 @@ function startVote(o){
 $('vList').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b||!V||V.sent)return;const i=+b.dataset.i,v=+b.dataset.v;V.v[i]=V.v[i]===v?0:v;b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.v===V.v[i]))});
 function voteDone(){if(!V||V.sent)return;V.sent=true;clearInterval(vtick);$('vDone').classList.add('hide');$('vWait').classList.remove('hide');V.onDone&&V.onDone(V.v.slice())}
 $('vDone').addEventListener('click',voteDone);
-function renderEnd(names,total){
+function renderEnd(names,total,tm){
   const ord=names.map((n,i)=>i).sort((a,b)=>total[b]-total[a]);
-  $('eWin').textContent=names[ord[0]];
+  if(tm){const tt=[0,0];names.forEach((n,i)=>tt[tm[i]||0]+=total[i]);const w=tt[0]===tt[1]?-1:tt[0]>tt[1]?0:1,a=w<0?0:w;
+    $('eH').innerHTML=w<0?'Тең түсті!':`<span style="color:var(--${w?'b':'r'})">${TEAMS[w]}</span> жеңді!`;
+    $('ePod').innerHTML=(w<0?[0,1]:[1-a,a]).map(t=>`<div class="${w<0?'p2':t===a?'p1':'p2'}" style="${w<0||t===a?`background:var(--${t?'b':'r'});color:#fff`:''}"><b>${w<0?1:t===a?1:2}</b>${TEAMS[t]}<span>${tt[t]} ұпай</span></div>`).join('');
+    $('eRest').innerHTML=ord.map((i,k)=>`<div class="brow"><span><i class="dt t${tm[i]||0}"></i>${esc(names[i])}${k===0?' ★':''}</span><div><i style="width:${total[i]/Math.max(1,total[ord[0]])*100}%"></i></div><span>${total[i]}</span></div>`).join('')+'<p class="mute" style="font-weight:700;font-size:14px">★ — ойынның үздік ойыншысы</p>';
+    show('sEnd');return}
+  $('eH').innerHTML=`<span style="color:var(--r)">${esc(names[ord[0]])}</span> жеңді!`;
   const pod=[ord[1],ord[0],ord[2]];
   $('ePod').innerHTML=pod.map((i,k)=>i===undefined?'':`<div class="p${[2,1,3][k]}"><b>${[2,1,3][k]}</b>${esc(names[i])}<span>${total[i]} ұпай</span></div>`).join('');
   $('eRest').innerHTML=ord.slice(3).map((i,k)=>`<div class="brow"><span>${k+4}. ${esc(names[i])}</span><div><i style="width:0"></i></div><span>${total[i]}</span></div>`).join('');
@@ -633,7 +676,8 @@ function renderEnd(names,total){
 let P=null,tick=null; // P:{th, ans:[], onAns, endsAt()}
 function startPlay(o){
   P=o;P.ans=[];P.u=[];const th=TH[o.th];
-  $('gRound').textContent=o.label;$('gTheme').textContent=th.t;$('gMine').innerHTML='';$('gMineL').textContent='';
+  $('gRound').innerHTML=esc(o.label)+(o.team!=null?`<span class="tb t${o.team}">${TEAMS[o.team]}</span>`:'');$('gFeed').innerHTML='';
+  $('gIn').placeholder=o.single?'Бір ғана жауап — ең сирегін жаз':'Жаз да, Enter бас';$('gTheme').textContent=th.t;$('gMine').innerHTML='';$('gMineL').textContent='';
   $('gMsg').textContent='';$('gIn').value='';$('gForm').classList.remove('hide');$('gDone').classList.add('hide');$('gLive').innerHTML='';$('gSkip').classList.toggle('hide',!o.canSkip);
   show('sPlay');setTimeout(()=>$('gIn').focus(),60);
   clearInterval(tick);tick=setInterval(()=>{const left=Math.max(0,P.endsAt()-Date.now());$('gClock').textContent=Math.ceil(left/1000);$('gClock').classList.toggle('low',left<10000);$('gBar').style.width=left/(P.secs*10)+'%';if(!left){clearInterval(tick);$('gForm').classList.add('hide');$('gDone').classList.remove('hide');P.onEnd&&P.onEnd()}},150);
@@ -643,6 +687,11 @@ $('gForm').querySelector('button').addEventListener('pointerdown',e=>e.preventDe
 $('gForm').addEventListener('submit',e=>{
   e.preventDefault();const inp=$('gIn');inp.focus();const v=inp.value.trim();if(!v||!P)return;inp.value='';
   const k=find(TH[P.th],v);
+  if(P.single){const n=norm(v);if(k<0&&n.length<2){msg('Тым қысқа.',true);return}
+    const nm=k<0?v.slice(0,30):TH[P.th].e[k].name;if(k<0){P.ans=[];P.u=[nm]}else{P.ans=[k];P.u=[]}
+    $('gMine').innerHTML=`<span class="chip ${k<0?'q':''}">${esc(nm)}${k<0?' ?':''}</span>`;$('gMineL').textContent='Сенің жауабың';
+    msg((k<0?'Тізімде жоқ — дауысқа түседі. ':'Қабылданды. ')+'Уақыт біткенше ауыстыра аласың.');P.onAns&&P.onAns(P.ans,P.u);return}
+  if(P.mate){const w=k<0?P.mate(null,norm(v)):P.mate(k,null);if(w){msg(`Мұны ${w} жазып қойды — басқасын жаз.`,true);return}}
   if(k<0){const n=norm(v);if(n.length<2){msg('Тым қысқа.',true);return}
     if(P.u.some(x=>norm(x)===n)){msg('Мұны жазып қойдың.',true);return}
     if(P.u.length>=15){msg('Тізімде жоқ жауаптар тым көп.',true);return}
@@ -656,9 +705,29 @@ $('gForm').addEventListener('submit',e=>{
   P.onAns&&P.onAns(P.ans,P.u);
 });
 
+/* ---------- РЕЖИМДЕР ---------- */
+const MODES=[
+ {n:'Классика',s:'еркін',R:5,d:'Тақырыпқа сай есіңе түскеннің бәрін жаз. Сирек жауап көп ұпай береді, ешкім жазбаса тағы +2.'},
+ {n:'Блиц',s:'20 секунд',R:10,sec:20,d:'Әр раунд небәрі 20 секунд, келесі раунд өзі басталады. Ойлануға уақыт жоқ — жылдам жаз!'},
+ {n:'Командалық',s:'2 команда',R:5,d:'Қызылдар мен Көктер жарысады. Командаластарың не жазғанын көріп отырасың: бірдей жауап ұпай әкелмейді, сондықтан бөлісіп жазыңдар.'},
+ {n:'Жалғыз жауап',s:'1 жауап',R:7,sec:30,d:'Әр раундта бір ғана жауап. Басқа ешкім жазбаса — ұпай сенікі, біреу қайталаса — нөл. Ең сирегін тап!'}];
+const TEAMS=['Қызылдар','Көктер'];
+let curMd=Math.min(3,Math.max(0,+store.get('sirek-md')||0));
+function renderMds(){
+  document.querySelectorAll('.mds').forEach(el=>el.innerHTML=MODES.map((m,i)=>`<button type="button" data-md="${i}" class="${i===curMd?'on':''}" aria-pressed="${i===curMd}">${m.n}<small>${m.s}</small></button>`).join(''));
+  ['hMdD','lMdD','sMdD'].forEach(id=>$(id).textContent=MODES[curMd].d+(id==='sMdD'&&curMd===2?' Тізімде тақ орындағылар — Қызылдар, жұптағылар — Көктер.':''));
+  const fx=MODES[curMd].sec;['l','s'].forEach(p=>{$(p+'SecW').classList.toggle('hide',!!fx);$(p+'SecN').classList.toggle('hide',!fx);$(p+'SecN').textContent=fx?`Раундтағы уақыт: ${fx} секунд`:''});
+}
+function setMd(i){curMd=i;store.set('sirek-md',i);lRounds.set(MODES[i].R);sRounds.set(MODES[i].R);renderMds();
+  if(mode==='online'&&isHost&&H&&H.ph==='lobby'){H.md=i;hostBroadcast()}
+  if(!$('sSetup').classList.contains('hide'))renderSetup()}
+document.addEventListener('click',e=>{const b=e.target.closest('.mds button[data-md]');if(b)setMd(+b.dataset.md)});
+lRounds.set(MODES[curMd].R);sRounds.set(MODES[curMd].R);renderMds();
+const balT=tm=>tm.filter(t=>t===1).length<tm.filter(t=>t!==1).length?1:0;
+
 /* ---------- БІР ТЕЛЕФОН ---------- */
 let L=null,lnames=store.get('sirek-local')||['','',''];
-function renderSetup(){$('sList').innerHTML=lnames.map((n,i)=>`<div class="prow"><input data-i="${i}" value="${esc(n)}" placeholder="Ойыншы ${i+1}" maxlength="14"><button data-x="${i}" aria-label="Өшіру" ${lnames.length<=2?'disabled':''}>×</button></div>`).join('')}
+function renderSetup(){$('sList').innerHTML=lnames.map((n,i)=>`<div class="prow" style="align-items:center">${curMd===2?`<i class="dt t${i%2}"></i>`:''}<input data-i="${i}" value="${esc(n)}" placeholder="Ойыншы ${i+1}" maxlength="14"><button data-x="${i}" aria-label="Өшіру" ${lnames.length<=2?'disabled':''}>×</button></div>`).join('')}
 $('sList').addEventListener('input',e=>{if(e.target.dataset.i)lnames[+e.target.dataset.i]=e.target.value});
 $('sList').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(b&&lnames.length>2){lnames.splice(+b.dataset.x,1);renderSetup()}});
 $('sAdd').addEventListener('click',()=>{if(lnames.length<MAXP){lnames.push('');renderSetup()}});
@@ -666,13 +735,13 @@ $('bLocal').addEventListener('click',()=>{if(!lnames[0])lnames[0]=$('myName').va
 $('sGo').addEventListener('click',()=>{
   store.set('sirek-local',lnames);
   const names=lnames.map((n,i)=>n.trim()||`Ойыншы ${i+1}`);
-  L={names,R:sRounds(),sec:sSec(),round:0,ord:shuffle(TH.length),total:names.map(()=>0)};mode='local';localRound();
+  L={names,R:sRounds(),md:curMd,sec:MODES[curMd].sec||sSec(),round:0,ord:shuffle(TH.length),total:names.map(()=>0),tm:names.map((_,i)=>i%2)};mode='local';localRound();
 });
 function localRound(){L.round++;L.th=L.ord[(L.round-1)%L.ord.length];L.answers=[];L.cur=0;localPass()}
-function localPass(){$('pRound').textContent=`Раунд ${L.round} / ${L.R}`;$('pName').textContent=L.names[L.cur];show('sPass');$('pReady').focus()}
+function localPass(){$('pRound').textContent=`Раунд ${L.round} / ${L.R}`+(L.md?' · '+MODES[L.md].n:'')+(L.md===2?' · '+TEAMS[L.tm[L.cur]]:'');$('pName').textContent=L.names[L.cur];show('sPass');$('pReady').focus()}
 $('pReady').addEventListener('click',()=>{
   const ends=Date.now()+L.sec*1000;
-  startPlay({th:L.th,secs:L.sec,label:`Раунд ${L.round} / ${L.R} · ${L.names[L.cur]}`,endsAt:()=>ends,onEnd:()=>setTimeout(()=>{L.answers.push({a:P.ans.slice(),u:P.u.slice()});L.cur++;L.cur<L.names.length?localPass():localResults()},1200)});
+  startPlay({th:L.th,secs:L.sec,single:L.md===3,team:L.md===2?L.tm[L.cur]:null,label:`Раунд ${L.round} / ${L.R} · ${L.names[L.cur]}`,endsAt:()=>ends,onEnd:()=>setTimeout(()=>{L.answers.push({a:P.ans.slice(),u:P.u.slice()});L.cur++;L.cur<L.names.length?localPass():localResults()},1200)});
 });
 function localResults(){
   const items=disputes(L.answers,L.th);
@@ -680,8 +749,8 @@ function localResults(){
   localFinish([],[]);
 }
 function localFinish(items,acc){
-  const s=score(L.answers,L.th,items,acc);s.gain.forEach((g,i)=>L.total[i]+=g);
-  renderRes({round:L.round,R:L.R,th:L.th,rows:s.rows,gain:s.gain,names:L.names,total:L.total,me:-1,isHost:true,last:L.round>=L.R});
+  const s=score(L.answers,L.th,items,acc,{md:L.md,tm:L.tm});s.gain.forEach((g,i)=>L.total[i]+=g);
+  renderRes({round:L.round,R:L.R,th:L.th,rows:s.rows,gain:s.gain,names:L.names,total:L.total,me:-1,isHost:true,last:L.round>=L.R,tm:L.md===2?L.tm:null});
 }
 
 /* ---------- ХАБАР ЖЕТКІЗУ: екі ашық MQTT сервері қатар ---------- */
@@ -777,11 +846,17 @@ function renderRank(){
     :`<p style="font-weight:800;margin-top:18px">${wk?'Осы аптада':'Әзірге'} онлайн ойын болмады. Достарыңды жинап, бір ойын ойнаңдар!</p>`}
 $('rkList').addEventListener('click',e=>{const r=e.target.closest('.rrow');if(!r)return;rkOpen=rkOpen===r.dataset.u?'':r.dataset.u;renderRank()});
 // ойын кезінде кім қанша жауап жазды
-let live={},liveKey='',cntT=null,cntLast=0;
-function renderLive(){const st=S;if(mode!=='online'||!st||!st.sc||st.ph!=='play'){$('gLive').innerHTML='';return}
-  const rows=st.pl.map((id,i)=>[st.nm[i],live[id]||0,id===myId]).sort((a,b)=>b[1]-a[1]);
-  $('gLive').innerHTML=rows.map(r=>`<span class="${r[2]?'me':''}">${esc(r[2]?'Сен':r[0])}<b>${r[1]}</b></span>`).join('')}
-function sendCnt(){if(!S||!S.sc)return;const go=()=>{cntLast=Date.now();send({t:'cnt',rd:liveKey,n:live[myId]||0})};clearTimeout(cntT);const w=1200-(Date.now()-cntLast);w<=0?go():cntT=setTimeout(go,w)}
+let live={},liveA={},liveKey='',cntT=null,cntLast=0;
+function renderLive(){const st=S;if(mode!=='online'||!st||st.ph!=='play'){$('gLive').innerHTML='';$('gFeed').innerHTML='';return}
+  const md=st.md||0;let html='';
+  if(st.sc){if(md===2){const tc=[0,0];st.pl.forEach((id,i)=>tc[st.tm[i]||0]+=live[id]||0);html=[0,1].map(t=>`<span class="t${t}b">${TEAMS[t]}<b>${tc[t]}</b></span>`).join('')}
+    else{const rows=st.pl.map((id,i)=>[st.nm[i],live[id]||0,id===myId]).sort((a,b)=>b[1]-a[1]);html=rows.map(r=>`<span class="${r[2]?'me':''}">${esc(r[2]?'Сен':r[0])}<b>${md===3?(r[1]?'✓':'…'):r[1]}</b></span>`).join('')}}
+  $('gLive').innerHTML=html;
+  if(md===2){const me=st.pl.indexOf(myId),myT=st.tm[me]||0,E=TH[st.th].e,it=[];
+    st.pl.forEach((id,i)=>{if(id===myId||(st.tm[i]||0)!==myT||!liveA[id])return;liveA[id].a.forEach(k=>E[k]&&it.push([E[k].name,st.nm[i]]));liveA[id].u.forEach(s=>it.push([s+' ?',st.nm[i]]))});
+    $('gFeed').innerHTML=it.length?'<div class="fh">Командаластарың жазды — қайталама:</div>'+it.slice(-40).reverse().map(x=>`<span class="fc">${esc(x[0])}<small>${esc(x[1])}</small></span>`).join(''):'<div class="fh">Командаластарыңның жауаптары осында шығады.</div>'}
+  else $('gFeed').innerHTML=''}
+function sendCnt(){if(!S||!(S.sc||S.md===2))return;const tmd=S.md===2;const go=()=>{cntLast=Date.now();send(Object.assign({t:'cnt',rd:liveKey,n:live[myId]||0},tmd?{a:myAns.slice(0,200),u:myU.slice(0,15)}:{}))};clearTimeout(cntT);const w=(tmd?500:1200)-(Date.now()-cntLast);w<=0?go():cntT=setTimeout(go,w)}
 setTimeout(()=>{renderFriends();renderInv();mqInit();uconnect()});
 
 /* ---------- ОНЛАЙН БӨЛМЕ (ntfy.sh арқылы) ---------- */
@@ -807,23 +882,25 @@ function connect(){
 function roomOpen(){
   conn=MQ.some(c=>c.connected)||!!(NT&&NT[roomTopic]&&NT[roomTopic].readyState===1);setStatus();if(mode!=='online'||!conn)return;
   {
-    if(isHost){if(!H){H={ph:'lobby',R:5,sec:45,sc:1,gn:1,round:0,th:-1,left:0,pl:[myId],nm:[myName()],ud:[UID],total:[0],res:null};H.ord=shuffle(TH.length)}hostBroadcast()}
+    if(isHost){if(!H){H={ph:'lobby',R:5,sec:45,sc:1,gn:1,md:curMd,tm:[0],round:0,th:-1,left:0,pl:[myId],nm:[myName()],ud:[UID],total:[0],res:null};H.ord=shuffle(TH.length)}hostBroadcast()}
     else{send({t:'hello',nm:myName(),u:UID});clearTimeout(joinTimer);joinTimer=setTimeout(()=>{if(!S){$('homeMsg').textContent='Жүргізушіні күтудеміз… Кодты тексер, ал жүргізуші ойын бетін ашық ұстасын.';}},8000)}
   }
 }
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||mode!=='online')return;setTimeout(()=>{if(isHost)hostBroadcast();else send({t:'hello',nm:myName(),u:UID})},800)});
 function onMsg(o){
   if(o.from===myId)return;
-  if(o.t==='cnt'){if(o.rd===liveKey&&Number.isInteger(o.n)&&(!gid||o.g===gid)){live[o.from]=Math.min(99,o.n);renderLive()}return}
+  if(o.t==='cnt'){if(o.rd===liveKey&&Number.isInteger(o.n)&&(!gid||o.g===gid)){live[o.from]=Math.min(99,o.n);
+    if(Array.isArray(o.a))liveA[o.from]={a:o.a.filter(k=>Number.isInteger(k)).slice(0,200),u:(Array.isArray(o.u)?o.u:[]).filter(s=>typeof s==='string').slice(0,15).map(s=>s.slice(0,30))};renderLive()}return}
   if(isHost){
     if(o.g&&o.g!==gid)return;
     if(o.t==='hello'&&typeof o.nm==='string'){
       const uu=/^[0-9]{7}$/.test(o.u||'')?o.u:'';
-      if(!H.pl.includes(o.from)&&H.pl.length<MAXP&&(H.ph==='lobby')){H.pl.push(o.from);H.nm.push(o.nm.slice(0,14)||'Ойыншы');H.ud.push(uu);H.total.push(0)}
+      if(!H.pl.includes(o.from)&&H.pl.length<MAXP&&(H.ph==='lobby')){H.tm.push(balT(H.tm));H.pl.push(o.from);H.nm.push(o.nm.slice(0,14)||'Ойыншы');H.ud.push(uu);H.total.push(0)}
       else if(!H.pl.includes(o.from)){H.wait=H.wait||{};H.wait[o.from]=[o.nm.slice(0,14)||'Ойыншы',uu]}
       if(Date.now()-lastSend>1500)hostBroadcast();else{clearTimeout(window.__hb);window.__hb=setTimeout(hostBroadcast,1600)}
     }else if(o.t==='ans'&&H.ph==='play'&&o.rd===H.round+'-'+H.th&&Array.isArray(o.a)){
       const i=H.pl.indexOf(o.from);if(i>=0)H.got[i]={a:o.a.filter(k=>Number.isInteger(k)&&k>=0&&k<TH[H.th].e.length).slice(0,200),u:(Array.isArray(o.u)?o.u:[]).filter(s=>typeof s==='string').slice(0,15).map(s=>s.slice(0,30))};
+    }else if(o.t==='team'&&H.ph==='lobby'){const i=H.pl.indexOf(o.from);if(i>=0){H.tm[i]=1-(H.tm[i]||0);hostBroadcast()}
     }else if(o.t==='vote'&&H.ph==='vote'&&o.rd===H.round+'-'+H.th&&Array.isArray(o.v)){
       const i=H.pl.indexOf(o.from);if(i>=0)H.votes[i]=o.v.slice(0,15).map(x=>x>0?1:x<0?-1:0);
     }
@@ -839,7 +916,7 @@ function hostBroadcast(){if(!H)return;H.left=H.ph==='play'?Math.max(0,H.ends-Dat
   if(st.res){let rows=st.res.rows;while(JSON.stringify(st).length>3600&&rows.length>5){rows=rows.slice(0,Math.floor(rows.length*0.8));st.res={...st.res,rows}}}
   S=st;sAt=Date.now();lastSend=Date.now();send({t:'st',st});render()}
 function hostFinish(acc){
-const list=H.got.map(o=>o||{a:[],u:[]});const s=score(list,H.th,H.items||[],acc);s.gain.forEach((g,i)=>H.total[i]+=g);H.res=s;H.ph='res';H.vt=null;hostBroadcast();
+const list=H.got.map(o=>o||{a:[],u:[]});const s=score(list,H.th,H.items||[],acc,{md:H.md,tm:H.tm});s.gain.forEach((g,i)=>H.total[i]+=g);H.res=s;H.ph='res';H.resAt=Date.now();H.vt=null;hostBroadcast();
 }
 function hostLoop(){
   if(!H)return;
@@ -853,10 +930,11 @@ function hostLoop(){
     const all=H.votes.every(v=>v);
     if(all||Date.now()>H.vends+3000){const acc=H.vt.map((_,j)=>{let y=0,n=0;H.votes.forEach(v=>{if(v){if(v[j]>0)y++;else if(v[j]<0)n++}});return y>n});hostFinish(acc)}
     else if(Date.now()-lastSend>15000)hostBroadcast();
-  }else if(Date.now()-lastSend>15000)hostBroadcast(); // жаңа келгендер үшін
+  }else if(H.ph==='res'&&H.md===1&&H.round<H.R&&Date.now()>H.resAt+BLZ*1000)hostStartRound();
+  else if(Date.now()-lastSend>15000)hostBroadcast(); // жаңа келгендер үшін
 }
 function hostStartRound(){
-  if(H.wait){for(const id in H.wait)if(!H.pl.includes(id)&&H.pl.length<MAXP){H.pl.push(id);H.nm.push(H.wait[id][0]);H.ud.push(H.wait[id][1]);H.total.push(0)}H.wait=null}
+  if(H.wait){for(const id in H.wait)if(!H.pl.includes(id)&&H.pl.length<MAXP){H.tm.push(balT(H.tm));H.pl.push(id);H.nm.push(H.wait[id][0]);H.ud.push(H.wait[id][1]);H.total.push(0)}H.wait=null}
   H.round++;H.th=H.ord[(H.round-1)%H.ord.length];H.ends=Date.now()+H.sec*1000;H.ph='play';H.res=null;H.vt=null;H.items=null;myV=null;H.got=H.pl.map(()=>null);hostBroadcast();
 }
 function render(){
@@ -865,17 +943,23 @@ function render(){
   if(st.ph==='lobby'){
     myRd='';lastPh='';show('sLobby');
     $('lCount').textContent=st.nm.length;
-    $('lPlayers').innerHTML=st.nm.map((n,i)=>`<span class="pl ${st.pl[i]===myId?'me':''}">${esc(n)}${i===0?' ★':''}</span>`).join('');
+    const md=st.md||0,tm=st.tm||[],chip=i=>`<span class="pl ${st.pl[i]===myId?'me':''}" data-i="${i}">${esc(st.nm[i])}${i===0?' ★':''}</span>`;
+    $('lMode').innerHTML=`Режим: <b>${MODES[md].n}</b> — ${esc(MODES[md].d)}`;$('lMode').classList.toggle('hide',isHost);
+    $('lPlayers').innerHTML=md===2?'<div class="teams">'+[0,1].map(t=>`<div class="team t${t}"><h4>${TEAMS[t]}</h4><div class="pls">${st.nm.map((n,i)=>(tm[i]||0)===t?chip(i):'').join('')||'<span class="mute" style="font-size:13px;font-weight:700">бос</span>'}</div></div>`).join('')+'</div>':st.nm.map((n,i)=>chip(i)).join('');
+    $('lSwap').classList.toggle('hide',md!==2||myIdx<0);
     $('lHost').classList.toggle('hide',!isHost);$('lWait').classList.toggle('hide',isHost);$('lWait').textContent='Жүргізуші ойынды бастағанша күте тұр…';
-    $('lStart').disabled=st.nm.length<2;$('lHint').textContent=st.nm.length<2?'Кемінде 2 ойыншы керек. Кодты достарыңа жібер.':'';
+    const t1=tm.filter(t=>t===1).length,bad=md===2&&(t1===0||t1===st.nm.length);
+    $('lStart').disabled=st.nm.length<2||bad;$('lHint').textContent=st.nm.length<2?'Кемінде 2 ойыншы керек. Кодты достарыңа жібер.':bad?'Екі командада да кемінде бір ойыншы болсын.':md===2?'Ойыншының атын бассаң, командасы ауысады.':'';
   }else if(st.ph==='play'){
     const key=st.round+'-'+st.th;
     if(myIdx<0){show('sLobby');$('lHost').classList.add('hide');$('lWait').classList.remove('hide');$('lWait').textContent='Ойын жүріп жатыр — келесі раундтан қосыласың.';return}
     curEnd=sAt+st.left;
     if(myRd!==key){
-      myRd=key;myAns=[];myU=[];myV=null;live={};liveKey=key;
-      startPlay({th:st.th,secs:st.sec||45,canSkip:isHost,label:`Раунд ${st.round} / ${st.R}`,endsAt:()=>isHost?H.ends:curEnd,
-        onAns:(a,u)=>{myAns=a.slice();myU=u.slice();live[myId]=myAns.length+myU.length;renderLive();sendCnt()},
+      myRd=key;myAns=[];myU=[];myV=null;live={};liveA={};liveKey=key;
+      const md=st.md||0,myT=md===2?(st.tm[myIdx]||0):null;
+      startPlay({th:st.th,secs:st.sec||45,canSkip:isHost,single:md===3,team:myT,label:`Раунд ${st.round} / ${st.R}`+(md?' · '+MODES[md].n:''),endsAt:()=>isHost?H.ends:curEnd,
+        mate:md===2?(k,n)=>{const s=S;for(const id in liveA){if(id===myId)continue;const j=s.pl.indexOf(id);if(j<0||(s.tm[j]||0)!==myT)continue;const x=liveA[id];if(k!=null&&x.a.includes(k))return s.nm[j];if(n&&x.u.some(t=>norm(t)===n))return s.nm[j]}return ''}:null,
+        onAns:(a,u)=>{myAns=a.slice();myU=u.slice();live[myId]=myAns.length+myU.length;liveA[myId]={a:myAns,u:myU};renderLive();sendCnt()},
         onEnd:()=>{if(!isHost&&sentRd!==key){sentRd=key;send({t:'ans',rd:key,a:myAns,u:myU})}}});
     }
     renderLive();
@@ -889,23 +973,28 @@ function render(){
     }
   }else if(st.ph==='res'&&st.res){
     clearInterval(tick);clearInterval(vtick);
-    renderRes({round:st.round,R:st.R,th:st.th,rows:st.res.rows,gain:st.res.gain,names:st.nm,total:st.total,me:myIdx,isHost,last:st.round>=st.R});
-  }else if(st.ph==='end'){if(st.ud)saveGame(gid+'-'+(st.gn||1),st.ud,st.nm,st.total);renderEnd(st.nm,st.total)}
+    renderRes({round:st.round,R:st.R,th:st.th,rows:st.res.rows,gain:st.res.gain,names:st.nm,total:st.total,me:myIdx,isHost,last:st.round>=st.R,tm:st.md===2?st.tm:null});
+    const rk='r'+gid+st.round;if(st.md===1&&st.round<st.R){if(bzKey!==rk){bzKey=rk;bzEnd=Date.now()+(isHost?Math.max(0,H.resAt+BLZ*1000-Date.now()):BLZ*1000-500);clearInterval(bzT);
+      const up=()=>{const s=Math.max(0,Math.ceil((bzEnd-Date.now())/1000));$('rNext').textContent=`Келесі раунд · ${s}`;$('rWait').textContent=`Келесі раунд ${s} секундтан кейін…`;if(!s||S!==st&&S.ph!=='res')clearInterval(bzT)};up();bzT=setInterval(up,250)}}
+    else{clearInterval(bzT);$('rWait').textContent='Жүргізуші келесі раундты ашады…'}
+  }else if(st.ph==='end'){if(st.ud)saveGame(gid+'-'+(st.gn||1),st.ud,st.nm,st.total);renderEnd(st.nm,st.total,st.md===2?st.tm:null)}
   if(st.ph==='lobby')renderInv();
 }
-let curEnd=0,curVEnd=0;
+let curEnd=0,curVEnd=0,bzT=null,bzKey='',bzEnd=0;
+$('lSwap').addEventListener('click',()=>{if(!S||S.ph!=='lobby')return;if(isHost){H.tm[0]=1-(H.tm[0]||0);hostBroadcast()}else send({t:'team'})});
+$('lPlayers').addEventListener('click',e=>{const c=e.target.closest('[data-i]');if(!c||!isHost||!H||H.ph!=='lobby'||H.md!==2)return;const i=+c.dataset.i;H.tm[i]=1-(H.tm[i]||0);hostBroadcast()});
 $('gSkip').addEventListener('click',()=>{if(isHost&&H&&H.ph==='play'){H.ends=Math.min(H.ends,Date.now());hostBroadcast()}});
 $('vSkip').addEventListener('click',()=>{if(isHost&&H&&H.ph==='vote'){H.vends=Math.min(H.vends,Date.now());hostBroadcast()}});
-$('lStart').addEventListener('click',()=>{H.R=lRounds();H.sec=lSec();H.sc=$('lCnt').checked?1:0;hostStartRound()});
+$('lStart').addEventListener('click',()=>{H.md=curMd;H.R=lRounds();H.sec=MODES[H.md].sec||lSec();H.sc=$('lCnt').checked?1:0;hostStartRound()});
 $('rNext').addEventListener('click',()=>{
-  if(mode==='local'){L.round>=L.R?renderEnd(L.names,L.total):localRound();return}
+  if(mode==='local'){L.round>=L.R?renderEnd(L.names,L.total,L.md===2?L.tm:null):localRound();return}
   if(!isHost)return;if(H.round>=H.R){H.ph='end';hostBroadcast()}else hostStartRound();
 });
 $('eAgain').addEventListener('click',()=>{
   if(mode==='local'){L.round=0;L.total=L.names.map(()=>0);L.ord=shuffle(TH.length);localRound();return}
   if(isHost){H.round=0;H.gn=(H.gn||1)+1;H.total=H.total.map(()=>0);H.ord=shuffle(TH.length);H.ph='lobby';H.res=null;hostBroadcast()}else{$('lWait').textContent='Жүргізуші жаңа ойын ашқанша күте тұр…'}
 });
-function leave(){clearInterval(vtick);vRd='';invited=new Set();clearInterval(helloTimer);clearInterval(tick);clearInterval(hostTimer);clearTimeout(joinTimer);mqUnsub(roomTopic);roomTopic='';mode=null;isHost=false;H=null;S=null;myRd='';gid='';conn=false;setStatus();show('sHome')}
+function leave(){clearInterval(vtick);clearInterval(bzT);vRd='';invited=new Set();clearInterval(helloTimer);clearInterval(tick);clearInterval(hostTimer);clearTimeout(joinTimer);mqUnsub(roomTopic);roomTopic='';mode=null;isHost=false;H=null;S=null;myRd='';gid='';conn=false;setStatus();show('sHome')}
 $('eHome').addEventListener('click',leave);
 $('home').addEventListener('click',leave);
 $('bCreate').addEventListener('click',()=>enterRoom(newCode(),true));
