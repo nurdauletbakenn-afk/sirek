@@ -1,0 +1,1 @@
+{"name":"sirek-tests","private":true,"dependencies":{"aedes":"*","ws":"*","mqtt":"5.10.1"}}

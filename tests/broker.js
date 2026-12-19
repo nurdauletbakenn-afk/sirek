@@ -1,0 +1,1 @@
+const {Aedes}=require('aedes');(async()=>{const a=Aedes.createBroker?await Aedes.createBroker():new Aedes();const ws=require('ws');const h=require('http').createServer();new ws.WebSocketServer({server:h}).on('connection',(c,r)=>a.handle(ws.createWebSocketStream(c),r));h.listen(8888,()=>console.log('up'))})()

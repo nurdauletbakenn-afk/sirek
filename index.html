@@ -47,6 +47,7 @@ input{min-height:54px;border:3px solid var(--edge);border-radius:16px;background
 .status{font-weight:800;font-size:14px;display:flex;gap:8px;align-items:center}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--mute)}.dot.on{background:#18b45b}
 .nav{min-height:40px;padding:6px 12px;font-size:14px;box-shadow:3px 3px 0 var(--edge);border-radius:12px;position:relative}
+.nav.snd{width:42px;padding:0;display:grid;place-items:center}.nav.snd .x{display:none}.nav.snd.off .x{display:inline}.nav.snd.off .w{display:none}.nav.snd.off{opacity:.6}
 .nav i{position:absolute;top:-7px;right:-7px;width:16px;height:16px;border-radius:50%;background:var(--r);border:2px solid var(--edge)}
 @media(max-width:520px){.status{display:none}.logo{font-size:24px}}
 .mini{min-height:36px;padding:4px 12px;font-size:13px;box-shadow:3px 3px 0 var(--edge);border-radius:12px}
@@ -73,7 +74,7 @@ input{min-height:54px;border:3px solid var(--edge);border-radius:16px;background
 .inv button{min-height:36px;padding:4px 12px;font-size:14px;box-shadow:3px 3px 0 var(--edge);border-radius:999px}
 .inv button.ok{background:var(--ink);color:var(--paper)}
 </style>
-<div class="wrap bar"><button class="logo" id="home">Сирек<span>.</span></button><div style="display:flex;gap:10px;align-items:center"><div class="status" id="status"></div><button class="nav" id="nFriends">Достар<i id="frBadge" class="hide"></i></button><button class="nav" id="nRank">Рейтинг</button></div></div>
+<div class="wrap bar"><button class="logo" id="home">Сирек<span>.</span></button><div style="display:flex;gap:10px;align-items:center"><div class="status" id="status"></div><button class="nav snd" id="nSnd" aria-label="Дыбыс" aria-pressed="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button><button class="nav" id="nFriends">Достар<i id="frBadge" class="hide"></i></button><button class="nav" id="nRank">Рейтинг</button></div></div>
 
 <!-- HOME -->
 <style>
@@ -94,6 +95,15 @@ input{min-height:54px;border:3px solid var(--edge);border-radius:16px;background
 .ans:nth-child(3){left:8%;top:240px;transform:rotate(-1deg);background:var(--r);color:#fff}
 .ans:nth-child(3) small{color:#ffe1de}
 .stamp{position:absolute;right:6%;top:250px;font-family:Montserrat,sans-serif;font-weight:900;font-size:22px;border:4px solid var(--edge);background:var(--y);color:#111;padding:6px 12px;border-radius:12px;transform:rotate(9deg);box-shadow:4px 4px 0 var(--edge)}
+.joinb{max-width:420px;margin-top:14px}.joinb label{display:block;font-weight:800;margin-bottom:6px}.joinb input{letter-spacing:.2em;min-height:54px;font-size:20px}.joinb input::placeholder{letter-spacing:0}.joinb button{box-shadow:4px 4px 0 var(--edge)}
+#homeMsg{font-size:15px;margin:10px 0 0;min-height:0}#homeMsg:empty{display:none}.newl{margin:20px 0 0}
+#bBack{display:block;width:100%;max-width:420px;margin:0 0 16px;font-size:18px}
+.codebar{display:flex;justify-content:center;align-items:center;gap:8px;padding:4px 16px 24px;font-weight:800;font-size:15px;flex-wrap:wrap;text-align:center}
+.codebar b{font-family:Montserrat,sans-serif;font-weight:900;font-size:20px;letter-spacing:.08em}
+.pl.off{opacity:.5}.offt{font-size:12px;font-weight:800;color:var(--mute)}.pl [data-rm]{min-height:0;border:0;box-shadow:none;background:none;padding:0 2px 0 8px;font-size:18px;line-height:1}
+.claim{display:grid;gap:10px;margin:10px 0 16px}.claim button{width:100%;text-align:left}.claim small{display:block;font-family:Nunito,sans-serif;font-weight:800;opacity:.8}
+.ask{position:fixed;inset:0;z-index:60;background:#000a;display:grid;place-items:center;padding:20px}.ask .card{max-width:420px;width:100%}.ask h3{font-size:24px;margin-bottom:8px}.ask p{font-weight:700;margin:0 0 16px}.ask .b{display:flex;gap:10px}.ask .b button{flex:1;padding-inline:8px}
+html{overscroll-behavior-y:contain}.inrow button{flex:none}@media(max-width:520px){.lg{display:none}}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding-block:28px 40px}
 .steps b{font-family:Montserrat,sans-serif;font-size:44px;font-weight:900;color:var(--r);display:block;line-height:1}
 .steps h3{font-size:22px;margin:8px 0 6px}
@@ -110,16 +120,18 @@ input{min-height:54px;border:3px solid var(--edge);border-radius:16px;background
   <section class="wrap hero">
     <div>
       <h1>Достарың <em>ойламайтынды</em> айт.</h1>
-      <p>Тақырып шығады — бәрің бір уақытта жауап жазасыңдар. Сен айтқанды басқалар айтпаса, ұпай сенікі. Қазақтың тарихы, тілі, табиғаты, дәстүрі, бүгінгі мәдениеті — <span id="thN">52</span> тақырып, 2500-ге жуық жауап.</p>
+      <p>Тақырып шығады — бәрің бір уақытта жауап жазасыңдар. Сен айтқанды басқалар айтпаса, ұпай сенікі.<span class="lg"> Қазақтың тарихы, тілі, табиғаты, дәстүрі, бүгінгі мәдениеті — <span id="thN">52</span> тақырып, 2500-ге жуық жауап.</span></p>
+      <button class="go hide" id="bBack"></button>
       <div class="namebox"><label for="myName">Атың</label><input id="myName" maxlength="14" placeholder="Мысалы, Айгерім"></div>
+      <form id="joinForm" class="joinb" autocomplete="off"><label for="joinCode">Досың бөлме ашты ма? Кодын жаз</label><div class="inrow"><input id="joinCode" maxlength="4" inputmode="numeric" pattern="[0-9]*" placeholder="4 цифр"><button class="go">Кіру</button></div></form>
+      <p class="mute" id="homeMsg" role="status"></p>
+      <div class="lbl newl">Немесе өзің ойын баста</div>
       <div class="mds" id="hMd" role="group" aria-label="Ойын режимі"></div><p class="mdd" id="hMdD"></p>
       <div class="acts">
         <button class="go" id="bCreate">Бөлме ашу</button>
-        <button id="bJoin">Кодпен кіру</button>
         <button class="blue" id="bLocal">Бір телефонда</button>
       </div>
-      <form id="joinForm" class="acts hide" autocomplete="off"><input id="joinCode" maxlength="4" inputmode="numeric" pattern="[0-9]*" placeholder="4 цифр" style="max-width:200px;letter-spacing:.3em"><button class="go">Кіру</button></form>
-      <p class="mute" id="homeMsg" style="font-size:15px;margin-top:12px"></p>
+      <button class="arcb" id="bArc"><svg viewBox="-30 -14 150 104" aria-hidden="true"><g class="sp" stroke-width="3"><line x1="-6" y1="36" x2="-26" y2="36"/><line x1="0" y1="50" x2="-30" y2="50"/><line x1="-4" y1="64" x2="-20" y2="64"/></g><rect class="lb" x="26" y="54" width="7" height="32" rx="3" style="fill:var(--horse)"/><rect class="lf" x="70" y="54" width="7" height="32" rx="3" style="fill:var(--horse)"/><path d="M24 44 Q8 40 4 60 Q14 52 24 54Z" style="fill:var(--edge)"/><ellipse cx="50" cy="50" rx="30" ry="13" style="fill:var(--horse)"/><path d="M70 44 L86 20 Q90 16 96 18 L110 28 Q112 33 106 34 L94 32 L82 54Z" style="fill:var(--horse)"/><path d="M86 20 L88 11 L93 18" style="fill:var(--horse)"/><path d="M84 22 Q76 30 72 42" fill="none" stroke-width="5"/><circle cx="98" cy="24" r="1.6" style="fill:var(--edge)"/><rect class="lf" x="38" y="54" width="7" height="32" rx="3" style="fill:var(--horse)"/><rect class="lb" x="60" y="54" width="7" height="32" rx="3" style="fill:var(--horse)"/><path d="M48 40 Q56 52 62 58" fill="none" stroke-width="6" style="stroke:var(--b)"/><path d="M48 40 Q56 52 62 58" fill="none" stroke-width="1.2"/><path d="M40 40 L46 14 Q52 10 58 14 L58 40Z" style="fill:var(--b)"/><path d="M54 22 L80 30" stroke-width="4"/><circle cx="56" cy="8" r="7" style="fill:#f2c79b"/><path d="M47 4 Q55 -12 64 3Z" style="fill:#fff"/><path d="M44 4 H66" stroke-width="3.5"/><path d="M58 -6 L62 -10" stroke-width="2.5" style="stroke:var(--r)"/></svg><span><b>Тірі қал</b><span id="bArcS">Жалғыз ойна · боранға жеткізбе</span></span></button>
     </div>
     <div class="stage" aria-hidden="true">
       <div class="ans card">Бешбармақ<small>Айгерім, Дәурен, Алия, Ерлан</small><span class="pt">+1</span></div>
@@ -132,7 +144,7 @@ input{min-height:54px;border:3px solid var(--edge);border-radius:16px;background
   <section class="wrap steps">
     <div><b>1</b><h3>Жина</h3><p>Бөлме аш та, кодты достарыңа айт. Немесе бір телефонды кезекпен ұстатып ойна.</p></div>
     <div><b>2</b><h3>Жаз</h3><p>Берілген уақытта тақырыпқа сай есіңе түскеннің бәрін жаз. Біреуі де бірдей болмаса — жақсы.</p></div>
-    <div><b>3</b><h3>Салыстыр</h3><p>Сирек жауап көп ұпай береді, ал оны достарыңның ешқайсысы жазбаса, тағы +2 бонус. Тізімде жоқ жауапты дауыспен шешесіңдер.</p></div>
+    <div><b>3</b><h3>Салыстыр</h3><p>Сирек жауап көп ұпай береді, ал оны достарыңның ешқайсысы жазбаса, тағы +2 бонус. Тізімде жоқ жауапты дауыспен шешесіңдер, өтсе 1 ұпай.</p></div>
   </section>
 </main>
 
@@ -163,10 +175,11 @@ input{min-height:54px;border:3px solid var(--edge);border-radius:16px;background
 @media(max-width:780px){.lobby{grid-template-columns:1fr}}
 </style>
 <main id="sLobby" class="hide"><div class="wrap lobby">
+  <div class="card hide" id="lJoin"></div>
   <div class="card">
     <div class="lbl">Бөлме коды — достарыңа айт</div>
     <div class="code" id="lCode"></div>
-    <p class="mute" style="margin:0">Олар осы сайтты ашып, «Кодпен кіру» батырмасын басады.</p>
+    <p class="mute" style="margin:0">Олар осы сайтты ашып, атының астындағы өріске кодты жазады.</p>
   </div>
   <div class="card">
     <p id="lMode" style="font-weight:700;margin:0 0 12px"></p>
@@ -221,8 +234,9 @@ input{min-height:54px;border:3px solid var(--edge);border-radius:16px;background
 .msg.bad{color:var(--r)}
 .shake{animation:shk .35s}
 @keyframes shk{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.sug{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-4px 0 14px;font-weight:800;font-size:15px}
 .mine{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
-.chip{border:3px solid var(--edge);border-radius:14px;padding:6px 14px;font-weight:800;background:var(--paper);animation:pop .25s}
+.chip{border:3px solid var(--edge);border-radius:14px;padding:6px 14px;font-weight:800;background:var(--paper);}.chip.nw{animation:pop .25s}
 @keyframes pop{from{transform:scale(.5) rotate(-6deg);opacity:0}}
 .live{display:flex;flex-wrap:wrap;gap:6px;margin:-6px 0 14px;font-size:13px;font-weight:800}
 .live span{background:var(--paper);border:2px solid var(--edge);border-radius:999px;padding:1px 10px}
@@ -235,14 +249,16 @@ input{min-height:54px;border:3px solid var(--edge);border-radius:16px;background
 .feed .fh{width:100%;font-size:12px;opacity:.75}
 </style>
 <main id="sPlay" class="hide"><div class="wrap play">
-  <div class="top"><div><div class="lbl" id="gRound"></div><h2 class="theme" id="gTheme"></h2></div><div style="text-align:right"><div class="clock" id="gClock">45</div><button class="mini hide" id="gSkip">Раундты аяқтау</button></div></div>
+  <div class="top"><div><div class="lbl" id="gRound"></div><h2 class="theme" id="gTheme"></h2></div><div style="text-align:right"><div class="clock" id="gClock">45</div></div></div>
   <div class="tbar"><i id="gBar"></i></div>
   <div class="live" id="gLive"></div>
   <div class="feed" id="gFeed"></div>
   <form class="inrow" id="gForm" autocomplete="off"><input id="gIn" placeholder="Жаз да, Enter бас" enterkeyhint="enter" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><button class="go">Айту</button></form>
   <div class="msg" id="gMsg"></div>
+  <div class="sug hide" id="gSug"></div>
   <div class="lbl" id="gMineL"></div>
   <div class="mine" id="gMine"></div>
+  <button class="mini hide" style="margin-top:18px" id="gSkip">Раундты аяқтау</button>
   <p id="gDone" class="hide" style="font-weight:800;font-size:20px">Уақыт бітті! Нәтиже есептелуде…</p>
 </div></main>
 
@@ -290,6 +306,12 @@ input{min-height:54px;border:3px solid var(--edge);border-radius:16px;background
 .vrow .vb{grid-row:1/3;grid-column:2;display:flex;gap:8px}
 .vrow .vb button{width:56px;font-size:22px;padding:0}
 .vrow .vb button.on.y{background:#18b45b;color:#fff}.vrow .vb button.on.n{background:var(--r);color:#fff}
+.vt{grid-column:1/-1;display:none;gap:4px;margin-top:2px}.vt.on{display:grid}
+.vt .vbar{display:flex;height:12px;border:2px solid var(--edge);border-radius:8px;overflow:hidden;background:var(--soft)}
+.vt .vbar i{display:block;height:100%;transition:width .3s ease-out}.vt .vbar .y{background:#18b45b}.vt .vbar .n{background:var(--r);margin-left:auto}
+.vt .vn{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:800;line-height:1.3}
+.vt .vn span:first-child{color:#139a4c}.vt .vn span:last-child{color:var(--r);text-align:right}
+.vt .vn b{font-family:Montserrat,sans-serif;font-size:15px}
 </style>
 <main id="sVote" class="hide"><div class="wrap vote">
   <div class="lbl" id="vRound"></div>
@@ -300,6 +322,96 @@ input{min-height:54px;border:3px solid var(--edge);border-radius:16px;background
   <button class="mini hide" id="vSkip" style="margin-top:8px">Дауысты аяқтау</button>
   <button class="go" id="vDone" style="width:100%;font-size:19px;margin-top:10px">Дайын</button>
   <p class="mute hide" id="vWait" style="font-weight:800">Дауысың жіберілді. Басқаларды күтеміз…</p>
+</div></main>
+
+<!-- ARCADE: ТІРІ ҚАЛ -->
+<style>
+.arc{padding-block:6px 40px;max-width:760px}
+.ahead{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.ahead .lbl{font-size:14px}
+.ascore{font-family:Montserrat,sans-serif;font-weight:900;font-size:26px;line-height:1}
+.ascore small{font-size:13px;font-weight:800;color:var(--mute);margin-left:6px}
+.scene{position:relative;height:132px;margin:8px 0 12px;border:3px solid var(--edge);border-radius:20px;box-shadow:5px 5px 0 var(--edge);overflow:hidden;background:linear-gradient(light-dark(#8fd3ff,#1b2a44),light-dark(#d9f1ff,#26344f) 70%);isolation:isolate}
+.scene .sun{position:absolute;right:5%;top:14px;width:34px;height:34px;border-radius:50%;background:var(--y);border:3px solid var(--edge)}
+.scene .hills{position:absolute;left:0;right:0;bottom:26px;height:46px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='46'%3E%3Cpath d='M0 46 Q30 8 70 30 T140 22 T240 46Z' fill='%23f2c14e' stroke='%23111' stroke-width='3'/%3E%3C/svg%3E") repeat-x 0 100%/240px 46px;animation:scroll 6s linear infinite}
+.scene .ground{position:absolute;left:0;right:0;bottom:0;height:28px;background:var(--y);border-top:3px solid var(--edge)}
+.scene .ground:after{content:'';position:absolute;left:0;right:0;top:10px;height:4px;background:repeating-linear-gradient(90deg,var(--edge) 0 18px,transparent 18px 46px);animation:scroll2 .5s linear infinite}
+@keyframes scroll{to{background-position:-240px 100%}}
+@keyframes scroll2{to{background-position:-46px 0}}
+.scene.fast .hills{animation-duration:2.4s}.scene.fast .ground:after{animation-duration:.22s}
+.rider{--horse:#c8552b;color:var(--edge);position:absolute;left:58%;bottom:14px;width:116px;height:88px;transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:2}
+.rider svg{width:100%;height:100%;overflow:visible;animation:bob .32s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-4px) rotate(-1.5deg)}}
+.rider .lf{transform-origin:50% 0;transform-box:fill-box;animation:leg .32s ease-in-out infinite alternate}
+.rider .lb{transform-origin:50% 0;transform-box:fill-box;animation:leg .32s ease-in-out infinite alternate-reverse}
+@keyframes leg{from{transform:rotate(28deg)}to{transform:rotate(-28deg)}}
+.rider.dash{transform:translateX(26px)}
+.rider .sp{opacity:0;transition:opacity .2s}.rider.dash .sp{opacity:1}
+.storm{color:var(--edge);position:absolute;left:0;top:-6px;bottom:20px;width:46%;z-index:3;will-change:transform}
+.storm svg{width:100%;height:100%;overflow:visible}
+.storm .flake{animation:snow .6s linear infinite}
+.storm .flake:nth-child(2n){animation-duration:.45s;animation-delay:-.2s}
+@keyframes snow{from{transform:translate(0,-10px)}to{transform:translate(22px,26px)}}
+.storm.lunge svg{animation:lunge .4s}
+@keyframes lunge{40%{transform:translateX(18px) scale(1.06)}}
+.scene.low{animation:alarm .9s infinite}
+@keyframes alarm{50%{box-shadow:5px 5px 0 var(--edge),inset 0 0 0 6px var(--r)}}
+.aclock{position:absolute;left:10px;top:8px;z-index:4;font-family:Montserrat,sans-serif;font-weight:900;font-size:30px;line-height:1;background:var(--paper);border:3px solid var(--edge);border-radius:12px;padding:3px 9px;min-width:64px;text-align:center}
+.scene.low .aclock{background:var(--r);color:#fff}
+.adist{position:absolute;right:8px;bottom:4px;z-index:4;font-weight:900;font-size:12px;line-height:1;color:#111;background:var(--y);padding:2px 4px;border-radius:6px}
+.fly{position:absolute;z-index:5;font-family:Montserrat,sans-serif;font-weight:900;font-size:22px;pointer-events:none;animation:fly .9s ease-out forwards;-webkit-text-stroke:1px var(--edge)}
+.fly.g{color:#18b45b}.fly.r{color:var(--r)}.fly.y{color:var(--y)}
+@keyframes fly{from{transform:translateY(0);opacity:1}to{transform:translateY(-46px);opacity:0}}
+.scene.caught .rider{transform:translate(-30px,6px) rotate(-14deg);opacity:.25;transition:all .8s}
+.atheme{font-size:clamp(26px,5vw,40px);margin:2px 0 2px}
+.ahint{font-size:13px;font-weight:800;color:var(--mute);margin:0 0 10px}
+.ahint b{color:var(--ink)}
+.acombo{display:inline-block;margin-left:8px;background:var(--r);color:#fff;border:2px solid var(--edge);border-radius:999px;padding:0 10px;font-size:14px;font-family:Montserrat,sans-serif;font-weight:900;vertical-align:middle}
+.aover{text-align:center}
+.aover h2{font-size:clamp(34px,7vw,56px);margin:6px 0 4px}
+.astats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.astats div{border:3px solid var(--edge);border-radius:16px;background:var(--paper);padding:10px 6px;font-weight:800;font-size:13px}
+.astats b{display:block;font-family:Montserrat,sans-serif;font-size:28px;line-height:1.1}
+.arcb{display:flex;align-items:center;gap:14px;width:100%;margin-top:14px;text-align:left;background:var(--ink);color:var(--paper);padding:10px 16px}
+.arcb svg{width:64px;height:52px;flex:none;color:#111;--horse:#c8552b;--edge:#111;background:var(--y);border:2px solid var(--paper);border-radius:12px;padding:3px}
+.arcb b{display:block;font-size:19px}.arcb span{display:block;font-family:Nunito,sans-serif;font-size:14px;font-weight:700;opacity:.85}
+</style>
+<main id="sArc" class="hide"><div class="wrap arc">
+  <div id="aGame">
+    <div class="ahead"><div class="lbl">Тірі қал · боранға жеткізбе</div><div class="ascore" id="aScore">0<small id="aBest"></small></div></div>
+    <div class="scene" id="aScene" aria-hidden="true">
+      <div class="sun"></div><div class="hills"></div><div class="ground"></div>
+      <div class="rider" id="aRider"><svg viewBox="0 0 120 90" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><g class="sp" stroke-width="3"><line x1="-6" y1="36" x2="-26" y2="36"/><line x1="0" y1="50" x2="-30" y2="50"/><line x1="-4" y1="64" x2="-20" y2="64"/></g><rect class="lb" x="26" y="54" width="7" height="32" rx="3" style="fill:var(--horse)"/><rect class="lf" x="70" y="54" width="7" height="32" rx="3" style="fill:var(--horse)"/><path d="M24 44 Q8 40 4 60 Q14 52 24 54Z" style="fill:var(--edge)"/><ellipse cx="50" cy="50" rx="30" ry="13" style="fill:var(--horse)"/><path d="M70 44 L86 20 Q90 16 96 18 L110 28 Q112 33 106 34 L94 32 L82 54Z" style="fill:var(--horse)"/><path d="M86 20 L88 11 L93 18" style="fill:var(--horse)"/><path d="M84 22 Q76 30 72 42" fill="none" stroke-width="5"/><circle cx="98" cy="24" r="1.6" style="fill:var(--edge)"/><rect class="lf" x="38" y="54" width="7" height="32" rx="3" style="fill:var(--horse)"/><rect class="lb" x="60" y="54" width="7" height="32" rx="3" style="fill:var(--horse)"/><path d="M48 40 Q56 52 62 58" fill="none" stroke-width="6" style="stroke:var(--b)"/><path d="M48 40 Q56 52 62 58" fill="none" stroke-width="1.2"/><path d="M40 40 L46 14 Q52 10 58 14 L58 40Z" style="fill:var(--b)"/><path d="M54 22 L80 30" stroke-width="4"/><circle cx="56" cy="8" r="7" style="fill:#f2c79b"/><path d="M47 4 Q55 -12 64 3Z" style="fill:#fff"/><path d="M44 4 H66" stroke-width="3.5"/><path d="M58 -6 L62 -10" stroke-width="2.5" style="stroke:var(--r)"/></svg></div>
+      <div class="storm" id="aStorm"><svg viewBox="0 0 200 120" preserveAspectRatio="none">
+        <g style="fill:light-dark(#4a5670,#5d6b8a)" stroke="currentColor" stroke-width="4" stroke-linejoin="round">
+          <path d="M-60 10 H120 Q150 6 160 28 Q196 30 192 60 Q200 88 168 96 Q160 118 128 110 Q110 124 84 112 H-60 Z"/>
+        </g>
+        <g stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9">
+          <line class="flake" x1="150" y1="40" x2="160" y2="48"/><line class="flake" x1="172" y1="70" x2="182" y2="78"/><line class="flake" x1="130" y1="86" x2="140" y2="94"/><line class="flake" x1="182" y1="30" x2="192" y2="38"/><line class="flake" x1="110" y1="50" x2="120" y2="58"/>
+        </g>
+        <g stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M138 44 L154 50"/><path d="M168 46 L182 40"/></g>
+        <circle cx="148" cy="58" r="5" fill="#fff" stroke="currentColor" stroke-width="3"/><circle cx="172" cy="56" r="5" fill="#fff" stroke="currentColor" stroke-width="3"/>
+        <path d="M150 80 Q162 72 176 80" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+      </svg></div>
+      <div class="aclock" id="aClock">20</div>
+      <div class="adist" id="aDist">0 км</div>
+    </div>
+    </div><div id="aCtl">
+    <div class="lbl" id="aLbl">Тақырып</div>
+    <h2 class="atheme" id="aTheme"></h2>
+    <p class="ahint">Жиі <b>+2с</b> · Орташа <b>+3с</b> · Сирек <b>+5с</b> · Қате <b>−3с</b><span class="acombo hide" id="aCombo"></span></p>
+    <form id="aForm" class="inrow" autocomplete="off"><input id="aIn" placeholder="Жаз да, Enter бас" enterkeyhint="send" autocapitalize="sentences"><button class="go">→</button></form>
+    <p class="msg" id="aMsg" role="status"></p>
+    <div class="mine" id="aMine"></div>
+    <div class="acts"><button class="mini" id="aSkip">Келесі тақырып (−3с)</button><button class="mini" id="aQuit">Шығу</button></div>
+  </div>
+  <div id="aOver" class="aover hide">
+    <div class="lbl">Ойын аяқталды</div>
+    <h2 id="aOH">Боран қуып жетті!</h2>
+    <p style="font-weight:800" id="aOP"></p>
+    <div class="astats"><div><b id="aOS">0</b>ұпай</div><div><b id="aOD">0</b>км</div><div><b id="aOA">0</b>жауап</div></div>
+    <div class="acts" style="justify-content:center"><button class="go" id="aAgain">Қайта шап</button><button id="aHome">Басты бет</button></div>
+  </div>
 </div></main>
 
 <!-- END -->
@@ -339,6 +451,8 @@ input{min-height:54px;border:3px solid var(--edge);border-radius:16px;background
   <p class="mute" style="font-weight:700;margin:0">Сен қатысқан онлайн ойындар бойынша. Ойыншыны бассаң, толық статистикасы ашылады.</p>
   <div id="rkList"></div>
 </div></div>
+<div id="codeBar" class="codebar hide"></div>
+<div id="ask" class="ask hide" role="dialog" aria-modal="true" aria-labelledby="askH"><div class="card"><h3 id="askH">Ойыннан шығасың ба?</h3><p id="askP"></p><div class="b"><button class="go" id="askNo">Ойында қалу</button><button id="askYes">Шығу</button></div></div></div>
 <div id="toast" class="toast hide"></div>
 
 <!-- LOCAL SETUP -->
@@ -501,7 +615,7 @@ r:'Мұхамедханов|Мухамедханова;Арай;Керей Жә�
 {t:'Шымкент көшелері',f:'Шымкенттің орталығы бұрын Ленин алаңы деп аталған, қазір бұл — Әл-Фараби алаңы.',
 c:'Тәуке хан|Тауке хана;Республика|Республики;Қазыбек би|Казыбек би;Байдибек би|Бәйдібек би;Абай|Абая',
 m:'Төле би|Толе би;Ақназар хан|Акназар хана;Қойкелді батыр|Койкелди батыра;Желтоқсан|Желтоксан;Жібек жолы|Жибек жолы;Момышұлы|Момышулы;Назарбаев|Назарбаева;Байтұрсынов|Байтурсынова;Қонаев|Кунаева;Арбат;Ташкент көшесі|Ташкентская;Абылай хан|Абылай хана;Рысқұлов|Рыскулова;Мәделі қожа|Мадели Кожа',
-r:'Рысқұлбеков|Рыскулбекова;Молдағұлова|Молдагуловой;Казиев|Казиева;Әйтеке би|Айтеке би;Әл-Фараби алаңы|Аль-Фараби;Ордабасы|Ордабасы алаңы;Тамерлан тас жолы|Тамерлановское шоссе;Сайрам|Сайрамская;Иляев|Иляева;Елшібек батыр|Елшибек батыра;Рашидов|Рашидова;Қапал батыр|Капал батыра;Жылқышиев|Жылкышиева;Гагарин|Гагарина'},
+r:'Рысқұлбеков|Рыскулбекова;Әлия Молдағұлова|Әлия|Молдағұлова|Молдагуловой;Казиев|Казиева;Әйтеке би|Айтеке би;Әл-Фараби алаңы|Аль-Фараби;Ордабасы|Ордабасы алаңы;Тамерлан тас жолы|Тамерлановское шоссе;Сайрам|Сайрамская;Иляев|Иляева;Елшібек батыр|Елшибек батыра;Рашидов|Рашидова;Қапал батыр|Капал батыра;Жылқышиев|Жылкышиева;Гагарин|Гагарина'},
 {t:'«Әдемі» сөзінің синонимдері',f:'Қазақ тілінде сұлулықты сипаттайтын сөз өте көп. Қыз сұлулығын «ай десе аузы бар, күн десе көзі бар» деп те суреттейді.',
 c:'сұлу;көркем;әсем;керемет;тамаша',
 m:'көрікті;ажарлы;сымбатты;келбетті;ару;сүйкімді;ғажап;тартымды;сәнді;ұнамды;нәзік;шырайлы;Кербез;Сылқым;Жарқын;Үйлесімді;Жайдары;Нұр жүзді;Ай жүзді;Бота көз;Құралай көз;Әсерлі;Қылықты',
@@ -588,24 +702,37 @@ function dl(a,b,max){const la=a.length,lb=b.length;if(Math.abs(la-lb)>max)return
     if(mn>max)return max+1;p2=p;p=c}return p[lb]}
 const lim=n=>n<4?0:n<7?1:n<11?2:3;
 const TIER={c:1,m:2,r:3};
+// Адам аттары бар тақырыптарда 4 әріптік есім де (Әлия, Әсел) жеке танылады
+const PPL=/ақын|күйші|ғұлама|әнші|блогер|ғалым|шешен|актер|режиссер|спортшы|батыр/i;
 const TH=T.map(th=>{const e=[],wc=new Map();for(const k of['c','m','r'])th[k].split(';').map(s=>s.trim()).filter(Boolean).forEach(s=>{let fx=0;const m=s.match(/!(\d+)$/);if(m){fx=+m[1];s=s.slice(0,m.index)}const al=s.split('|');const idx=e.length;e.push({name:al[0],keys:[...new Set(al.map(norm).filter(Boolean))],fx,tr:TIER[k]});
-    const ws=new Set();al.forEach(a=>{const w=words(a);if(w.length>1)w.forEach(x=>{if(x.length>=5&&!GEN.has(x))ws.add(x)})});ws.forEach(x=>{wc.set(x,wc.has(x)&&wc.get(x)!==idx?-1:idx)})});
+    const ws=new Set(),ml=PPL.test(th.t)?4:5;al.forEach(a=>{const w=words(a);if(w.length>1)w.forEach(x=>{if(x.length>=ml&&!GEN.has(x))ws.add(x)})});ws.forEach(x=>{wc.set(x,wc.has(x)&&wc.get(x)!==idx?-1:idx)})});
   const w=new Map();wc.forEach((v,k)=>{if(v>=0)w.set(k,v)});e.forEach(x=>x.keys.forEach(k=>w.delete(k)));return{t:th.t,f:th.f,e,w}});
+// Пернетақтада көрші әріпті басу — жеңіл қате. Екі жауап тең жақын болса, осы арқылы ажыратамыз
+const KPOS={};['йцукенгшщзхъ','фывапролджэ','ячсмитьбю'].forEach((r,y)=>[...r].forEach((c,x)=>KPOS[c]=[x+y*.5,y]));
+const VOW=new Set(['ае','ао','оу','уы','ыи','еи']);
+const subc=(a,b)=>{if(a===b)return 0;if(VOW.has(a+b)||VOW.has(b+a))return .5;const p=KPOS[a],q=KPOS[b];return p&&q&&Math.hypot(p[0]-q[0],p[1]-q[1])<1.3?.5:1};
+function wdl(a,b){let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+subc(a[i-1],b[j-1]));p=c}return p[b.length]}
 // Жауапты табу: 1) дәл; 2) бірегей сөз (тек тегі/аты); 3) басы сәйкес; 4) 1–3 әріп қате. Екі жауапқа бірдей жақын болса — дауысқа.
 function find(th,raw){const n=norm(raw);if(n.length<2)return -1;
   let i=th.e.findIndex(x=>x.keys.includes(n));if(i>=0)return i;
-  if(n.length>=5&&th.w.has(n))return th.w.get(n);
+  if(n.length>=4&&th.w.has(n))return th.w.get(n);
   const one=set=>set.size===1?[...set][0]:-1;
   if(n.length>=6){const s=new Set();th.e.forEach((x,k)=>x.keys.forEach(key=>{if((key.startsWith(n)&&n.length>=key.length*.5)||(key.length>=5&&n.startsWith(key)&&key.length>=n.length*.6))s.add(k)}));if(s.size)return one(s)}
   const L=lim(n.length);if(!L)return -1;let bd=9,best=new Set();
   const test=(key,k)=>{const l=Math.min(L,lim(key.length));if(!l)return;const d=dl(n,key,l);if(d>l)return;if(d<bd){bd=d;best=new Set([k])}else if(d===bd)best.add(k)};
   th.e.forEach((x,k)=>x.keys.forEach(key=>test(key,k)));th.w.forEach((k,word)=>test(word,k));
+  if(best.size>1){const r=rank(th,n,best);if(r[1][1]-r[0][1]>=.4)return r[0][0]}
   return one(best)}
+function rank(th,n,set){return[...set].map(k=>{let d=99;th.e[k].keys.forEach(x=>d=Math.min(d,wdl(n,x)));th.w.forEach((v,x)=>{if(v===k)d=Math.min(d,wdl(n,x))});return[k,d]}).sort((a,b)=>a[1]-b[1])}
+// Танылмаған жауапқа ең жақын 1–2 нұсқа: «мүмкін, осыны айтқың келді ме?»
+function near(th,raw){const n=norm(raw),L=n.length;if(L<3)return[];const mx=L<5?1:L<8?2:L<11?3:4,s=new Set();
+  const t=(x,k)=>{if(x.length>=3&&dl(n,x,mx)<=mx)s.add(k)};th.e.forEach((e,k)=>e.keys.forEach(x=>t(x,k)));th.w.forEach((k,x)=>t(x,k));
+  if(!s.size)return[];const r=rank(th,n,s),b=r.filter(x=>x[1]<=r[0][1]+.4);return b.length>2?[]:b.map(x=>x[0])}
 
-const VOTE_SECS=20,MAXP=20,BLZ=10;
+const VOTE_SECS=30,MAXP=20,BLZ=10;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const SCR=['sHome','sLobby','sPass','sPlay','sRes','sEnd','sSetup','sVote'];
+const SCR=['sHome','sLobby','sPass','sPlay','sRes','sEnd','sSetup','sVote','sArc'];
 function show(id){SCR.forEach(s=>$(s).classList.toggle('hide',s!==id));window.scrollTo(0,0)}
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 function shuffle(n){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -616,6 +743,7 @@ $('myName').value=store.get('sirek-name')||'';
 const myName=()=>{const v=$('myName').value.trim().slice(0,14);store.set('sirek-name',v);return v||'Ойыншы'};
 
 /* ---------- ортақ: ұпай есептеу ---------- */
+// Дауыспен өткен жауап әрқашан 1 ұпай, бонуссыз: тізімдегі жауаптан көп әкелмеуі керек
 // list: әр ойыншының {a:[тізімдегі жауаптар], u:[тізімде жоқ мәтіндер]}
 // жол: [x, m, p, f] — x: жауап нөмірі не мәтін, m: кім жазды (бит-маска), p: ұпай, f: 1 бірегей, 2 дауыспен өтті, 4 өтпеді
 const bits=m=>{const r=[];for(let i=0;m;i++,m=Math.floor(m/2))if(m%2)r.push(i);return r};
@@ -624,13 +752,68 @@ function disputes(list,th){const g={};list.forEach((o,pi)=>(o.u||[]).forEach(t=>
 function score(list,th,items,acc,o){o=o||{};const md=o.md||0,tm=o.tm||[];const E=TH[th].e,N=list.length,cnt={},gain=list.map(()=>0),rows=[];
   list.forEach((o,pi)=>(o.a||[]).forEach(k=>{cnt[k]=(cnt[k]||0)|(1<<pi)}));
   const add=(x,m,base,f)=>{const who=bits(m);let fl=f&7,p=0;
-    if(md===2){const ts=new Set(who.map(i=>tm[i]||0));let dup=false;ts.forEach(t=>{const mem=who.filter(i=>(tm[i]||0)===t);if(mem.length>1){dup=true;return}const q=base?base+(ts.size===1&&!(f&8)?2:0):0;gain[mem[0]]+=q;p=Math.max(p,q)});if(ts.size===1&&!dup&&base)fl|=1;if(dup)fl|=16}
-    else if(md===3){const u=who.length===1&&base>0;p=u?base+(f&8?0:2):0;if(u)fl|=1;else if(base)fl|=16;who.forEach(i=>gain[i]+=p)}
+    if(md===2){const ts=new Set(who.map(i=>tm[i]||0));let dup=false;ts.forEach(t=>{const mem=who.filter(i=>(tm[i]||0)===t);if(mem.length>1){dup=true;return}const q=base?base+(ts.size===1&&!(f&8)?2:0):0;gain[mem[0]]+=q;p=Math.max(p,q)});if(ts.size===1&&!dup&&base&&!(f&2))fl|=1;if(dup)fl|=16}
+    else if(md===3){const u=who.length===1&&base>0;p=u?base+(f&8?0:2):0;if(u){if(!(f&2))fl|=1}else if(base)fl|=16;who.forEach(i=>gain[i]+=p)}
     else{const u=who.length===1&&N>1&&base>0&&!(f&8);p=base?base+(u?2:0):0;who.forEach(i=>gain[i]+=p);if(u)fl|=1}
     rows.push([x,m,p,fl])};
   for(const k in cnt){const e=E[k];add(+k,cnt[k],e.fx||e.tr,e.fx?8:0)}
-  (items||[]).forEach((it,i)=>acc&&acc[i]?add(it[0],it[1],2,2):rows.push([it[0],it[1],0,4]));
+  (items||[]).forEach((it,i)=>acc&&acc[i]?add(it[0],it[1],1,10):rows.push([it[0],it[1],0,4]));
   rows.sort((a,b)=>b[2]-a[2]);return{rows,gain}}
+/* ---------- ДЫБЫС: бәрі Web Audio арқылы синтезделеді, файл жоқ ---------- */
+const SFX=(()=>{
+  let ac=null,out=null,on=store.get('sirek-snd')!==0;const kb={},once={};
+  const AC=window.AudioContext||window.webkitAudioContext;
+  function init(){if(ac||!AC)return;try{ac=new AC();const comp=ac.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;out=ac.createGain();out.gain.value=.55;out.connect(comp);comp.connect(ac.destination)}catch(e){ac=null}}
+  // бірінші түрту — iOS пен Chrome дыбысты тек содан кейін қосады
+  const unlock=()=>{init();if(ac&&ac.state!=='running')ac.resume().catch(()=>{})};
+  ['pointerdown','keydown','touchend'].forEach(t=>addEventListener(t,unlock,{capture:true,passive:true}));
+  const T=()=>ac.currentTime;
+  // Домбыра шертпесі: Karplus–Strong ішек моделі
+  function pluckBuf(f,dur,br){const k=f.toFixed(1)+'|'+br;if(kb[k])return kb[k];const sr=ac.sampleRate,n=Math.floor(sr*dur),b=ac.createBuffer(1,n,sr),d=b.getChannelData(0),N=Math.max(2,Math.round(sr/f)),q=new Float32Array(N);
+    for(let i=0;i<N;i++)q[i]=Math.random()*2-1;for(let p=0;p<2;p++)for(let i=1;i<N;i++)q[i]=(q[i]+q[i-1])*.5; // жұмсақ, ағаш дыбысы
+    let j=0;const dec=.5*br;for(let i=0;i<n;i++){const a=q[j],c=q[(j+1)%N];d[i]=a;q[j]=(a+c)*dec;j=(j+1)%N}return kb[k]=b}
+  function pluck(f,t,v=.5,dur=1.1,br=.996){const s=ac.createBufferSource();s.buffer=pluckBuf(f,dur,br);const g=ac.createGain();g.gain.setValueAtTime(v,t);g.gain.setTargetAtTime(0,t+dur*.6,.12);s.connect(g);g.connect(out);s.start(t);s.stop(t+dur)}
+  function tone(f,t,{v=.3,d=.15,type='sine',f2=0,a=.004}={}){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g);g.connect(out);o.start(t);o.stop(t+d+.02)}
+  let nb=null;function noise(t,{v=.3,d=.2,f=1200,f2=0,q=1,type='bandpass'}={}){if(!nb){nb=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const x=nb.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1}
+    const s=ac.createBufferSource();s.buffer=nb;s.loop=true;const fl=ac.createBiquadFilter();fl.type=type;fl.Q.value=q;fl.frequency.setValueAtTime(f,t);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t+d);const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0008,t+d);s.connect(fl);fl.connect(g);g.connect(out);s.start(t);s.stop(t+d+.05)}
+  function gong(t,f=98,v=.4){[[1,1],[2.76,.5],[5.4,.25],[8.93,.12]].forEach(([m,a])=>tone(f*m,t,{v:v*a,d:2.4/Math.sqrt(m),a:.006}));noise(t,{v:.12,d:.15,f:600})}
+  function drum(t,v=.5){tone(140,t,{v,d:.22,f2:55});noise(t,{v:v*.25,d:.05,f:2000})}
+  // Домбыраның лад-нотасы (ля минор пентатоника)
+  const N=x=>220*Math.pow(2,x/12),PENT=[0,3,5,7,10,12,15,17,19,22,24];
+  const S={
+    start(t){drum(t,.45);pluck(N(0),t,.55);pluck(N(7),t+.12,.5);pluck(N(12),t+.24,.55,1.4)},
+    ok(t,tr=1){if(tr>=3){[12,16,19,24].forEach((x,i)=>pluck(N(x),t+i*.06,.42,1,.997));tone(N(36),t+.2,{v:.06,d:.5})}else if(tr===2){pluck(N(7),t,.45);pluck(N(12),t+.07,.45)}else pluck(N(5),t,.45,.7)},
+    unk(t){tone(330,t,{v:.18,d:.18,f2:250,type:'triangle'})},
+    bad(t){tone(150,t,{v:.12,d:.16,type:'square',f2:110})},
+    tap(t){noise(t,{v:.12,d:.03,f:3000})},
+    yes(t){tone(520,t,{v:.2,d:.09,type:'triangle'});tone(780,t+.06,{v:.2,d:.12,type:'triangle'})},
+    no(t){tone(420,t,{v:.2,d:.09,type:'triangle'});tone(260,t+.06,{v:.2,d:.14,type:'triangle'})},
+    tick2(t){tone(1300,t,{v:.06,d:.05})},
+    tick(t,hi){noise(t,{v:hi?.35:.25,d:.05,f:hi?2600:1800,q:6});tone(hi?1100:880,t,{v:.08,d:.04})},
+    end(t){gong(t,98,.45)},
+    vote(t){tone(N(19),t,{v:.12,d:.25,type:'triangle'});tone(N(24),t+.1,{v:.12,d:.35,type:'triangle'})},
+    count(t,i=0){pluck(N(PENT[Math.min(i,PENT.length-1)]+12),t,.3,.4)},
+    uniq(t){[0,4,7,12].forEach((x,i)=>tone(N(x+12),t+i*.08,{v:.16,d:.35,type:'triangle'}));[12,19,24].forEach((x,i)=>pluck(N(x),t+.32+i*.05,.4,1.2,.997))},
+    join(t){pluck(N(12),t,.35,.6);pluck(N(19),t+.08,.3,.8)},
+    // Подиум: шабыт әуені (күй ырғағы: тың-ты-дың)
+    win(t){const m=[[0,0],[7,.16],[12,.24],[10,.48],[12,.64],[15,.72],[12,.96],[10,1.12],[7,1.2],[12,1.44],[19,1.6],[24,1.68]];drum(t,.4);drum(t+.96,.35);m.forEach(([x,d])=>pluck(N(x),t+d,.5,1.2));gong(t+1.68,196,.2)},
+    // Аркада
+    dash(t){noise(t,{v:.22,d:.28,f:500,f2:4000,q:.8})},
+    hit(t){noise(t,{v:.4,d:.5,f:300,f2:80,q:.7,type:'lowpass'});tone(70,t,{v:.25,d:.4,f2:40})},
+    combo(t,n=2){[0,7,12,19].slice(0,Math.min(4,n+1)).forEach((x,i)=>tone(N(x+24),t+i*.05,{v:.08,d:.25}))},
+    heart(t){tone(60,t,{v:.4,d:.12,f2:45});tone(60,t+.18,{v:.3,d:.12,f2:45})},
+    over(t){noise(t,{v:.5,d:1.6,f:400,f2:60,q:.6,type:'lowpass'});[12,10,7,3,0].forEach((x,i)=>pluck(N(x),t+.3+i*.14,.45,1));gong(t+1,73,.35)},
+    hoof(t){[0,.09,.2].forEach((d,i)=>noise(t+d,{v:i===2?.1:.07,d:.04,f:900,q:3}))}
+  };
+  const VIB={ok:15,bad:[30,40,30],end:[80,60,120],over:[200,80,300],hit:60,uniq:[20,40,20,40,60]};
+  function play(n,...a){if(!on)return;init();if(!ac||!S[n])return;if(ac.state!=='running')ac.resume().catch(()=>{});try{S[n](T()+.01,...a)}catch(e){}if(VIB[n]&&navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive))try{navigator.vibrate(VIB[n])}catch(e){}}
+  return{play,
+    once(key,n,...a){if(once[key])return;once[key]=1;play(n,...a)},
+    seq(list,gap=.09){if(!on)return;init();if(!ac)return;const t=T()+.02;list.forEach(([n,...a],i)=>{try{S[n](t+i*gap,...a)}catch(e){}})},
+    get on(){return on},
+    toggle(){on=!on;store.set('sirek-snd',on?1:0);if(on)play('join');return on}};
+})();
+let resKey='',endKey='';
 function renderRes(o){ // o:{round,R,th,rows,gain,names,total,me,isHost,last,tm}
   const dot=i=>o.tm?`<i class="dt t${o.tm[i]||0}"></i>`:'';
   const th=TH[o.th];
@@ -644,21 +827,28 @@ function renderRes(o){ // o:{round,R,th,rows,gain,names,total,me,isHost,last,tm}
   $('rNext').classList.toggle('hide',!o.isHost);$('rWait').classList.toggle('hide',o.isHost);
   $('rNext').textContent=o.last?'Қорытынды':'Келесі раунд';
   show('sRes');
+  const rk=o.round+'|'+o.th+'|'+o.total.join();if(rk!==resKey){resKey=rk;const mine=o.rows.filter(r=>o.me<0||((r[1]>>o.me)&1)),sq=mine.slice(0,9).map((r,i)=>['count',i]);if(mine.some(r=>r[3]&1))sq.push(['uniq']);if(sq.length)SFX.seq(sq,.1);else SFX.play('tap')}
 }
 /* ---------- дауыс беру экраны ---------- */
 let V=null,vtick=null; // V:{items,names,v:[],group,endsAt,onDone}
 function startVote(o){
   V=o;V.v=o.items.map(()=>0);V.sent=false;
-  $('vRound').textContent=o.label;$('vHint').textContent=o.group?'Бұл жауаптар тізімде жоқ. Бірге шешіңдер: тақырыпқа сай ма?':'Бұл жауаптар тізімде жоқ. Тақырыпқа сай ма? ✓ немесе ✗ бас.';
-  $('vList').innerHTML=o.items.map((it,i)=>`<div class="vrow"><b>${esc(it[0])}</b><small>${bits(it[1]).map(j=>esc(o.names[j])).join(', ')}</small><div class="vb"><button class="y" data-i="${i}" data-v="1" aria-label="Иә">✓</button><button class="n" data-i="${i}" data-v="-1" aria-label="Жоқ">✗</button></div></div>`).join('');
+  $('vRound').textContent=o.label;$('vHint').textContent=o.group?'Бұл жауаптар тізімде жоқ. Бірге шешіңдер: тақырыпқа сай ма? Өтсе — 1 ұпай.':'Бұл жауаптар тізімде жоқ. Тақырыпқа сай ма? ✓ немесе ✗ бас. Өтсе — 1 ұпай.';
+  $('vList').innerHTML=o.items.map((it,i)=>`<div class="vrow"><b>${esc(it[0])}</b><small>${bits(it[1]).map(j=>esc(o.names[j])).join(', ')}</small><div class="vb"><button class="y" data-i="${i}" data-v="1" aria-label="Иә">✓</button><button class="n" data-i="${i}" data-v="-1" aria-label="Жоқ">✗</button></div><div class="vt" id="vt${i}" aria-live="polite"></div></div>`).join('');V.ty=null;V.tn=null;
   $('vDone').classList.remove('hide');$('vWait').classList.add('hide');$('vSkip').classList.toggle('hide',!o.canSkip);$('vBarW').classList.toggle('hide',!o.endsAt);
-  show('sVote');clearInterval(vtick);
+  show('sVote');clearInterval(vtick);SFX.play('vote');
   if(o.endsAt)vtick=setInterval(()=>{const left=Math.max(0,o.endsAt()-Date.now());$('vBar').style.width=left/(VOTE_SECS*10)+'%';if(!left){clearInterval(vtick);voteDone()}},200);
 }
-$('vList').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b||!V||V.sent)return;const i=+b.dataset.i,v=+b.dataset.v;V.v[i]=V.v[i]===v?0:v;b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.v===V.v[i]))});
+$('vList').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b||!V||V.sent)return;const i=+b.dataset.i,v=+b.dataset.v;V.v[i]=V.v[i]===v?0:v;b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.v===V.v[i]));SFX.play(V.v[i]>0?'yes':V.v[i]<0?'no':'tap');V.onChange&&V.onChange(V.v.slice())});
+// Тірі есеп: әр жауаптың астында ✓/✗ саны мен аттары. y,n — әр жауап үшін ойыншылар маскасы
+function voteTally(y,n,names){if(!V||!Array.isArray(y)||!Array.isArray(n))return;const prev=V.ty?V.ty.join()+'|'+V.tn.join():'';
+  V.items.forEach((_,i)=>{const el=$('vt'+i);if(!el)return;const ys=bits(y[i]||0),ns=bits(n[i]||0),t=ys.length+ns.length;el.classList.toggle('on',t>0);if(!t){el.innerHTML='';return}
+    el.innerHTML=`<div class="vbar"><i class="y" style="width:${ys.length/t*100}%"></i><i class="n" style="width:${ns.length/t*100}%"></i></div><div class="vn"><span><b>✓ ${ys.length}</b> ${ys.map(j=>esc(names[j]||'')).join(', ')}</span><span>${ns.map(j=>esc(names[j]||'')).join(', ')} <b>${ns.length} ✗</b></span></div>`});
+  const nw=y.join()+'|'+n.join();if(prev&&prev!==nw)SFX.play('tick2');V.ty=y.slice();V.tn=n.slice()}
 function voteDone(){if(!V||V.sent)return;V.sent=true;clearInterval(vtick);$('vDone').classList.add('hide');$('vWait').classList.remove('hide');V.onDone&&V.onDone(V.v.slice())}
 $('vDone').addEventListener('click',voteDone);
 function renderEnd(names,total,tm){
+  const ek=names.join()+'|'+total.join();if(ek!==endKey){endKey=ek;SFX.play('win')}
   const ord=names.map((n,i)=>i).sort((a,b)=>total[b]-total[a]);
   if(tm){const tt=[0,0];names.forEach((n,i)=>tt[tm[i]||0]+=total[i]);const w=tt[0]===tt[1]?-1:tt[0]>tt[1]?0:1,a=w<0?0:w;
     $('eH').innerHTML=w<0?'Тең түсті!':`<span style="color:var(--${w?'b':'r'})">${TEAMS[w]}</span> жеңді!`;
@@ -675,34 +865,42 @@ function renderEnd(names,total,tm){
 /* ---------- жауап жазу экраны ---------- */
 let P=null,tick=null; // P:{th, ans:[], onAns, endsAt()}
 function startPlay(o){
-  P=o;P.ans=[];P.u=[];const th=TH[o.th];
+  P=o;P.ans=o.init?o.init.a.slice():[];P.u=o.init?o.init.u.slice():[];hideSug();const th=TH[o.th];
   $('gRound').innerHTML=esc(o.label)+(o.team!=null?`<span class="tb t${o.team}">${TEAMS[o.team]}</span>`:'');$('gFeed').innerHTML='';
   $('gIn').placeholder=o.single?'Бір ғана жауап — ең сирегін жаз':'Жаз да, Enter бас';$('gTheme').textContent=th.t;$('gMine').innerHTML='';$('gMineL').textContent='';
   $('gMsg').textContent='';$('gIn').value='';$('gForm').classList.remove('hide');$('gDone').classList.add('hide');$('gLive').innerHTML='';$('gSkip').classList.toggle('hide',!o.canSkip);
-  show('sPlay');setTimeout(()=>$('gIn').focus(),60);
-  clearInterval(tick);tick=setInterval(()=>{const left=Math.max(0,P.endsAt()-Date.now());$('gClock').textContent=Math.ceil(left/1000);$('gClock').classList.toggle('low',left<10000);$('gBar').style.width=left/(P.secs*10)+'%';if(!left){clearInterval(tick);$('gForm').classList.add('hide');$('gDone').classList.remove('hide');P.onEnd&&P.onEnd()}},150);
+  if(o.init)pushAns();
+  show('sPlay');setTimeout(()=>$('gIn').focus(),60);SFX.play('start');P.lastS=99;
+  clearInterval(tick);tick=setInterval(()=>{const left=Math.max(0,P.endsAt()-Date.now()),sec=Math.ceil(left/1000);$('gClock').textContent=sec;if(sec!==P.lastS){P.lastS=sec;if(sec<=5&&sec>0)SFX.play('tick',sec<=3)}$('gClock').classList.toggle('low',left<10000);$('gBar').style.width=left/(P.secs*10)+'%';if(!left){clearInterval(tick);P.over=true;SFX.play('end');hideSug();$('gForm').classList.add('hide');$('gDone').classList.remove('hide');P.onEnd&&P.onEnd()}},150);
 }
-function msg(t,bad){$('gMsg').textContent=t;$('gMsg').className='msg'+(bad?' bad':'')}
+function msg(t,bad){$('gMsg').textContent=t;$('gMsg').className='msg'+(bad?' bad':'');if(bad)SFX.play('bad')}
+function hideSug(){$('gSug').classList.add('hide');$('gSug').innerHTML=''}
+function drawMine(){const old=P.shown||new Set(),nw=x=>old.has(x)?'':' nw';P.shown=new Set([...P.u,...P.ans]);const q=P.u.map(x=>`<span class="chip q${nw(x)}">${esc(x)} ?</span>`),a=P.ans.map(k=>`<span class="chip${nw(k)}">${esc(TH[P.th].e[k].name)}</span>`),n=q.length+a.length;
+  $('gMine').innerHTML=q.reverse().concat(a.reverse()).join('');$('gMineL').textContent=n?(P.single?'Сенің жауабың':`Сенің жауаптарың · ${n}`):''}
+function pushAns(){drawMine();P.onAns&&P.onAns(P.ans,P.u)}
+function addAns(k,v){
+  const en=TH[P.th].e[k];
+  if(P.single){P.ans=[k];P.u=[];SFX.play('ok',en.fx?3:en.tr);msg(`Қабылданды${v&&!en.keys.includes(norm(v))?': '+en.name:''}. Уақыт біткенше ауыстыра аласың.`);pushAns();return}
+  const w=P.mate&&P.mate(k,null);if(w){msg(`Мұны ${w} жазып қойды — басқасын жаз.`,true);return}
+  if(P.ans.includes(k)){msg(`«${en.name}» жазып қойдың.`,true);return}
+  P.ans.push(k);SFX.play('ok',en.fx?3:en.tr);msg(v&&en.keys.includes(norm(v))?'Қабылданды!':`Қабылданды: ${en.name}`);pushAns()}
+function addUnk(v){
+  const n=norm(v),t=v.slice(0,30);if(n.length<2){msg('Тым қысқа.',true);return}
+  if(P.single){P.ans=[];P.u=[t]}
+  else{const w=P.mate&&P.mate(null,n);if(w){msg(`Мұны ${w} жазып қойды — басқасын жаз.`,true);return}
+    if(P.u.some(x=>norm(x)===n)){msg('Мұны жазып қойдың.',true);return}
+    if(P.u.length>=15){msg('Тізімде жоқ жауаптар тым көп.',true);return}
+    P.u.push(t)}
+  msg('Тізімде жоқ — дауысқа түседі (1 ұпай).');SFX.play('unk');pushAns();
+  const c=near(TH[P.th],v);if(c.length){$('gSug').innerHTML='<span>Мүмкін, мынау ма?</span>'+c.map(k=>`<button type="button" class="mini" data-k="${k}">${esc(TH[P.th].e[k].name)}</button>`).join('');$('gSug').dataset.t=t;$('gSug').classList.remove('hide')}}
+$('gSug').addEventListener('pointerdown',e=>e.preventDefault());
+$('gSug').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b||!P||P.over)return;const t=$('gSug').dataset.t;P.u=P.u.filter(x=>x!==t);hideSug();addAns(+b.dataset.k,'');pushAns()});
 $('gForm').querySelector('button').addEventListener('pointerdown',e=>e.preventDefault());
 $('gForm').addEventListener('submit',e=>{
   e.preventDefault();const inp=$('gIn');inp.focus();const v=inp.value.trim();if(!v||!P)return;inp.value='';
   const k=find(TH[P.th],v);
-  if(P.single){const n=norm(v);if(k<0&&n.length<2){msg('Тым қысқа.',true);return}
-    const nm=k<0?v.slice(0,30):TH[P.th].e[k].name;if(k<0){P.ans=[];P.u=[nm]}else{P.ans=[k];P.u=[]}
-    $('gMine').innerHTML=`<span class="chip ${k<0?'q':''}">${esc(nm)}${k<0?' ?':''}</span>`;$('gMineL').textContent='Сенің жауабың';
-    msg((k<0?'Тізімде жоқ — дауысқа түседі. ':'Қабылданды. ')+'Уақыт біткенше ауыстыра аласың.');P.onAns&&P.onAns(P.ans,P.u);return}
-  if(P.mate){const w=k<0?P.mate(null,norm(v)):P.mate(k,null);if(w){msg(`Мұны ${w} жазып қойды — басқасын жаз.`,true);return}}
-  if(k<0){const n=norm(v);if(n.length<2){msg('Тым қысқа.',true);return}
-    if(P.u.some(x=>norm(x)===n)){msg('Мұны жазып қойдың.',true);return}
-    if(P.u.length>=15){msg('Тізімде жоқ жауаптар тым көп.',true);return}
-    P.u.push(v.slice(0,30));msg('Тізімде жоқ — раунд соңында дауысқа түседі.');
-    $('gMine').insertAdjacentHTML('afterbegin',`<span class="chip q">${esc(v.slice(0,30))} ?</span>`);
-    $('gMineL').textContent=`Сенің жауаптарың · ${P.ans.length+P.u.length}`;P.onAns&&P.onAns(P.ans,P.u);return}
-  if(P.ans.includes(k)){msg('Мұны жазып қойдың.',true);return}
-  P.ans.push(k);const en=TH[P.th].e[k];msg(en.keys.includes(norm(v))?'Қабылданды!':`Қабылданды: ${en.name}`);
-  $('gMine').insertAdjacentHTML('afterbegin',`<span class="chip">${esc(TH[P.th].e[k].name)}</span>`);
-  $('gMineL').textContent=`Сенің жауаптарың · ${P.ans.length+P.u.length}`;
-  P.onAns&&P.onAns(P.ans,P.u);
+  hideSug();
+  if(k<0)addUnk(v);else addAns(k,v);
 });
 
 /* ---------- РЕЖИМДЕР ---------- */
@@ -735,7 +933,7 @@ $('bLocal').addEventListener('click',()=>{if(!lnames[0])lnames[0]=$('myName').va
 $('sGo').addEventListener('click',()=>{
   store.set('sirek-local',lnames);
   const names=lnames.map((n,i)=>n.trim()||`Ойыншы ${i+1}`);
-  L={names,R:sRounds(),md:curMd,sec:MODES[curMd].sec||sSec(),round:0,ord:shuffle(TH.length),total:names.map(()=>0),tm:names.map((_,i)=>i%2)};mode='local';localRound();
+  L={names,R:sRounds(),md:curMd,sec:MODES[curMd].sec||sSec(),round:0,ord:shuffle(TH.length),total:names.map(()=>0),tm:names.map((_,i)=>i%2)};mode='local';guard();localRound();
 });
 function localRound(){L.round++;L.th=L.ord[(L.round-1)%L.ord.length];L.answers=[];L.cur=0;localPass()}
 function localPass(){$('pRound').textContent=`Раунд ${L.round} / ${L.R}`+(L.md?' · '+MODES[L.md].n:'')+(L.md===2?' · '+TEAMS[L.tm[L.cur]]:'');$('pName').textContent=L.names[L.cur];show('sPass');$('pReady').focus()}
@@ -774,7 +972,8 @@ function ntSub(t){if(!NT||NT[t])return;const es=new EventSource('https://ntfy.sh
 function mqStatus(){const now=MQ.some(c=>c.connected)||!!(NT&&roomTopic&&NT[roomTopic]&&NT[roomTopic].readyState===1);conn=now;setStatus();if(now&&!wasConn&&mode==='online')roomOpen();wasConn=now}
 function mqSub(t){mqSubs.add(t);MQ.forEach(c=>{if(c.connected)c.subscribe(t)});if(NT&&!t.includes('+'))ntSub(t)}
 function mqUnsub(t){if(!t)return;mqSubs.delete(t);MQ.forEach(c=>{if(c.connected)c.unsubscribe(t)});if(NT&&NT[t]){NT[t].close();delete NT[t]}}
-function mqPub(t,o,retain){o.mid=rid();const s=JSON.stringify(o);seenMid.add(o.mid);MQ.forEach(c=>c.publish(t,s,{qos:0,retain:!!retain}));if(NT&&!MQ.some(c=>c.connected)&&!t.startsWith(TPFX+'u/'))fetch('https://ntfy.sh/'+ntTopic(t),{method:'POST',body:s}).catch(()=>{})}
+const mqUp=()=>MQ.some(c=>c.connected);
+function mqPub(t,o,retain){o.mid=rid();const s=JSON.stringify(o);seenMid.add(o.mid);MQ.forEach(c=>{if(o.t!=='pg'||c.connected)c.publish(t,s,{qos:0,retain:!!retain})});if(NT&&o.t!=='pg'&&!MQ.some(c=>c.connected)&&!t.startsWith(TPFX+'u/'))fetch('https://ntfy.sh/'+ntTopic(t),{method:'POST',body:s}).catch(()=>{})}
 function mqMsg(t,p){let o;try{o=JSON.parse(p.toString())}catch(e){return}if(!o||typeof o!=='object'||!o.mid||seenMid.has(o.mid))return;
   seenMid.add(o.mid);if(seenMid.size>4000)seenMid.clear();
   if(t===roomTopic)onMsg(o);else if(t.startsWith(TPFX+'u/'))onUMsg(o)}
@@ -801,7 +1000,7 @@ function onUMsg(o){if(!/^[0-9]{7}$/.test(o.u||'')||o.u===UID||seen(o.mid))return
     toast(`${esc(n)} сені дос қылып қосқысы келеді`,[{t:'Қабылдау',go:1,f:()=>{addFriend(o.u,n);usend(o.u,{t:'fa'})}}]);
   }else if(o.t==='fa'){if(fr.out.includes(o.u)||fr.req.some(x=>x.u===o.u)){addFriend(o.u,n);toast(`${esc(n)} енді досың`)}}
   else if(o.t==='inv'&&/^[0-9]{4}$/.test(o.code||'')&&age<900){if(mode==='online'&&code===o.code)return;
-    toast(`${esc(n)} сені ойынға шақырды · ${o.code}`,[{t:'Кіру',go:1,f:()=>{if(mode)leave();enterRoom(o.code,false)}}]);}
+    toast(`${esc(n)} сені ойынға шақырды · ${o.code}`,[{t:'Кіру',go:1,f:()=>askLeave(()=>{if(mode)leave();enterRoom(o.code,false)})}]);}
 }
 function uconnect(){mqSub(UPFX+UID+'/+')}
 function renderFriends(){
@@ -814,7 +1013,7 @@ function renderFriends(){
 let invited=new Set();
 function inviteFriend(u){
   const go=()=>{usend(u,{t:'inv',code});const f=fr.list.find(x=>x.u===u);toast(`${esc(f?f.n:u)} шақырылды`);invited.add(u);renderInv()};
-  if(mode==='online'&&code)go();else{if(mode)leave();enterRoom(newCode(),true);setTimeout(go,600)}
+  if(mode==='online'&&code)go();else askLeave(()=>{if(mode)leave();enterRoom(newCode(),true);setTimeout(go,600)})
 }
 function renderInv(){const l=fr.list;$('lInv').innerHTML=l.length?l.map(x=>`<button data-inv="${x.u}" class="${invited.has(x.u)?'ok':''}">${esc(x.n)} ${invited.has(x.u)?'✓':'+'}</button>`).join(''):'<span class="mute" style="font-weight:700;font-size:14px">Жоғарыдағы «Достар» бетінен дос қос, сосын осы жерден бір басумен шақырасың.</span>'}
 $('lInv').addEventListener('click',e=>{const b=e.target.closest('[data-inv]');if(b)inviteFriend(b.dataset.inv)});
@@ -864,15 +1063,61 @@ let mode=null,code='',isHost=false,myId=Math.random().toString(36).slice(2,10),g
 let H=null,S=null,sAt=0,hostTimer=null,joinTimer=null; // H — жүргізушінің күйі, S — соңғы алынған күй
 const ABC='abcdefghjkmnpqrstuvwxyz23456789';
 const newCode=()=>String(1000+Math.floor(Math.random()*9000));
+const isOff=(st,i)=>!!((st.off||0)>>i&1);
+// ---- үзіліп қалса қайта оралу: соңғы бөлме, жүргізуші күйі және өз жауаптарың осы құрылғыда сақталады
+const SESS=2*3600e3;let hold=false,seenAt={},tmem={},rsm='',lastLoop=0,wasIn=false,hello1=false;
+const last=()=>{const l=store.get('sirek-last');return l&&/^[0-9]{4}$/.test(l.code||'')&&Date.now()-l.at<SESS?l:null};
+const hostSaved=c=>{const h=store.get('sirek-host');return h&&h.H&&h.code===c&&Date.now()-h.at<SESS?h:null};
+function saveLast(){const l=store.get('sirek-last');if(!l||l.code!==code||Date.now()-l.at>20000)store.set('sirek-last',{code,at:Date.now()})}
+let shT=null;function saveH(){if(shT)return;shT=setTimeout(()=>{shT=null;if(isHost&&H)store.set('sirek-host',{code,gid,H,at:Date.now()})},300)}
+function flushH(){if(isHost&&H)store.set('sirek-host',{code,gid,H,at:Date.now()})}
+function forget(){store.set('sirek-last',null);store.set('sirek-host',null)}
+const ansKey=st=>gid+'-'+(st.gn||1)+'-'+st.round+'-'+st.th;
+function renderBack(){const l=last(),b=$('bBack');b.classList.toggle('hide',!l);if(l)b.textContent='Ойынға оралу · '+l.code}
+function codeBar(){const b=$('codeBar'),on=mode==='online'&&!!S&&S.ph!=='lobby';b.classList.toggle('hide',!on);if(!on)return;
+  const lost=!isHost&&Date.now()-sAt>35000,off=S.nm.filter((n,i)=>isOff(S,i));
+  const h=`<span>Бөлме коды</span><b>${esc(code)}</b>${!conn?'<span style="color:var(--r)">· байланыс үзілді, қосылып жатырмыз…</span>':lost?'<span style="color:var(--r)">· жүргізушімен байланыс жоқ, күтеміз…</span>':off.length?`<span class="mute">· байланыс жоқ: ${off.map(esc).join(', ')}</span>`:''}`;if(b.innerHTML!==h)b.innerHTML=h}
+setInterval(()=>{if(mode!=='online')return;codeBar();if(!isHost&&conn&&mqUp()&&S)send({t:'pg'})},5000);
+function resend(){if(!S||isHost)return;const i=S.pl.indexOf(myId);if(i<0)return;const rd=S.round+'-'+S.th;if(S.ph==='play'&&myRd===rd)send({t:'ans',rd,a:myAns,u:myU});else if(S.ph==='vote'&&(myV||V))send({t:'vote',rd,v:myV||V.v,d:myV?1:0})}
+// ойыншы ✓/✗ басқан сайын жүргізушіге (0.25 с жинап)
+let vlT=null,vlAt=0;function voteLive(rd,v){clearTimeout(vlT);const go=()=>{vlAt=Date.now();if(mode==='online'&&!isHost&&!myV)send({t:'vote',rd,v,d:0})};const w=250-(Date.now()-vlAt);if(w<=0)go();else vlT=setTimeout(go,w)}
+// жүргізуші есепті бәріне таратады: әр жауапқа «иә» және «жоқ» деген ойыншылар маскасы
+let vcT=null,vcAt=0;function vcSoon(){if(!H||H.ph!=='vote'||!H.vt)return;clearTimeout(vcT);const go=()=>{if(!H||H.ph!=='vote'||!H.vt)return;vcAt=Date.now();
+    const y=H.vt.map(()=>0),n=H.vt.map(()=>0);H.votes.forEach((v,p)=>{if(v)v.forEach((x,j)=>{if(j<y.length){if(x>0)y[j]|=1<<p;else if(x<0)n[j]|=1<<p}})});
+    if(H.vy&&y.join()===H.vy.join()&&n.join()===H.vn.join())return;H.vy=y;H.vn=n;saveH();send({t:'vc',rd:H.round+'-'+H.th,y,n});voteTally(y,n,H.nm)};
+  const w=300-(Date.now()-vcAt);if(w<=0)go();else vcT=setTimeout(go,w)}
+let paT=null;function partial(rd){clearTimeout(paT);paT=setTimeout(()=>{if(mode==='online'&&!isHost&&mqUp()&&myRd===rd&&sentRd!==rd)send({t:'ans',rd,a:myAns,u:myU})},800)}
+// жүргізушінің беті қатып тұрып оянса не қайта ашылса: раундты бірден жаппай, достардың жауабын күтеміз
+function hostWake(nogo){if(!H)return;const n=Date.now();for(const k in seenAt)seenAt[k]=n;const key=(H.gn||1)+'-'+H.round+H.ph;if(rsm===key)return;rsm=key;if(H.ph==='play')H.ends=Math.max(H.ends,n);if(H.ph==='vote')H.vends=Math.max(H.vends,n+4000);if(H.ph==='res')H.resAt=Math.max(H.resAt,n-BLZ*500);hold=true;if(!nogo)wakeGo()}
+function wakeGo(){if(!hold||!conn||!H)return;hold=false;const n=Date.now();if(H.ph==='play')H.ends=Math.max(H.ends,n);if(H.ph==='vote')H.vends=Math.max(H.vends,n+4000);send({t:'back'});hostBroadcast()}
+function setOff(i,v){if(i<1)return false;const o=H.off||0,n=v?o|1<<i:o&~(1<<i);H.off=n;return n!==o}
+function rmPl(i){if(i<1)return;tmem[H.ud[i]]=H.tm[i];['pl','nm','ud','total','tm'].forEach(k=>H[k].splice(i,1));const o=H.off||0;H.off=(o&((1<<i)-1))|((o>>(i+1))<<i)}
+function addPl(id,nm,uu,tm){const t=tm===0||tm===1?tm:tmem[uu]!=null?tmem[uu]:balT(H.tm.filter((_,i)=>!isOff(H,i)));H.tm.push(t);H.pl.push(id);H.nm.push(nm);H.ud.push(uu);H.total.push(0)}
+function takeOver(i,id,uu){delete seenAt[H.pl[i]];H.pl[i]=id;if(uu)H.ud[i]=uu;setOff(i,0);if(H.wait)delete H.wait[id];if(H.ph==='play')setTimeout(sendCnt,1200)}
+// басқа телефоннан оралғанда бұрынғы жауаптары жоғалмасын («Жалғыз жауап» режимінде соңғысы қалады)
+function merge(b,x){if(!b)return x;if(H.md===3)return x.a.length+x.u.length?x:b;return{a:[...new Set([...b.a,...x.a])],u:[...new Set([...b.u,...x.u])].slice(0,15)}}
+function soonBroadcast(){clearTimeout(window.__hb);const w=1500-(Date.now()-lastSend);w<=0?hostBroadcast():window.__hb=setTimeout(hostBroadcast,w)}
+function bye(x){if(mode==='online'&&!isHost&&mqUp())send({t:'bye',x:x?1:0})}
+addEventListener('pagehide',()=>{flushH();bye(0)});
+let askF=null;function askLeave(f){if(!mode){f();return}askF=f||leave;$('askP').textContent=mode==='local'?'Осы ойынның ұпайлары жоғалады.':isHost?'Сен жүргізушісің: сен оралғанша ойын бәріне тоқтап тұрады. Басты беттегі «Ойынға оралу» арқылы жалғастыра аласың.':`Ұпайың сақталады. Басты беттегі «Ойынға оралу» арқылы қайта кіресің (код ${code}).`;$('ask').classList.remove('hide');$('askNo').focus()}
+$('askNo').addEventListener('click',()=>$('ask').classList.add('hide'));
+$('askYes').addEventListener('click',()=>{$('ask').classList.add('hide');const f=askF;askF=null;f&&f()});
+// телефонның «артқа» батырмасы ойыннан бірден шығарып жібермесін
+function guard(){if(!history.state||!history.state.g)history.pushState({g:1},'')}
+addEventListener('popstate',()=>{if(AR){history.pushState({g:1},'');arcStop();return}if(!mode)return;history.pushState({g:1},'');askLeave(leave)});
+$('bBack').addEventListener('click',()=>{const l=last();if(l)enterRoom(l.code,false)});
+setTimeout(renderBack);
 function setStatus(){$('status').innerHTML=mode==='online'?`<span class="dot ${conn?'on':''}"></span>${esc(code)}${S?' · '+S.nm.length+' ойыншы':''}`:''}
 function send(o){o.g=o.g||gid;o.from=myId;mqPub(roomTopic,o);return Promise.resolve()}
 let helloTimer=null,helloUntil=0;
 function enterRoom(c,host){
-  code=c;isHost=host;mode='online';gid=host?Math.random().toString(36).slice(2,8):'';S=null;lastPh='';myRd='';sentRd='';
+  const hs=!host&&hostSaved(c);if(hs)host=true;else if(host)store.set('sirek-host',null);
+  code=c;isHost=host;mode='online';gid=hs?hs.gid:host?Math.random().toString(36).slice(2,8):'';S=null;H=null;seenAt={};tmem={};rsm='';lastLoop=Date.now();hold=false;wasIn=false;hello1=!host;myV=null;guard();
+  if(hs){H=hs.H;H.pl[0]=myId;H.pl.forEach((id,i)=>{if(i)seenAt[id]=Date.now()});curMd=H.md;renderMds();lRounds.set(H.R);hostWake(true);hold=true}lastPh='';myRd='';sentRd='';
   $('homeMsg').textContent='Қосылуда…';
   connect();
   if(isHost){clearInterval(hostTimer);hostTimer=setInterval(hostLoop,500)}
-  else{helloUntil=Date.now()+180000;clearInterval(helloTimer);helloTimer=setInterval(()=>{if(mode!=='online'||isHost||Date.now()>helloUntil){clearInterval(helloTimer);return}if(!S||(!S.pl.includes(myId)&&S.ph==='lobby'))send({t:'hello',nm:myName(),u:UID})},3000)}
+  else{helloUntil=Date.now()+180000;clearInterval(helloTimer);helloTimer=setInterval(()=>{if(mode!=='online'||isHost||(!S&&Date.now()>helloUntil)){clearInterval(helloTimer);return}if(!S||(!S.pl.includes(myId)&&!(S.ph!=='lobby'&&S.wt&&S.wt[myId])))send({t:'hello',nm:myName(),u:UID})},3000)}
   $('lCode').textContent=c;
 }
 function connect(){
@@ -882,95 +1127,134 @@ function connect(){
 function roomOpen(){
   conn=MQ.some(c=>c.connected)||!!(NT&&NT[roomTopic]&&NT[roomTopic].readyState===1);setStatus();if(mode!=='online'||!conn)return;
   {
-    if(isHost){if(!H){H={ph:'lobby',R:5,sec:45,sc:1,gn:1,md:curMd,tm:[0],round:0,th:-1,left:0,pl:[myId],nm:[myName()],ud:[UID],total:[0],res:null};H.ord=shuffle(TH.length)}hostBroadcast()}
+    if(isHost){if(!H){H={ph:'lobby',R:5,sec:45,sc:1,gn:1,md:curMd,tm:[0],round:0,th:-1,left:0,pl:[myId],nm:[myName()],ud:[UID],total:[0],res:null};H.ord=shuffle(TH.length)}if(hold)wakeGo();else hostBroadcast()}
     else{send({t:'hello',nm:myName(),u:UID});clearTimeout(joinTimer);joinTimer=setTimeout(()=>{if(!S){$('homeMsg').textContent='Жүргізушіні күтудеміз… Кодты тексер, ал жүргізуші ойын бетін ашық ұстасын.';}},8000)}
   }
 }
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||mode!=='online')return;setTimeout(()=>{if(isHost)hostBroadcast();else send({t:'hello',nm:myName(),u:UID})},800)});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||mode!=='online')return;setTimeout(()=>{if(isHost){if(!hold)hostBroadcast()}else send({t:'hello',nm:myName(),u:UID})},800)});
 function onMsg(o){
   if(o.from===myId)return;
+  if(isHost&&H&&(!o.g||o.g===gid)&&o.t!=='bye'){const i=H.pl.indexOf(o.from);if(i>0){if(o.t==='pg'||seenAt[o.from])seenAt[o.from]=Date.now();if(setOff(i,0))soonBroadcast()}}
+  if(o.t==='vc'){if(!isHost&&S&&o.g===gid&&S.ph==='vote'&&o.rd===S.round+'-'+S.th&&Array.isArray(o.y)&&Array.isArray(o.n)){S.vy=o.y;S.vn=o.n;voteTally(o.y,o.n,S.nm)}return}
   if(o.t==='cnt'){if(o.rd===liveKey&&Number.isInteger(o.n)&&(!gid||o.g===gid)){live[o.from]=Math.min(99,o.n);
     if(Array.isArray(o.a))liveA[o.from]={a:o.a.filter(k=>Number.isInteger(k)).slice(0,200),u:(Array.isArray(o.u)?o.u:[]).filter(s=>typeof s==='string').slice(0,15).map(s=>s.slice(0,30))};renderLive()}return}
   if(isHost){
     if(o.g&&o.g!==gid)return;
     if(o.t==='hello'&&typeof o.nm==='string'){
       const uu=/^[0-9]{7}$/.test(o.u||'')?o.u:'';
-      if(!H.pl.includes(o.from)&&H.pl.length<MAXP&&(H.ph==='lobby')){H.tm.push(balT(H.tm));H.pl.push(o.from);H.nm.push(o.nm.slice(0,14)||'Ойыншы');H.ud.push(uu);H.total.push(0)}
-      else if(!H.pl.includes(o.from)){H.wait=H.wait||{};H.wait[o.from]=[o.nm.slice(0,14)||'Ойыншы',uu]}
-      if(Date.now()-lastSend>1500)hostBroadcast();else{clearTimeout(window.__hb);window.__hb=setTimeout(hostBroadcast,1600)}
+      const nm=o.nm.slice(0,14)||'Ойыншы';
+      if(!H.pl.includes(o.from)){const k=uu?H.ud.findIndex((x,i)=>i>0&&x===uu):-1; // сол телефон қайта кірді — өз орнына
+        if(k>0)takeOver(k,o.from,uu);
+        else if(H.ph==='lobby'){if(H.pl.length<MAXP)addPl(o.from,nm,uu)}
+        else{H.wait=H.wait||{};if(!H.wait[o.from])H.wait[o.from]=[nm,uu,0,null]}}
+      soonBroadcast();
+    }else if(o.t==='claim'&&typeof o.id==='string'){const i=H.pl.indexOf(o.id),w=H.wait&&H.wait[o.from];
+      if(i>0&&isOff(H,i)&&!H.pl.includes(o.from)){takeOver(i,o.from,w?w[1]:'');hostBroadcast();const g=H.ph==='play'&&H.got[i];if(g){H.base=H.base||{};H.base[i]=g;send({t:'mine',to:o.from,rd:H.round+'-'+H.th,a:g.a,u:g.u})}}
+    }else if(o.t==='join'){const w=H.wait&&H.wait[o.from];if(w){w[2]=1;w[3]=o.tm===0||o.tm===1?o.tm:null;soonBroadcast()}
+    }else if(o.t==='bye'){if(H.wait)delete H.wait[o.from];const i=H.pl.indexOf(o.from);if(i>0){if(o.x&&H.ph==='lobby')rmPl(i);else setOff(i,1);soonBroadcast()}
     }else if(o.t==='ans'&&H.ph==='play'&&o.rd===H.round+'-'+H.th&&Array.isArray(o.a)){
-      const i=H.pl.indexOf(o.from);if(i>=0)H.got[i]={a:o.a.filter(k=>Number.isInteger(k)&&k>=0&&k<TH[H.th].e.length).slice(0,200),u:(Array.isArray(o.u)?o.u:[]).filter(s=>typeof s==='string').slice(0,15).map(s=>s.slice(0,30))};
+      const i=H.pl.indexOf(o.from);if(i>=0)H.got[i]=merge(H.base&&H.base[i],{a:o.a.filter(k=>Number.isInteger(k)&&k>=0&&k<TH[H.th].e.length).slice(0,200),u:(Array.isArray(o.u)?o.u:[]).filter(s=>typeof s==='string').slice(0,15).map(s=>s.slice(0,30))});saveH();
     }else if(o.t==='team'&&H.ph==='lobby'){const i=H.pl.indexOf(o.from);if(i>=0){H.tm[i]=1-(H.tm[i]||0);hostBroadcast()}
     }else if(o.t==='vote'&&H.ph==='vote'&&o.rd===H.round+'-'+H.th&&Array.isArray(o.v)){
-      const i=H.pl.indexOf(o.from);if(i>=0)H.votes[i]=o.v.slice(0,15).map(x=>x>0?1:x<0?-1:0);
+      const i=H.pl.indexOf(o.from);if(i>=0){H.votes[i]=o.v.slice(0,15).map(x=>x>0?1:x<0?-1:0);if(o.d!==0&&H.vdone)H.vdone[i]=1;vcSoon()}
     }
     return;
   }
+  if(o.t==='mine'&&o.to===myId&&o.g===gid){if(P&&!P.over&&myRd===o.rd&&Array.isArray(o.a)&&Array.isArray(o.u)&&!(P.single&&P.ans.length+P.u.length)){P.ans=[...new Set([...o.a,...P.ans])];P.u=[...new Set([...o.u,...P.u])];pushAns()}return}
+  if(o.t==='back'&&o.g===gid){setTimeout(resend,Math.random()*500);return}
   if(o.t==='st'&&o.st){
     if(!gid)gid=o.g;if(o.g!==gid)return;
-    clearTimeout(joinTimer);S=o.st;sAt=Date.now();$('homeMsg').textContent='';render();
+    clearTimeout(joinTimer);const was=S;S=o.st;sAt=Date.now();$('homeMsg').textContent='';saveLast();
+    const i=S.pl.indexOf(myId);
+    if(i<0&&wasIn&&S.ud&&S.ud.indexOf(UID)>0){leave();toast('Ойын осы телефонның басқа терезесінде ашылды');return}
+    if(i<0&&wasIn){wasIn=false;hello1=false}
+    if(i>=0){if(hello1&&S.round>0&&S.ph!=='lobby')toast(`Қайта қосылдың: ${esc(S.nm[i])}${S.md===2?' · '+TEAMS[S.tm[i]||0]:''} · ${S.total[i]} ұпай`);if(!wasIn&&mqUp())send({t:'pg'});wasIn=true;hello1=false}else if(S.ph!=='lobby')hello1=true;
+    render();if(was&&S.ph==='play'&&was.ph==='play'&&was.pl.join()!==S.pl.join()&&i>=0)setTimeout(sendCnt,Math.random()*600);
   }
 }
 let lastSend=0;
-function hostBroadcast(){if(!H)return;H.left=H.ph==='play'?Math.max(0,H.ends-Date.now()):H.ph==='vote'?Math.max(0,H.vends-Date.now()):0;const st={...H};delete st.got;delete st.wait;delete st.ends;delete st.vends;delete st.votes;delete st.ord;
+function hostBroadcast(){if(!H)return;saveLast();saveH();H.left=H.ph==='play'?Math.max(0,H.ends-Date.now()):H.ph==='vote'?Math.max(0,H.vends-Date.now()):0;const st={...H};delete st.got;delete st.wait;delete st.ends;delete st.vends;delete st.votes;delete st.vdone;delete st.ord;delete st.resAt;delete st.base;if(H.wait){st.wt={};for(const k in H.wait)st.wt[k]=[H.wait[k][2],H.wait[k][3]]}
   if(st.res){let rows=st.res.rows;while(JSON.stringify(st).length>3600&&rows.length>5){rows=rows.slice(0,Math.floor(rows.length*0.8));st.res={...st.res,rows}}}
   S=st;sAt=Date.now();lastSend=Date.now();send({t:'st',st});render()}
 function hostFinish(acc){
-const list=H.got.map(o=>o||{a:[],u:[]});const s=score(list,H.th,H.items||[],acc,{md:H.md,tm:H.tm});s.gain.forEach((g,i)=>H.total[i]+=g);H.res=s;H.ph='res';H.resAt=Date.now();H.vt=null;hostBroadcast();
+const list=H.got.map(o=>o||{a:[],u:[]});const s=score(list,H.th,H.items||[],acc,{md:H.md,tm:H.tm});s.gain.forEach((g,i)=>H.total[i]+=g);H.res=s;H.ph='res';H.resAt=Date.now();H.vt=null;H.vy=H.vn=H.vdone=null;clearTimeout(vcT);hostBroadcast();
 }
 function hostLoop(){
-  if(!H)return;
+  if(!H)return;const now=Date.now(),gap=now-lastLoop;lastLoop=now;
+  if(gap>6000){conn=mqUp()||conn;hostWake();if(hold)setTimeout(()=>{conn=mqUp()||conn;wakeGo()},1500)}
+  if(hold){wakeGo();if(hold)return}
+  let ch=false;H.pl.forEach((id,i)=>{if(i&&seenAt[id]&&now-seenAt[id]>14000&&setOff(i,1))ch=true});if(ch)hostBroadcast();
   if(H.ph==='play'&&Date.now()>H.ends+4000){
     H.got[0]={a:myAns.slice(),u:myU.slice()};
     H.items=disputes(H.got.map(o=>o||{a:[],u:[]}),H.th);
-    if(H.items.length){H.ph='vote';H.vends=Date.now()+VOTE_SECS*1000;H.votes=H.pl.map(()=>null);H.vt=H.items;hostBroadcast()}
+    if(H.items.length){H.ph='vote';H.vends=Date.now()+VOTE_SECS*1000;H.votes=H.pl.map(()=>null);H.vdone=H.pl.map(()=>0);H.vy=H.items.map(()=>0);H.vn=H.items.map(()=>0);H.vt=H.items;hostBroadcast()}
     else hostFinish([]);
   }else if(H.ph==='vote'){
-    if(myV)H.votes[0]=myV;
-    const all=H.votes.every(v=>v);
+    if(myV){H.votes[0]=myV;if(H.vdone)H.vdone[0]=1}
+    const all=H.pl.every((_,i)=>(H.vdone?H.vdone[i]:H.votes[i])||isOff(H,i));
     if(all||Date.now()>H.vends+3000){const acc=H.vt.map((_,j)=>{let y=0,n=0;H.votes.forEach(v=>{if(v){if(v[j]>0)y++;else if(v[j]<0)n++}});return y>n});hostFinish(acc)}
     else if(Date.now()-lastSend>15000)hostBroadcast();
   }else if(H.ph==='res'&&H.md===1&&H.round<H.R&&Date.now()>H.resAt+BLZ*1000)hostStartRound();
   else if(Date.now()-lastSend>15000)hostBroadcast(); // жаңа келгендер үшін
 }
 function hostStartRound(){
-  if(H.wait){for(const id in H.wait)if(!H.pl.includes(id)&&H.pl.length<MAXP){H.tm.push(balT(H.tm));H.pl.push(id);H.nm.push(H.wait[id][0]);H.ud.push(H.wait[id][1]);H.total.push(0)}H.wait=null}
-  H.round++;H.th=H.ord[(H.round-1)%H.ord.length];H.ends=Date.now()+H.sec*1000;H.ph='play';H.res=null;H.vt=null;H.items=null;myV=null;H.got=H.pl.map(()=>null);hostBroadcast();
+  // «Бұл сен бе?» деген сұраққа әлі жауап бермегендер күте тұрады, қалғандары қосылады
+  if(H.wait){const q=H.off&&H.round>0;for(const id in H.wait){const w=H.wait[id];if(H.pl.includes(id)){delete H.wait[id];continue}if(q&&!w[2])continue;if(H.pl.length<MAXP)addPl(id,w[0],w[1],w[3]);delete H.wait[id]}if(!Object.keys(H.wait).length)H.wait=null}
+  H.round++;H.th=H.ord[(H.round-1)%H.ord.length];H.ends=Date.now()+H.sec*1000;H.ph='play';H.res=null;H.vt=null;H.vy=H.vn=H.vdone=null;H.items=null;H.base=null;myV=null;H.got=H.pl.map(()=>null);hostBroadcast();
 }
+function renderPl(st){const md=st.md||0,tm=st.tm||[],chip=i=>{const off=isOff(st,i);return`<span class="pl ${st.pl[i]===myId?'me':''} ${off?'off':''}" data-i="${i}">${esc(st.nm[i])}${i===0?' ★':''}${off?' <small class="offt">байланыс жоқ</small>':''}${off&&isHost&&st.ph==='lobby'?`<button data-rm="${i}" aria-label="Тізімнен алу">×</button>`:''}</span>`};
+  $('lCount').textContent=st.nm.length;
+  $('lPlayers').innerHTML=md===2?'<div class="teams">'+[0,1].map(t=>`<div class="team t${t}"><h4>${TEAMS[t]}</h4><div class="pls">${st.nm.map((n,i)=>(tm[i]||0)===t?chip(i):'').join('')||'<span class="mute" style="font-size:13px;font-weight:700">бос</span>'}</div></div>`).join('')+'</div>':st.nm.map((n,i)=>chip(i)).join('');
+}
+let joinH='';
+function renderJoin(st){clearInterval(tick);clearInterval(vtick);const w=st.wt&&st.wt[myId],md2=st.md===2,off=st.pl.map((id,i)=>i).filter(i=>i&&isOff(st,i)),end=st.ph==='end'||st.round>=st.R;
+  const nt=end?'Келесі ойыннан қосыласың.':'Келесі раундтан қосыласың.';
+  let h='<h3 style="font-size:26px;margin-bottom:8px">Ойын жүріп жатыр</h3>';
+  if(w&&w[0])h+=`<p style="font-weight:800;margin:0">${nt}${md2&&w[1]!=null?' Командаң: <span class="tb t'+w[1]+'">'+TEAMS[w[1]]+'</span>':''}</p>`;
+  else{
+    if(off.length)h+='<div class="lbl">Бұл сен бе? Атыңды бас</div><div class="claim">'+off.map(i=>`<button data-claim="${esc(st.pl[i])}">${esc(st.nm[i])}<small>${st.total[i]} ұпай${md2?' · '+TEAMS[st.tm[i]||0]:''}</small></button>`).join('')+'</div>';
+    if(md2)h+=`<div class="lbl">${off.length?'Жоқ, жаңа ойыншымын. Команда таңда':'Қай командаға қосыласың?'}</div><div class="claim" style="grid-template-columns:1fr 1fr">`+[0,1].map(t=>`<button data-team="${t}" style="background:var(--${t?'b':'r'});color:#fff">${TEAMS[t]}<small>${st.tm.filter((x,i)=>(x||0)===t&&!isOff(st,i)).length} ойыншы</small></button>`).join('')+'</div>';
+    else if(off.length)h+='<button data-team="-1">Жоқ, мен жаңа ойыншымын</button>';
+    h+=`<p class="mute" style="font-weight:700;margin:10px 0 0">${off.length?'Өз атыңды бассаң, ұпайың сақталады. Жаңа ойыншы келесі раундтан қосылады.':nt}</p>`}
+  if(joinH!==h||!$('lJoin').innerHTML){joinH=h;$('lJoin').innerHTML=h}
+  if($('sLobby').classList.contains('hide'))show('sLobby');
+  $('lJoin').classList.remove('hide');$('lMode').classList.add('hide');$('lSwap').classList.add('hide');$('lHost').classList.add('hide');$('lWait').classList.add('hide');renderPl(st)}
+$('lJoin').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.claim)send({t:'claim',id:b.dataset.claim});else{const t=+b.dataset.team;send({t:'join',tm:t<0?null:t})}});
+let lobN=0;
 function render(){
-  setStatus();const st=S;if(!st)return;
+  setStatus();const st=S;if(!st)return;codeBar();
   const myIdx=st.pl.indexOf(myId);
+  $('lJoin').classList.add('hide');
+  if(myIdx<0&&st.ph!=='lobby'){renderJoin(st);return}
   if(st.ph==='lobby'){
-    myRd='';lastPh='';show('sLobby');
-    $('lCount').textContent=st.nm.length;
-    const md=st.md||0,tm=st.tm||[],chip=i=>`<span class="pl ${st.pl[i]===myId?'me':''}" data-i="${i}">${esc(st.nm[i])}${i===0?' ★':''}</span>`;
+    myRd='';lastPh='';show('sLobby');if(lobN&&st.pl.length>lobN)SFX.play('join');lobN=st.pl.length;
+    const md=st.md||0,tm=st.tm||[];renderPl(st);
     $('lMode').innerHTML=`Режим: <b>${MODES[md].n}</b> — ${esc(MODES[md].d)}`;$('lMode').classList.toggle('hide',isHost);
-    $('lPlayers').innerHTML=md===2?'<div class="teams">'+[0,1].map(t=>`<div class="team t${t}"><h4>${TEAMS[t]}</h4><div class="pls">${st.nm.map((n,i)=>(tm[i]||0)===t?chip(i):'').join('')||'<span class="mute" style="font-size:13px;font-weight:700">бос</span>'}</div></div>`).join('')+'</div>':st.nm.map((n,i)=>chip(i)).join('');
     $('lSwap').classList.toggle('hide',md!==2||myIdx<0);
     $('lHost').classList.toggle('hide',!isHost);$('lWait').classList.toggle('hide',isHost);$('lWait').textContent='Жүргізуші ойынды бастағанша күте тұр…';
     const t1=tm.filter(t=>t===1).length,bad=md===2&&(t1===0||t1===st.nm.length);
     $('lStart').disabled=st.nm.length<2||bad;$('lHint').textContent=st.nm.length<2?'Кемінде 2 ойыншы керек. Кодты достарыңа жібер.':bad?'Екі командада да кемінде бір ойыншы болсын.':md===2?'Ойыншының атын бассаң, командасы ауысады.':'';
   }else if(st.ph==='play'){
     const key=st.round+'-'+st.th;
-    if(myIdx<0){show('sLobby');$('lHost').classList.add('hide');$('lWait').classList.remove('hide');$('lWait').textContent='Ойын жүріп жатыр — келесі раундтан қосыласың.';return}
     curEnd=sAt+st.left;
     if(myRd!==key){
-      myRd=key;myAns=[];myU=[];myV=null;live={};liveA={};liveKey=key;
+      myRd=key;myAns=[];myU=[];myV=null;live={};liveA={};liveKey=key;const mk=ansKey(st),sv=store.get('sirek-my');
       const md=st.md||0,myT=md===2?(st.tm[myIdx]||0):null;
-      startPlay({th:st.th,secs:st.sec||45,canSkip:isHost,single:md===3,team:myT,label:`Раунд ${st.round} / ${st.R}`+(md?' · '+MODES[md].n:''),endsAt:()=>isHost?H.ends:curEnd,
+      startPlay({th:st.th,init:sv&&sv.k===mk&&Array.isArray(sv.a)&&Array.isArray(sv.u)?sv:null,secs:st.sec||45,canSkip:isHost,single:md===3,team:myT,label:`Раунд ${st.round} / ${st.R}`+(md?' · '+MODES[md].n:''),endsAt:()=>isHost?H.ends:curEnd,
         mate:md===2?(k,n)=>{const s=S;for(const id in liveA){if(id===myId)continue;const j=s.pl.indexOf(id);if(j<0||(s.tm[j]||0)!==myT)continue;const x=liveA[id];if(k!=null&&x.a.includes(k))return s.nm[j];if(n&&x.u.some(t=>norm(t)===n))return s.nm[j]}return ''}:null,
-        onAns:(a,u)=>{myAns=a.slice();myU=u.slice();live[myId]=myAns.length+myU.length;liveA[myId]={a:myAns,u:myU};renderLive();sendCnt()},
+        onAns:(a,u)=>{myAns=a.slice();myU=u.slice();live[myId]=myAns.length+myU.length;liveA[myId]={a:myAns,u:myU};store.set('sirek-my',{k:mk,a:myAns,u:myU});renderLive();sendCnt();if(isHost){if(H.got)H.got[0]={a:myAns,u:myU};saveH()}else partial(key)},
         onEnd:()=>{if(!isHost&&sentRd!==key){sentRd=key;send({t:'ans',rd:key,a:myAns,u:myU})}}});
     }
     renderLive();
   }else if(st.ph==='vote'&&st.vt){
     const key='v'+st.round+'-'+st.th;
-    if(myIdx<0){show('sLobby');$('lHost').classList.add('hide');$('lWait').classList.remove('hide');$('lWait').textContent='Ойын жүріп жатыр — келесі раундтан қосыласың.';return}
     curVEnd=sAt+st.left;
     if(vRd!==key){vRd=key;clearInterval(tick);
       startVote({items:st.vt,names:st.nm,label:`Раунд ${st.round} / ${st.R} · ${TH[st.th].t}`,endsAt:()=>isHost?H.vends:curVEnd,canSkip:isHost,
-        onDone:v=>{myV=v;if(!isHost)send({t:'vote',rd:st.round+'-'+st.th,v})}});
+        onChange:v=>{if(isHost){if(H&&H.votes){H.votes[0]=v;vcSoon()}}else voteLive(st.round+'-'+st.th,v)},
+        onDone:v=>{myV=v;if(isHost){if(H&&H.vdone)H.vdone[0]=1}else{clearTimeout(vlT);send({t:'vote',rd:st.round+'-'+st.th,v,d:1})}}});
     }
+    if(st.vy&&st.vn)voteTally(st.vy,st.vn,st.nm);
   }else if(st.ph==='res'&&st.res){
     clearInterval(tick);clearInterval(vtick);
     renderRes({round:st.round,R:st.R,th:st.th,rows:st.res.rows,gain:st.res.gain,names:st.nm,total:st.total,me:myIdx,isHost,last:st.round>=st.R,tm:st.md===2?st.tm:null});
@@ -982,7 +1266,7 @@ function render(){
 }
 let curEnd=0,curVEnd=0,bzT=null,bzKey='',bzEnd=0;
 $('lSwap').addEventListener('click',()=>{if(!S||S.ph!=='lobby')return;if(isHost){H.tm[0]=1-(H.tm[0]||0);hostBroadcast()}else send({t:'team'})});
-$('lPlayers').addEventListener('click',e=>{const c=e.target.closest('[data-i]');if(!c||!isHost||!H||H.ph!=='lobby'||H.md!==2)return;const i=+c.dataset.i;H.tm[i]=1-(H.tm[i]||0);hostBroadcast()});
+$('lPlayers').addEventListener('click',e=>{const x=e.target.closest('[data-rm]');if(x&&isHost&&H&&H.ph==='lobby'){rmPl(+x.dataset.rm);hostBroadcast();return}const c=e.target.closest('[data-i]');if(!c||!isHost||!H||H.ph!=='lobby'||H.md!==2)return;const i=+c.dataset.i;H.tm[i]=1-(H.tm[i]||0);hostBroadcast()});
 $('gSkip').addEventListener('click',()=>{if(isHost&&H&&H.ph==='play'){H.ends=Math.min(H.ends,Date.now());hostBroadcast()}});
 $('vSkip').addEventListener('click',()=>{if(isHost&&H&&H.ph==='vote'){H.vends=Math.min(H.vends,Date.now());hostBroadcast()}});
 $('lStart').addEventListener('click',()=>{H.md=curMd;H.R=lRounds();H.sec=MODES[H.md].sec||lSec();H.sc=$('lCnt').checked?1:0;hostStartRound()});
@@ -994,11 +1278,72 @@ $('eAgain').addEventListener('click',()=>{
   if(mode==='local'){L.round=0;L.total=L.names.map(()=>0);L.ord=shuffle(TH.length);localRound();return}
   if(isHost){H.round=0;H.gn=(H.gn||1)+1;H.total=H.total.map(()=>0);H.ord=shuffle(TH.length);H.ph='lobby';H.res=null;hostBroadcast()}else{$('lWait').textContent='Жүргізуші жаңа ойын ашқанша күте тұр…'}
 });
-function leave(){clearInterval(vtick);clearInterval(bzT);vRd='';invited=new Set();clearInterval(helloTimer);clearInterval(tick);clearInterval(hostTimer);clearTimeout(joinTimer);mqUnsub(roomTopic);roomTopic='';mode=null;isHost=false;H=null;S=null;myRd='';gid='';conn=false;setStatus();show('sHome')}
-$('eHome').addEventListener('click',leave);
-$('home').addEventListener('click',leave);
+function leave(){flushH();bye(1);clearInterval(vtick);clearInterval(bzT);vRd='';invited=new Set();clearInterval(helloTimer);clearInterval(tick);clearInterval(hostTimer);clearTimeout(joinTimer);mqUnsub(roomTopic);roomTopic='';mode=null;isHost=false;H=null;S=null;myRd='';gid='';conn=false;wasIn=false;hold=false;setStatus();codeBar();renderBack();show('sHome')}
+$('eHome').addEventListener('click',()=>{const on=mode==='online';leave();if(on){forget();renderBack()}});
+$('home').addEventListener('click',()=>{if(AR){arcStop();return}askLeave(leave)});
+const sndUi=()=>{$('nSnd').classList.toggle('off',!SFX.on);$('nSnd').setAttribute('aria-pressed',SFX.on?'true':'false');$('nSnd').setAttribute('aria-label',SFX.on?'Дыбысты өшіру':'Дыбысты қосу')};
+$('nSnd').addEventListener('click',()=>{SFX.toggle();sndUi()});sndUi();
+/* ---------- ТІРІ ҚАЛ: жалғыз ойыншыға аркада ---------- */
+// Шабандоз даламен шауып келеді, артынан боран қуады. Уақыт — екеуінің арасы.
+// Дұрыс жауап атты алға серпеді, қате — боранды жақындатады. Жеткізіп алсаң — ойын бітті.
+const ARC_MAX=30,ARC_START=20,ARC_TOPIC=6,ARC_ADD=[0,2,3,5],ARC_BAD=3;
+let AR=null;
+function arcBest(){return store.get('sirek-arc')||{s:0,d:0}}
+function arcHomeBtn(){const b=arcBest();$('bArcS').textContent=b.s?`Рекордың: ${b.s} ұпай · ${b.d} км`:'Жалғыз ойна · боранға жеткізбе'}
+function arcStart(){
+  const ord=TH.map((_,i)=>i).sort(()=>Math.random()-.5);
+  AR={on:true,el:0,left:ARC_START*1000,t0:performance.now(),last:performance.now(),ord,oi:-1,th:0,found:[],score:0,combo:0,ans:0,dist:0,raf:0,lastS:99,hoofAt:0,paused:false};
+  $('aCtl').classList.remove('hide');$('aOver').classList.add('hide');$('aScene').classList.remove('caught','low');
+  const b=arcBest();$('aBest').textContent=b.s?'рекорд '+b.s:'';$('aScore').firstChild.textContent='0';$('aCombo').classList.add('hide');
+  show('sArc');guard();arcTopic(true);SFX.play('start');AR.raf=requestAnimationFrame(arcFrame);
+}
+function arcTopic(first){AR.oi=(AR.oi+1)%AR.ord.length;AR.th=AR.ord[AR.oi];AR.found=[];
+  $('aTheme').textContent=TH[AR.th].t;$('aLbl').textContent=`Тақырып ${AR.oi+1}`;$('aMine').innerHTML='';$('aIn').value='';
+  if(!first)arcMsg('Жаңа тақырып!');else arcMsg('');setTimeout(()=>$('aIn').focus(),60)}
+function arcMsg(t,bad){$('aMsg').textContent=t;$('aMsg').className='msg'+(bad?' bad':'')}
+function arcFly(txt,cls){const s=$('aScene'),r=$('aRider'),e=document.createElement('div');e.className='fly '+cls;e.textContent=txt;
+  e.style.left=(r.offsetLeft+20+Math.random()*40)+'px';e.style.top='18px';s.appendChild(e);setTimeout(()=>e.remove(),950)}
+function arcFrame(now){
+  if(!AR||!AR.on)return;const dt=Math.max(0,Math.min(500,now-AR.last));AR.last=now;
+  if(!AR.paused){AR.el+=dt/1000;const rate=1+Math.min(1.5,AR.el/150); // уақыт өткен сайын боран жылдамдайды
+    AR.left=Math.max(0,AR.left-dt*rate);AR.dist+=dt/1000*(.06+(AR.dash>now?.1:0))}
+  const s=Math.ceil(AR.left/1000),sc=$('aScene'),W=sc.clientWidth,st=$('aStorm'),sw=st.offsetWidth,rx=$('aRider').offsetLeft;
+  // боранның оң жиегі: уақыт көп — сол жақта алыста, уақыт 0 — шабандозға жетеді
+  const k=Math.min(1,AR.left/(ARC_MAX*1000)),edge=W*.06+(rx+30-W*.06)*(1-k);st.style.transform=`translateX(${edge-sw}px)`;
+  $('aClock').textContent=s;$('aDist').textContent=AR.dist.toFixed(1)+' км';sc.classList.toggle('low',AR.left<6000);
+  if(s!==AR.lastS){AR.lastS=s;if(s<=5&&s>0)SFX.play(s<=3?'heart':'tick',true)}
+  if(now-AR.hoofAt>640&&AR.left>=6000){AR.hoofAt=now;SFX.play('hoof')}
+  if(!AR.left){arcOver();return}
+  AR.raf=requestAnimationFrame(arcFrame)}
+function arcAdd(sec){AR.left=Math.min(ARC_MAX*1000,Math.max(0,AR.left+sec*1000))}
+function arcDash(){const r=$('aRider'),sc=$('aScene');r.classList.add('dash');sc.classList.add('fast');AR.dash=performance.now()+700;clearTimeout(AR.dT);AR.dT=setTimeout(()=>{r.classList.remove('dash');sc.classList.remove('fast')},700)}
+function arcHit(){const st=$('aStorm');st.classList.remove('lunge');void st.offsetWidth;st.classList.add('lunge');$('aForm').classList.remove('shake');void $('aForm').offsetWidth;$('aForm').classList.add('shake')}
+function arcCombo(){const c=$('aCombo'),m=AR.combo>=6?3:AR.combo>=3?2:1;c.classList.toggle('hide',m<2);c.textContent='×'+m+' комбо';return m}
+$('aForm').addEventListener('submit',e=>{e.preventDefault();if(!AR||!AR.on)return;const inp=$('aIn');inp.focus();const v=inp.value.trim();if(!v)return;inp.value='';
+  const th=TH[AR.th],k=find(th,v);
+  if(k<0){if(norm(v).length<2){arcMsg('Тым қысқа.',true);SFX.play('bad');return}
+    AR.combo=0;arcCombo();arcAdd(-ARC_BAD);arcFly('−'+ARC_BAD+'с','r');arcHit();SFX.play('hit');
+    const c=near(th,v);arcMsg(c.length?`Тізімде жоқ. Мүмкін, «${th.e[c[0]].name}»?`:'Тізімде жоқ — боран жақындады!',true);return}
+  if(AR.found.includes(k)){arcMsg(`«${th.e[k].name}» жазып қойдың.`,true);SFX.play('bad');return}
+  const en=th.e[k],tr=en.fx?3:en.tr,add=ARC_ADD[tr];AR.found.push(k);AR.ans++;AR.combo++;const m=arcCombo(),pt=(en.fx||tr)*m;AR.score+=pt;
+  arcAdd(add);arcDash();arcFly('+'+add+'с','g');SFX.play('ok',tr);SFX.play('dash');if(m>1&&AR.combo%3===0)SFX.play('combo',m);
+  arcMsg(`${en.name} · +${pt} ұпай${tr===3?' · сирек!':''}`);$('aScore').firstChild.textContent=AR.score;
+  $('aMine').insertAdjacentHTML('afterbegin',`<span class="chip nw">${esc(en.name)}</span>`);
+  if(AR.found.length>=ARC_TOPIC){arcAdd(3);setTimeout(()=>{if(AR&&AR.on){arcFly('+3с','y');SFX.play('uniq');arcTopic()}},350)}
+});
+$('aSkip').addEventListener('click',()=>{if(!AR||!AR.on)return;AR.combo=0;arcCombo();arcAdd(-ARC_BAD);arcFly('−'+ARC_BAD+'с','r');SFX.play('hit');arcHit();arcTopic()});
+function arcOver(){AR.on=false;cancelAnimationFrame(AR.raf);$('aScene').classList.add('caught');SFX.play('over');$('aIn').blur();
+  const b=arcBest(),d=+AR.dist.toFixed(1),rec=AR.score>b.s;if(rec||d>b.d)store.set('sirek-arc',{s:Math.max(b.s,AR.score),d:Math.max(b.d,d)});
+  setTimeout(()=>{if(!AR||AR.on)return;$('aCtl').classList.add('hide');$('aOver').classList.remove('hide');
+    $('aOH').textContent=rec?'Жаңа рекорд!':'Боран қуып жетті!';$('aOP').textContent=rec&&b.s?`Бұрынғы рекорд: ${b.s}. Шабандозың бұрын-соңды мұндай алысқа шаппаған!`:AR.ans?`${AR.oi+1} тақырыптан өттің. Қайта шауып көр!`:'Боран бірден жетті. Жиі жауаптардан баста, олар да уақыт қосады.';
+    $('aOS').textContent=AR.score;$('aOD').textContent=d;$('aOA').textContent=AR.ans;if(rec)SFX.play('win');arcHomeBtn();window.scrollTo(0,0)},1100)}
+function arcStop(){if(AR){AR.on=false;cancelAnimationFrame(AR.raf);clearTimeout(AR.dT)}AR=null;arcHomeBtn();show('sHome')}
+$('aQuit').addEventListener('click',arcStop);$('aHome').addEventListener('click',arcStop);$('aAgain').addEventListener('click',arcStart);$('bArc').addEventListener('click',arcStart);
+// бет жасырылса (қоңырау, басқа қолданба) — боран да тоқтайды
+document.addEventListener('visibilitychange',()=>{if(!AR||!AR.on)return;AR.paused=document.hidden;AR.last=performance.now()});
+arcHomeBtn();
+
 $('bCreate').addEventListener('click',()=>enterRoom(newCode(),true));
-$('bJoin').addEventListener('click',()=>{$('joinForm').classList.toggle('hide');$('joinCode').focus()});
 $('joinForm').addEventListener('submit',e=>{e.preventDefault();const c=$('joinCode').value.replace(/\D/g,'');if(!/^[0-9]{4}$/.test(c)){$('homeMsg').textContent='Код 4 цифрдан тұрады.';return}enterRoom(c,false)});
 }
 </script>
