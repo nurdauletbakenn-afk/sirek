@@ -1425,8 +1425,9 @@ $('nSnd').addEventListener('click',()=>{SFX.toggle();sndUi()});sndUi();
 /* ---------- ТІРІ ҚАЛ: жалғыз ойыншыға аркада ---------- */
 // Қыз қуу: қыз ақбоз атпен қашады, жігіт торы атпен қуады. Уақыт — екеуінің арасы.
 // Дұрыс жауап қызды алға серпеді, қате — жігітті жақындатады. Жетсе — қызды өз атына мінгізіп алады.
+// ARC_TOPIC — тақырыпты жабуға керек ұпай: жиі 1, орташа 2, сирек 3 (комбосыз), сирек білген тезірек өтеді
 // телефонда бір жауап жазуға ~5–7 с кетеді, сондықтан жиі жауаптың өзі жоғалған уақытты дерлік қайтарады
-const ARC_MAX=45,ARC_START=30,ARC_TOPIC=5,ARC_ADD=[0,6,7,9],ARC_BAD=2,ARC_SKIP=3,ARC_BONUS=6;
+const ARC_MAX=45,ARC_START=30,ARC_TOPIC=8,ARC_ADD=[0,6,7,9],ARC_BAD=2,ARC_SKIP=3,ARC_BONUS=6;
 let AR=null;
 function arcBest(){return store.get('sirek-arc')||{s:0,d:0}}
 function arcHomeBtn(){const b=arcBest();$('bArcS').textContent=b.s?`Рекордың: ${b.s} ұпай · ${b.d} км`:'Жалғыз ойна · жігітке жеткізбе'}
@@ -1437,9 +1438,10 @@ function arcStart(){
   const b=arcBest();$('aBest').textContent=b.s?'рекорд '+b.s:'';$('aScore').firstChild.textContent='0';$('aCombo').classList.add('hide');
   show('sArc');guard();arcTopic(true);SFX.play('start');AR.raf=requestAnimationFrame(arcFrame);
 }
-function arcTopic(first){AR.oi=(AR.oi+1)%AR.ord.length;AR.th=AR.ord[AR.oi];AR.found=[];
-  $('aTheme').textContent=TH[AR.th].t;$('aLbl').textContent=`Тақырып ${AR.oi+1}`;$('aMine').innerHTML='';$('aIn').value='';
+function arcTopic(first){AR.oi=(AR.oi+1)%AR.ord.length;AR.th=AR.ord[AR.oi];AR.found=[];AR.tp=0;AR.nx=0;
+  $('aTheme').textContent=TH[AR.th].t;arcLbl();$('aMine').innerHTML='';$('aIn').value='';
   if(!first)arcMsg('Жаңа тақырып!');else arcMsg('');setTimeout(()=>$('aIn').focus(),60)}
+function arcLbl(){$('aLbl').textContent=`Тақырып ${AR.oi+1} · ${Math.min(AR.tp,ARC_TOPIC)}/${ARC_TOPIC} ұпай`}
 function arcMsg(t,bad){$('aMsg').textContent=t;$('aMsg').className='msg'+(bad?' bad':'')}
 function arcFly(txt,cls){const s=$('aScene'),r=$('aRider'),e=document.createElement('div');e.className='fly '+cls;e.textContent=txt;
   e.style.left=(r.offsetLeft+20+Math.random()*40)+'px';e.style.top='18px';s.appendChild(e);setTimeout(()=>e.remove(),950)}
@@ -1465,11 +1467,11 @@ $('aForm').addEventListener('submit',e=>{e.preventDefault();if(!AR||!AR.on)retur
     AR.combo=0;arcCombo();arcAdd(-ARC_BAD);arcFly('−'+ARC_BAD+'с','r');arcHit();SFX.play('hit');
     const c=near(th,v);arcMsg(c.length?`Тізімде жоқ. Мүмкін, «${th.e[c[0]].name}»?`:'Тізімде жоқ — жігіт жақындады!',true);return}
   if(AR.found.includes(k)){arcMsg(`«${th.e[k].name}» жазып қойдың.`,true);SFX.play('bad');return}
-  const en=th.e[k],tr=en.fx?3:en.tr,add=ARC_ADD[tr];AR.found.push(k);AR.ans++;AR.combo++;const m=arcCombo(),pt=(en.fx||tr)*m;AR.score+=pt;
+  const en=th.e[k],tr=en.fx?3:en.tr,add=ARC_ADD[tr];AR.found.push(k);AR.ans++;AR.tp+=en.fx||tr;arcLbl();AR.combo++;const m=arcCombo(),pt=(en.fx||tr)*m;AR.score+=pt;
   arcAdd(add);arcDash();arcFly('+'+add+'с','g');SFX.play('ok',tr);SFX.play('dash');if(m>1&&AR.combo%3===0)SFX.play('combo',m);
   arcMsg(`${en.name} · +${pt} ұпай${tr===3?' · сирек!':''}`);$('aScore').firstChild.textContent=AR.score;
   $('aMine').insertAdjacentHTML('afterbegin',`<span class="chip nw">${esc(en.name)}</span>`);
-  if(AR.found.length>=ARC_TOPIC){arcAdd(ARC_BONUS);setTimeout(()=>{if(AR&&AR.on){arcFly('+'+ARC_BONUS+'с','y');SFX.play('uniq');arcTopic()}},350)}
+  if(AR.tp>=ARC_TOPIC&&!AR.nx){AR.nx=1;arcAdd(ARC_BONUS);setTimeout(()=>{if(AR&&AR.on){arcFly('+'+ARC_BONUS+'с','y');SFX.play('uniq');arcTopic()}},350)}
 });
 $('aSkip').addEventListener('click',()=>{if(!AR||!AR.on)return;AR.combo=0;arcCombo();arcAdd(-ARC_SKIP);arcFly('−'+ARC_SKIP+'с','r');SFX.play('hit');arcHit();arcTopic()});
 function arcOver(){AR.on=false;cancelAnimationFrame(AR.raf);$('aScene').classList.add('caught');SFX.play('over');$('aIn').blur();
