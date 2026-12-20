@@ -458,7 +458,7 @@ html{overscroll-behavior-y:contain}.inrow button{flex:none}@media(max-width:520p
     </div><div id="aCtl">
     <div class="lbl" id="aLbl">Тақырып</div>
     <h2 class="atheme" id="aTheme"></h2>
-    <p class="ahint">Жиі <b>+2с</b> · Орташа <b>+3с</b> · Сирек <b>+5с</b> · Қате <b>−3с</b><span class="acombo hide" id="aCombo"></span></p>
+    <p class="ahint">Жиі <b>+6с</b> · Орташа <b>+7с</b> · Сирек <b>+9с</b> · Қате <b>−2с</b><span class="acombo hide" id="aCombo"></span></p>
     <form id="aForm" class="inrow" autocomplete="off"><input id="aIn" placeholder="Жаз да, Enter бас" enterkeyhint="send" autocapitalize="sentences"><button class="go">→</button></form>
     <p class="msg" id="aMsg" role="status"></p>
     <div class="mine" id="aMine"></div>
@@ -1425,7 +1425,8 @@ $('nSnd').addEventListener('click',()=>{SFX.toggle();sndUi()});sndUi();
 /* ---------- ТІРІ ҚАЛ: жалғыз ойыншыға аркада ---------- */
 // Қыз қуу: қыз ақбоз атпен қашады, жігіт торы атпен қуады. Уақыт — екеуінің арасы.
 // Дұрыс жауап қызды алға серпеді, қате — жігітті жақындатады. Жетсе — қызды өз атына мінгізіп алады.
-const ARC_MAX=30,ARC_START=20,ARC_TOPIC=6,ARC_ADD=[0,2,3,5],ARC_BAD=3;
+// телефонда бір жауап жазуға ~5–7 с кетеді, сондықтан жиі жауаптың өзі жоғалған уақытты дерлік қайтарады
+const ARC_MAX=45,ARC_START=30,ARC_TOPIC=5,ARC_ADD=[0,6,7,9],ARC_BAD=2,ARC_SKIP=3,ARC_BONUS=6;
 let AR=null;
 function arcBest(){return store.get('sirek-arc')||{s:0,d:0}}
 function arcHomeBtn(){const b=arcBest();$('bArcS').textContent=b.s?`Рекордың: ${b.s} ұпай · ${b.d} км`:'Жалғыз ойна · жігітке жеткізбе'}
@@ -1444,7 +1445,7 @@ function arcFly(txt,cls){const s=$('aScene'),r=$('aRider'),e=document.createElem
   e.style.left=(r.offsetLeft+20+Math.random()*40)+'px';e.style.top='18px';s.appendChild(e);setTimeout(()=>e.remove(),950)}
 function arcFrame(now){
   if(!AR||!AR.on)return;const dt=Math.max(0,Math.min(500,now-AR.last));AR.last=now;
-  if(!AR.paused){AR.el+=dt/1000;const rate=1+Math.min(1.5,AR.el/150); // уақыт өткен сайын жігіт жылдамдайды
+  if(!AR.paused){AR.el+=dt/1000;const rate=.75+Math.min(.75,AR.el/400); // уақыт өткен сайын жігіт жылдамдайды
     AR.left=Math.max(0,AR.left-dt*rate);AR.dist+=dt/1000*(.06+(AR.dash>now?.1:0))}
   const s=Math.ceil(AR.left/1000),sc=$('aScene'),W=sc.clientWidth,st=$('aStorm'),sw=st.offsetWidth,rx=$('aRider').offsetLeft;
   // жігіттің оң жиегі: уақыт көп — сол жақта алыста, уақыт 0 — қызға жетеді
@@ -1468,9 +1469,9 @@ $('aForm').addEventListener('submit',e=>{e.preventDefault();if(!AR||!AR.on)retur
   arcAdd(add);arcDash();arcFly('+'+add+'с','g');SFX.play('ok',tr);SFX.play('dash');if(m>1&&AR.combo%3===0)SFX.play('combo',m);
   arcMsg(`${en.name} · +${pt} ұпай${tr===3?' · сирек!':''}`);$('aScore').firstChild.textContent=AR.score;
   $('aMine').insertAdjacentHTML('afterbegin',`<span class="chip nw">${esc(en.name)}</span>`);
-  if(AR.found.length>=ARC_TOPIC){arcAdd(3);setTimeout(()=>{if(AR&&AR.on){arcFly('+3с','y');SFX.play('uniq');arcTopic()}},350)}
+  if(AR.found.length>=ARC_TOPIC){arcAdd(ARC_BONUS);setTimeout(()=>{if(AR&&AR.on){arcFly('+'+ARC_BONUS+'с','y');SFX.play('uniq');arcTopic()}},350)}
 });
-$('aSkip').addEventListener('click',()=>{if(!AR||!AR.on)return;AR.combo=0;arcCombo();arcAdd(-ARC_BAD);arcFly('−'+ARC_BAD+'с','r');SFX.play('hit');arcHit();arcTopic()});
+$('aSkip').addEventListener('click',()=>{if(!AR||!AR.on)return;AR.combo=0;arcCombo();arcAdd(-ARC_SKIP);arcFly('−'+ARC_SKIP+'с','r');SFX.play('hit');arcHit();arcTopic()});
 function arcOver(){AR.on=false;cancelAnimationFrame(AR.raf);$('aScene').classList.add('caught');SFX.play('over');$('aIn').blur();
   const b=arcBest(),d=+AR.dist.toFixed(1),rec=AR.score>b.s;if(rec||d>b.d)store.set('sirek-arc',{s:Math.max(b.s,AR.score),d:Math.max(b.d,d)});
   setTimeout(()=>{if(!AR||AR.on)return;$('aCtl').classList.add('hide');$('aOver').classList.remove('hide');
