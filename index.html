@@ -74,6 +74,7 @@ input{min-height:54px;border:3px solid var(--edge);border-radius:16px;background
 .inv button{min-height:36px;padding:4px 12px;font-size:14px;box-shadow:3px 3px 0 var(--edge);border-radius:999px}
 .inv button.ok{background:var(--ink);color:var(--paper)}
 </style>
+<div id="codeBar" class="codebar hide" role="status"></div>
 <div class="wrap bar"><button class="logo" id="home">Сирек<span>.</span></button><div style="display:flex;gap:10px;align-items:center"><div class="status" id="status"></div><button class="nav snd" id="nSnd" aria-label="Дыбыс" aria-pressed="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button><button class="nav" id="nFriends">Достар<i id="frBadge" class="hide"></i></button><button class="nav" id="nRank">Рейтинг</button></div></div>
 
 <!-- HOME -->
@@ -98,8 +99,10 @@ input{min-height:54px;border:3px solid var(--edge);border-radius:16px;background
 .joinb{max-width:420px;margin-top:14px}.joinb label{display:block;font-weight:800;margin-bottom:6px}.joinb input{letter-spacing:.2em;min-height:54px;font-size:20px}.joinb input::placeholder{letter-spacing:0}.joinb button{box-shadow:4px 4px 0 var(--edge)}
 #homeMsg{font-size:15px;margin:10px 0 0;min-height:0}#homeMsg:empty{display:none}.newl{margin:20px 0 0}
 #bBack{display:block;width:100%;max-width:420px;margin:0 0 16px;font-size:18px}
-.codebar{display:flex;justify-content:center;align-items:center;gap:8px;padding:4px 16px 24px;font-weight:800;font-size:15px;flex-wrap:wrap;text-align:center}
-.codebar b{font-family:Montserrat,sans-serif;font-weight:900;font-size:20px;letter-spacing:.08em}
+.codebar{position:sticky;top:0;z-index:40;display:flex;justify-content:center;align-items:center;gap:6px 10px;padding:6px 12px;font-weight:800;font-size:14px;flex-wrap:wrap;text-align:center;background:var(--ink);color:var(--paper)}
+.codebar button{min-height:30px;padding:2px 10px;font-size:13px;border-radius:999px;box-shadow:none;border:2px solid var(--paper);background:var(--y);color:#111}
+.codebar .mute{color:inherit;opacity:.75}
+.codebar b{font-family:Montserrat,sans-serif;font-weight:900;font-size:20px;letter-spacing:.08em;line-height:1}
 .pl.off{opacity:.5}.offt{font-size:12px;font-weight:800;color:var(--mute)}.pl [data-rm]{min-height:0;border:0;box-shadow:none;background:none;padding:0 2px 0 8px;font-size:18px;line-height:1}
 .claim{display:grid;gap:10px;margin:10px 0 16px}.claim button{width:100%;text-align:left}.claim small{display:block;font-family:Nunito,sans-serif;font-weight:800;opacity:.8}
 .ask{position:fixed;inset:0;z-index:60;background:#000a;display:grid;place-items:center;padding:20px}.ask .card{max-width:420px;width:100%}.ask h3{font-size:24px;margin-bottom:8px}.ask p{font-weight:700;margin:0 0 16px}.ask .b{display:flex;gap:10px}.ask .b button{flex:1;padding-inline:8px}
@@ -287,12 +290,28 @@ html{overscroll-behavior-y:contain}.inrow button{flex:none}@media(max-width:520p
 .brow .g{font-size:13px;color:var(--r);font-weight:900}
 .brow span:last-child{text-align:right;font-family:Montserrat,sans-serif}
 @media(max-width:780px){.res{grid-template-columns:1fr}}
+.board h3 .mute{font-size:14px;font-family:Nunito,sans-serif;font-weight:800}
+.lane{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;align-items:end;margin:4px 0 10px;font-weight:800;font-size:15px}
+.lane .trk{grid-column:1/-1;grid-row:2}
+.lane .ln{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lane .g{font-size:12px;color:var(--r);font-weight:900}
+.lane>b{text-align:right;font-family:Montserrat,sans-serif;font-size:18px}
+.trk{position:relative;height:30px;border-bottom:3px solid var(--edge);background:repeating-linear-gradient(90deg,transparent 0 14px,light-dark(#0000001a,#ffffff22) 14px 16px)}
+.trk:after{content:'';position:absolute;right:0;top:2px;bottom:0;width:8px;background:repeating-linear-gradient(var(--edge) 0 5px,var(--paper) 5px 10px);border:2px solid var(--edge);border-bottom:0}
+.rn{position:absolute;bottom:-1px;width:26px;height:30px;margin-left:-13px;transition:left 1.4s cubic-bezier(.3,.7,.3,1);color:var(--b)}
+.rn.me{color:var(--r)}.rn.t0{color:var(--r)}.rn.t1{color:var(--b)}
+.rn svg{width:100%;height:100%;overflow:visible}
+.rn .a{transform-origin:12px 12px;transform-box:view-box}
+.rn.go .l1,.rn.go .a1{animation:swing .26s ease-in-out infinite alternate}.rn.go .l2,.rn.go .a2{animation:swing .26s ease-in-out infinite alternate-reverse}
+.rn .l1,.rn .l2{transform-origin:12px 17px;transform-box:view-box}
+@keyframes swing{from{transform:rotate(32deg)}to{transform:rotate(-32deg)}}
+.rn .cr{display:none}.rn.lead .cr{display:inline}
 </style>
 <main id="sRes" class="hide"><div class="wrap res">
+  <div class="card board"><h3>Марафон <span class="mute" id="rLeg"></span></h3><div id="rBoard"></div></div>
   <div><div class="lbl" id="rRound"></div><h2 id="rTheme"></h2><div class="rows" id="rRows"></div>
-    <div class="fact"><b>Білесің бе?</b><span id="rFact"></span></div></div>
-  <div class="card board"><h3>Ұпай кестесі</h3><div id="rBoard"></div>
-    <button class="go" id="rNext" style="width:100%;margin-top:16px;font-size:18px">Келесі раунд</button>
+    <div class="fact"><b>Білесің бе?</b><span id="rFact"></span></div>
+    <button class="go" id="rNext" style="width:100%;margin-top:18px;font-size:18px">Келесі раунд</button>
     <p class="mute hide" id="rWait" style="font-weight:800">Жүргізуші келесі раундты ашады…</p></div>
 </div></main>
 
@@ -451,7 +470,6 @@ html{overscroll-behavior-y:contain}.inrow button{flex:none}@media(max-width:520p
   <p class="mute" style="font-weight:700;margin:0">Сен қатысқан онлайн ойындар бойынша. Ойыншыны бассаң, толық статистикасы ашылады.</p>
   <div id="rkList"></div>
 </div></div>
-<div id="codeBar" class="codebar hide"></div>
 <div id="ask" class="ask hide" role="dialog" aria-modal="true" aria-labelledby="askH"><div class="card"><h3 id="askH">Ойыннан шығасың ба?</h3><p id="askP"></p><div class="b"><button class="go" id="askNo">Ойында қалу</button><button id="askYes">Шығу</button></div></div></div>
 <div id="toast" class="toast hide"></div>
 
@@ -814,6 +832,7 @@ const SFX=(()=>{
     toggle(){on=!on;store.set('sirek-snd',on?1:0);if(on)play('join');return on}};
 })();
 let resKey='',endKey='';
+const RUNNER='<svg viewBox="0 0 24 30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path class="cr" d="M7 1 L9 4 L12 0 L15 4 L17 1 L16 6 H8Z" fill="#ffd400" stroke="#111" stroke-width="1.5"/><circle cx="13" cy="8" r="3.2" fill="currentColor"/><path d="M12 12 L11 18"/><path class="a a1" d="M12 13 L16 16"/><path class="a a2" d="M12 13 L8 15"/><path class="l1" d="M11 18 L14 24 L13 29"/><path class="l2" d="M11 18 L8 24 L5 27"/></svg>';
 function renderRes(o){ // o:{round,R,th,rows,gain,names,total,me,isHost,last,tm}
   const dot=i=>o.tm?`<i class="dt t${o.tm[i]||0}"></i>`:'';
   const th=TH[o.th];
@@ -823,11 +842,15 @@ function renderRes(o){ // o:{round,R,th,rows,gain,names,total,me,isHost,last,tm}
   const ord=o.names.map((n,i)=>i).sort((a,b)=>o.total[b]-o.total[a]),mx=Math.max(1,...o.total);
   let tb='';if(o.tm){const tt=[0,0],tg=[0,0];o.names.forEach((n,i)=>{tt[o.tm[i]||0]+=o.total[i];tg[o.tm[i]||0]+=o.gain[i]||0});const tx=Math.max(1,...tt);
     tb=[0,1].map(t=>`<div class="brow"><span style="color:var(--${t?'b':'r'})">${TEAMS[t]} <span class="g">+${tg[t]}</span></span><div><i style="width:${tt[t]/tx*100}%;background:var(--${t?'b':'r'})"></i></div><span>${tt[t]}</span></div>`).join('')+'<div class="bsep"></div>'}
-  $('rBoard').innerHTML=tb+ord.map(i=>`<div class="brow"><span>${dot(i)}${esc(o.names[i])}${i===o.me?' (сен)':''} <span class="g">+${o.gain[i]||0}</span></span><div><i style="width:${o.total[i]/mx*100}%"></i></div><span>${o.total[i]}</span></div>`).join('');
+  // Марафон: мәре — ойын соңы. Көшбасшы осы қарқынмен соңғы раундта мәреге жетеді.
+  const rk=o.round+'|'+o.th+'|'+o.total.join(),anim=rk!==resKey,goal=Math.max(1,mx*o.R/Math.max(1,o.round)),pos=v=>Math.min(100,v/goal*100);
+  $('rLeg').textContent=`· ${o.round} / ${o.R} кезең`;
+  $('rBoard').innerHTML=tb+ord.map((i,k)=>`<div class="lane"><span class="ln">${dot(i)}${esc(o.names[i])}${i===o.me?' (сен)':''} <span class="g">+${o.gain[i]||0}</span></span><div class="trk"><i class="rn ${o.tm?'t'+(o.tm[i]||0):i===o.me?'me':''} ${k===0&&o.total[i]>0?'lead':''}" data-to="${pos(o.total[i])}" style="left:${pos(anim?o.total[i]-(o.gain[i]||0):o.total[i])}%">${RUNNER}</i></div><b>${o.total[i]}</b></div>`).join('');
+  if(anim)requestAnimationFrame(()=>requestAnimationFrame(()=>$('rBoard').querySelectorAll('.rn').forEach(e=>{if(e.style.left!==e.dataset.to+'%'){e.classList.add('go');e.style.left=e.dataset.to+'%';setTimeout(()=>e.classList.remove('go'),1450)}})));
   $('rNext').classList.toggle('hide',!o.isHost);$('rWait').classList.toggle('hide',o.isHost);
   $('rNext').textContent=o.last?'Қорытынды':'Келесі раунд';
   show('sRes');
-  const rk=o.round+'|'+o.th+'|'+o.total.join();if(rk!==resKey){resKey=rk;const mine=o.rows.filter(r=>o.me<0||((r[1]>>o.me)&1)),sq=mine.slice(0,9).map((r,i)=>['count',i]);if(mine.some(r=>r[3]&1))sq.push(['uniq']);if(sq.length)SFX.seq(sq,.1);else SFX.play('tap')}
+  if(anim){resKey=rk;const mine=o.rows.filter(r=>o.me<0||((r[1]>>o.me)&1)),sq=mine.slice(0,9).map((r,i)=>['count',i]);if(mine.some(r=>r[3]&1))sq.push(['uniq']);if(sq.length)SFX.seq(sq,.1);else SFX.play('tap')}
 }
 /* ---------- дауыс беру экраны ---------- */
 let V=null,vtick=null; // V:{items,names,v:[],group,endsAt,onDone}
@@ -1074,9 +1097,10 @@ function flushH(){if(isHost&&H)store.set('sirek-host',{code,gid,H,at:Date.now()}
 function forget(){store.set('sirek-last',null);store.set('sirek-host',null)}
 const ansKey=st=>gid+'-'+(st.gn||1)+'-'+st.round+'-'+st.th;
 function renderBack(){const l=last(),b=$('bBack');b.classList.toggle('hide',!l);if(l)b.textContent='Ойынға оралу · '+l.code}
+$('codeBar').addEventListener('click',e=>{if(!e.target.closest('[data-share]'))return;const t=`Сирек ойынына кел! Бөлме коды: ${code}\nhttps://sirek-kz.netlify.app`;(navigator.share?navigator.share({text:t}):navigator.clipboard.writeText(t).then(()=>toast('Көшірілді'))).catch(()=>{})});
 function codeBar(){const b=$('codeBar'),on=mode==='online'&&!!S&&S.ph!=='lobby';b.classList.toggle('hide',!on);if(!on)return;
   const lost=!isHost&&Date.now()-sAt>35000,off=S.nm.filter((n,i)=>isOff(S,i));
-  const h=`<span>Бөлме коды</span><b>${esc(code)}</b>${!conn?'<span style="color:var(--r)">· байланыс үзілді, қосылып жатырмыз…</span>':lost?'<span style="color:var(--r)">· жүргізушімен байланыс жоқ, күтеміз…</span>':off.length?`<span class="mute">· байланыс жоқ: ${off.map(esc).join(', ')}</span>`:''}`;if(b.innerHTML!==h)b.innerHTML=h}
+  const h=`<span>Бөлме коды</span><b>${esc(code)}</b><button type="button" data-share>Шақыру</button>${!conn?'<span style="color:var(--r)">· байланыс үзілді, қосылып жатырмыз…</span>':lost?'<span style="color:var(--r)">· жүргізушімен байланыс жоқ, күтеміз…</span>':off.length?`<span class="mute">· байланыс жоқ: ${off.map(esc).join(', ')}</span>`:''}`;if(b.innerHTML!==h)b.innerHTML=h}
 setInterval(()=>{if(mode!=='online')return;codeBar();if(!isHost&&conn&&mqUp()&&S)send({t:'pg'})},5000);
 function resend(){if(!S||isHost)return;const i=S.pl.indexOf(myId);if(i<0)return;const rd=S.round+'-'+S.th;if(S.ph==='play'&&myRd===rd)send({t:'ans',rd,a:myAns,u:myU});else if(S.ph==='vote'&&(myV||V))send({t:'vote',rd,v:myV||V.v,d:myV?1:0})}
 // ойыншы ✓/✗ басқан сайын жүргізушіге (0.25 с жинап)
