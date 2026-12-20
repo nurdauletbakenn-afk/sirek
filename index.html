@@ -96,6 +96,29 @@ input{min-height:54px;border:3px solid var(--edge);border-radius:16px;background
 .ans:nth-child(3){left:8%;top:240px;transform:rotate(-1deg);background:var(--r);color:#fff}
 .ans:nth-child(3) small{color:#ffe1de}
 .stamp{position:absolute;right:6%;top:250px;font-family:Montserrat,sans-serif;font-weight:900;font-size:22px;border:4px solid var(--edge);background:var(--y);color:#111;padding:6px 12px;border-radius:12px;transform:rotate(9deg);box-shadow:4px 4px 0 var(--edge)}
+.start{padding:16px 18px;max-width:440px;margin-top:4px}.start .joinb{margin-top:12px}
+.games{display:grid;gap:12px;margin-top:10px;max-width:440px}
+.gcard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:12px 14px;border-radius:20px;min-height:78px}
+.gcard>span:last-child b{display:block;font-size:20px}.gcard>span:last-child span{display:block;font-family:Nunito,sans-serif;font-size:14px;font-weight:700;opacity:.9;line-height:1.3}
+.gcard .gi,.gcard>svg{flex:none;width:64px;height:52px;display:grid;place-items:center;border:2px solid var(--edge);border-radius:12px;background:var(--y);color:#111;font-family:Montserrat,sans-serif;font-weight:900;font-size:13px}
+.gcard .gi i{color:var(--r);font-style:normal}.gcard .gs{font-size:30px}.gcard .gi svg{width:44px;height:34px}
+.g-sirek{background:var(--r);color:#fff}.g-one{background:var(--b);color:#fff}.g-arc{background:var(--ink);color:var(--paper)}
+.g-arc>svg{color:#111;--horse:#c8552b;--edge:#111;padding:3px;border-color:var(--paper)}
+.howto{padding-block:0 40px}.howto summary{cursor:pointer;font-family:Montserrat,sans-serif;font-weight:900;font-size:20px;list-style:none;display:inline-flex;align-items:center;gap:8px}
+.howto summary::-webkit-details-marker{display:none}.howto summary:after{content:'+';border:3px solid var(--edge);border-radius:10px;width:30px;height:30px;display:grid;place-items:center;background:var(--paper)}.howto[open] summary:after{content:'−'}
+.howto .steps{padding-block:16px 0}
+.gpage{padding-block:12px 48px;max-width:640px}
+.ghead{display:flex;align-items:center;gap:16px;margin:18px 0 8px}.ghead h2{font-size:clamp(38px,8vw,64px)}
+.gbadge{flex:none;width:84px;height:84px;border:3px solid var(--edge);border-radius:22px;box-shadow:5px 5px 0 var(--edge);display:grid;place-items:center;background:var(--r);color:#fff;font-family:Montserrat,sans-serif;font-weight:900;font-size:34px;transform:rotate(-4deg)}
+.gbadge svg{width:58px;height:44px}
+.gpage .gp{font-size:18px;font-weight:700;margin:6px 0 14px}
+.gpage.one .gbadge{background:var(--b)}.gpage.one h2{color:var(--b)}
+.grules{list-style:none;padding:0;margin:8px 0 18px;display:grid;gap:10px;counter-reset:g}
+.grules li{counter-increment:g;background:var(--paper);border:3px solid var(--edge);border-radius:16px;padding:10px 14px 10px 52px;position:relative;font-weight:700}
+.grules li:before{content:counter(g);position:absolute;left:12px;top:9px;width:28px;height:28px;border-radius:50%;background:var(--b);color:#fff;display:grid;place-items:center;font-family:Montserrat,sans-serif;font-weight:900;border:2px solid var(--edge)}
+.grules b{font-family:Montserrat,sans-serif}
+.gpage.one #bCreate{background:var(--b)}.gpage.one #bLocal{background:var(--paper);color:var(--ink)}
+@media(max-width:780px){.stage{display:none}}
 .joinb{max-width:420px;margin-top:14px}.joinb label{display:block;font-weight:800;margin-bottom:6px}.joinb input{letter-spacing:.2em;min-height:54px;font-size:20px}.joinb input::placeholder{letter-spacing:0}.joinb button{box-shadow:4px 4px 0 var(--edge)}
 #homeMsg{font-size:15px;margin:10px 0 0;min-height:0}#homeMsg:empty{display:none}.newl{margin:20px 0 0}
 #bBack{display:block;width:100%;max-width:420px;margin:0 0 16px;font-size:18px}
@@ -116,25 +139,26 @@ html{overscroll-behavior-y:contain}.inrow button{flex:none}@media(max-width:520p
 .mds button small{font-family:Nunito,sans-serif;font-size:12px;font-weight:800;opacity:.75}
 .mds button.on{background:var(--ink);color:var(--paper)}
 .hero p.mdd,.mdd{font-size:15px;margin:8px 0 0;max-width:34em;font-weight:700;min-height:2.8em}
-@media(max-width:520px){.mds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mds{grid-template-columns:repeat(3,minmax(0,1fr))}.mds.one{display:none}
 @media(max-width:780px){.hero{grid-template-columns:1fr}.stage{min-height:330px}.ans{font-size:17px}.ans:nth-child(2){top:105px}.ans:nth-child(3){top:205px}.stamp{top:210px}.steps{grid-template-columns:1fr}}
 </style>
 <main id="sHome">
   <section class="wrap hero">
     <div>
       <h1>Достарың <em>ойламайтынды</em> айт.</h1>
-      <p>Тақырып шығады — бәрің бір уақытта жауап жазасыңдар. Сен айтқанды басқалар айтпаса, ұпай сенікі.<span class="lg"> Қазақтың тарихы, тілі, табиғаты, дәстүрі, бүгінгі мәдениеті — <span id="thN">52</span> тақырып, 2500-ге жуық жауап.</span></p>
+      <p>Тақырып шығады, бәрің бір уақытта жазасыңдар. Сирек жауап — көп ұпай.<span class="lg"> <span id="thN">52</span> тақырып, 2500-ге жуық жауап.</span></p>
       <button class="go hide" id="bBack"></button>
-      <div class="namebox"><label for="myName">Атың</label><input id="myName" maxlength="14" placeholder="Мысалы, Айгерім"></div>
-      <form id="joinForm" class="joinb" autocomplete="off"><label for="joinCode">Досың бөлме ашты ма? Кодын жаз</label><div class="inrow"><input id="joinCode" maxlength="4" inputmode="numeric" pattern="[0-9]*" placeholder="4 цифр"><button class="go">Кіру</button></div></form>
-      <p class="mute" id="homeMsg" role="status"></p>
-      <div class="lbl newl">Немесе өзің ойын баста</div>
-      <div class="mds" id="hMd" role="group" aria-label="Ойын режимі"></div><p class="mdd" id="hMdD"></p>
-      <div class="acts">
-        <button class="go" id="bCreate">Бөлме ашу</button>
-        <button class="blue" id="bLocal">Бір телефонда</button>
+      <div class="card start">
+        <div class="namebox"><label for="myName">Атың</label><input id="myName" maxlength="14" placeholder="Мысалы, Айгерім"></div>
+        <form id="joinForm" class="joinb" autocomplete="off"><label for="joinCode">Досың бөлме ашты ма? Кодын жаз</label><div class="inrow"><input id="joinCode" maxlength="4" inputmode="numeric" pattern="[0-9]*" placeholder="4 цифр"><button class="go">Кіру</button></div></form>
+        <p class="mute" id="homeMsg" role="status"></p>
       </div>
-      <button class="arcb" id="bArc"><svg viewBox="-30 -14 150 104" aria-hidden="true"><g class="sp" stroke-width="3"><line x1="-6" y1="36" x2="-26" y2="36"/><line x1="0" y1="50" x2="-30" y2="50"/><line x1="-4" y1="64" x2="-20" y2="64"/></g><rect class="lb" x="26" y="54" width="7" height="32" rx="3" style="fill:var(--horse)"/><rect class="lf" x="70" y="54" width="7" height="32" rx="3" style="fill:var(--horse)"/><path d="M24 44 Q8 40 4 60 Q14 52 24 54Z" style="fill:var(--edge)"/><ellipse cx="50" cy="50" rx="30" ry="13" style="fill:var(--horse)"/><path d="M70 44 L86 20 Q90 16 96 18 L110 28 Q112 33 106 34 L94 32 L82 54Z" style="fill:var(--horse)"/><path d="M86 20 L88 11 L93 18" style="fill:var(--horse)"/><path d="M84 22 Q76 30 72 42" fill="none" stroke-width="5"/><circle cx="98" cy="24" r="1.6" style="fill:var(--edge)"/><rect class="lf" x="38" y="54" width="7" height="32" rx="3" style="fill:var(--horse)"/><rect class="lb" x="60" y="54" width="7" height="32" rx="3" style="fill:var(--horse)"/><path d="M48 40 Q56 52 62 58" fill="none" stroke-width="6" style="stroke:var(--b)"/><path d="M48 40 Q56 52 62 58" fill="none" stroke-width="1.2"/><path d="M40 40 L46 14 Q52 10 58 14 L58 40Z" style="fill:var(--b)"/><path d="M54 22 L80 30" stroke-width="4"/><circle cx="56" cy="8" r="7" style="fill:#f2c79b"/><path d="M47 4 Q55 -12 64 3Z" style="fill:#fff"/><path d="M44 4 H66" stroke-width="3.5"/><path d="M58 -6 L62 -10" stroke-width="2.5" style="stroke:var(--r)"/></svg><span><b>Тірі қал</b><span id="bArcS">Жалғыз ойна · боранға жеткізбе</span></span></button>
+      <div class="lbl newl">Немесе ойын таңда</div>
+      <div class="games">
+        <button class="gcard g-sirek" data-game="sirek"><span class="gi gs" aria-hidden="true">С<i>.</i></span><span><b>Сирек</b><span>Есіңе түскеннің бәрін жаз. Классика · Блиц · Командалық</span></span></button>
+        <button class="gcard g-one" data-game="one"><span class="gi" aria-hidden="true"><svg viewBox="0 0 48 36"><rect x="3" y="5" width="42" height="28" rx="4" fill="#fff" stroke="#111" stroke-width="3"/><path d="M3 8 L24 22 L45 8" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="22" r="5" fill="#ff3b2f" stroke="#111" stroke-width="2.5"/></svg></span><span><b>Жалғыз жауап</b><span>Бір ғана жауап. Ешкім қайталамаса — ұпай сенікі</span></span></button>
+        <button class="gcard g-arc" id="bArc"><svg viewBox="-30 -14 150 104" aria-hidden="true"><g class="sp" stroke-width="3"><line x1="-6" y1="36" x2="-26" y2="36"/><line x1="0" y1="50" x2="-30" y2="50"/><line x1="-4" y1="64" x2="-20" y2="64"/></g><rect class="lb" x="26" y="54" width="7" height="32" rx="3" style="fill:var(--horse)"/><rect class="lf" x="70" y="54" width="7" height="32" rx="3" style="fill:var(--horse)"/><path d="M24 44 Q8 40 4 60 Q14 52 24 54Z" style="fill:var(--edge)"/><ellipse cx="50" cy="50" rx="30" ry="13" style="fill:var(--horse)"/><path d="M70 44 L86 20 Q90 16 96 18 L110 28 Q112 33 106 34 L94 32 L82 54Z" style="fill:var(--horse)"/><path d="M86 20 L88 11 L93 18" style="fill:var(--horse)"/><path d="M84 22 Q76 30 72 42" fill="none" stroke-width="5"/><circle cx="98" cy="24" r="1.6" style="fill:var(--edge)"/><rect class="lf" x="38" y="54" width="7" height="32" rx="3" style="fill:var(--horse)"/><rect class="lb" x="60" y="54" width="7" height="32" rx="3" style="fill:var(--horse)"/><path d="M48 40 Q56 52 62 58" fill="none" stroke-width="6" style="stroke:var(--b)"/><path d="M48 40 Q56 52 62 58" fill="none" stroke-width="1.2"/><path d="M40 40 L46 14 Q52 10 58 14 L58 40Z" style="fill:var(--b)"/><path d="M54 22 L80 30" stroke-width="4"/><circle cx="56" cy="8" r="7" style="fill:#f2c79b"/><path d="M47 4 Q55 -12 64 3Z" style="fill:#fff"/><path d="M44 4 H66" stroke-width="3.5"/><path d="M58 -6 L62 -10" stroke-width="2.5" style="stroke:var(--r)"/></svg><span><b>Тірі қал</b><span id="bArcS">Жалғыз ойна · боранға жеткізбе</span></span></button>
+      </div>
     </div>
     <div class="stage" aria-hidden="true">
       <div class="ans card">Бешбармақ<small>Айгерім, Дәурен, Алия, Ерлан</small><span class="pt">+1</span></div>
@@ -143,13 +167,26 @@ html{overscroll-behavior-y:contain}.inrow button{flex:none}@media(max-width:520p
       <div class="stamp">ТЕК СЕН!</div>
     </div>
   </section>
-  <div class="orn"></div>
-  <section class="wrap steps">
+  <details class="wrap howto"><summary>Қалай ойнаймыз?</summary><div class="steps">
     <div><b>1</b><h3>Жина</h3><p>Бөлме аш та, кодты достарыңа айт. Немесе бір телефонды кезекпен ұстатып ойна.</p></div>
     <div><b>2</b><h3>Жаз</h3><p>Берілген уақытта тақырыпқа сай есіңе түскеннің бәрін жаз. Біреуі де бірдей болмаса — жақсы.</p></div>
     <div><b>3</b><h3>Салыстыр</h3><p>Сирек жауап көп ұпай береді, ал оны достарыңның ешқайсысы жазбаса, тағы +2 бонус. Тізімде жоқ жауапты дауыспен шешесіңдер, өтсе 1 ұпай.</p></div>
-  </section>
+  </div></details>
 </main>
+
+<!-- ОЙЫН БЕТІ: Сирек / Жалғыз жауап -->
+<main id="sMode" class="hide"><div class="wrap gpage">
+  <button class="mini" id="mBack">← Ойындар</button>
+  <div class="ghead"><div class="gbadge" id="mBadge"></div><div><div class="lbl" id="mKick"></div><h2 id="mT"></h2></div></div>
+  <p class="gp" id="mP"></p>
+  <div id="mSirek"><div class="lbl">Режим</div><div class="mds" id="hMd" role="group" aria-label="Ойын режимі"></div><p class="mdd" id="hMdD"></p></div>
+  <ol class="grules hide" id="mOne">
+    <li><b>Тақырып шығады</b> — 30 секундта бір ғана жауап жазасың, конвертке саласың.</li>
+    <li><b>Ойлан да ауыстыр</b> — уақыт біткенше жауапты өзгертуге болады.</li>
+    <li><b>Конверттер ашылады</b> — ешкім қайталамаса деңгейі +2 ұпай, біреу қайталаса екеуіңе де 0.</li>
+  </ol>
+  <div class="acts"><button class="go" id="bCreate">Бөлме ашу</button><button class="blue" id="bLocal">Бір телефонда</button></div>
+</div></main>
 
 <!-- LOBBY -->
 <style>
@@ -257,6 +294,7 @@ html{overscroll-behavior-y:contain}.inrow button{flex:none}@media(max-width:520p
   <div class="live" id="gLive"></div>
   <div class="feed" id="gFeed"></div>
   <form class="inrow" id="gForm" autocomplete="off"><input id="gIn" placeholder="Жаз да, Enter бас" enterkeyhint="enter" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><button class="go">Айту</button></form>
+  <div class="env" id="gEnv" aria-live="polite"><div class="flap"></div><small>Сенің конвертіңде</small><b id="gEnvT">Әзірге бос</b></div>
   <div class="msg" id="gMsg"></div>
   <div class="sug hide" id="gSug"></div>
   <div class="lbl" id="gMineL"></div>
@@ -267,6 +305,21 @@ html{overscroll-behavior-y:contain}.inrow button{flex:none}@media(max-width:520p
 
 <!-- RESULTS -->
 <style>
+.env{display:none;position:relative;margin:14px auto 6px;max-width:420px;padding:62px 18px 20px;text-align:center;background:var(--paper);border:3px solid var(--edge);border-radius:18px;box-shadow:6px 6px 0 var(--edge);overflow:hidden}
+.env .flap{position:absolute;left:-3px;right:-3px;top:-3px;height:48px;background:var(--b);clip-path:polygon(0 0,100% 0,50% 100%);border-bottom:3px solid var(--edge)}
+.env small{display:block;font-weight:800;color:var(--mute);font-size:13px}
+.env b{display:block;font-family:Montserrat,sans-serif;font-size:clamp(24px,6vw,34px);line-height:1.1;margin-top:4px;color:var(--mute)}
+.env.full b{color:var(--ink)}.env.full:after{content:'';position:absolute;left:50%;top:30px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:var(--r);border:3px solid var(--edge)}
+.env.seal{animation:seal .45s cubic-bezier(.2,.8,.2,1.4)}
+@keyframes seal{30%{transform:scale(.94) rotate(-1.5deg)}}
+#sPlay.one .env{display:block}#sPlay.one #gMine,#sPlay.one #gMineL{display:none}#sPlay.one .tbar i{background:var(--b)}#sPlay.one .theme{color:var(--b)}
+.rows.one .row{position:relative}.rows.one.rv .row{animation:flip .55s both;animation-delay:calc(var(--i)*.4s);transform-origin:50% 0}
+@keyframes flip{from{transform:perspective(600px) rotateX(-90deg);opacity:0}}
+.rows.one .row.uniq:after,.rows.one .row.dup:after{position:absolute;right:58px;top:50%;font-family:Montserrat,sans-serif;font-weight:900;font-size:13px;border:3px solid currentColor;border-radius:8px;padding:1px 6px;transform:translateY(-50%) rotate(-8deg)}
+.rows.one.rv .row.uniq:after,.rows.one.rv .row.dup:after{animation:stamp .3s both;animation-delay:calc(var(--i)*.4s + .45s)}
+.rows.one .row.uniq:after{content:'ТЕК СЕН!';color:#fff}.rows.one .row.dup .tag,.rows.one .row.uniq .who::before{display:none}.rows.one .row.dup:after{content:'ҚАЙТАЛАНДЫ';color:var(--r)}
+.rows.one.rv .row.dup{animation:flip .55s both,shk .35s both;animation-delay:calc(var(--i)*.4s),calc(var(--i)*.4s + .5s)}
+@keyframes stamp{from{transform:translateY(-50%) rotate(-8deg) scale(2.4);opacity:0}}
 .res{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;padding-block:12px 48px;align-items:start}
 .res h2{font-size:clamp(30px,5vw,48px);margin:4px 0 16px}
 .rows{display:grid;gap:10px}
@@ -750,7 +803,7 @@ function near(th,raw){const n=norm(raw),L=n.length;if(L<3)return[];const mx=L<5?
 const VOTE_SECS=30,MAXP=20,BLZ=10;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const SCR=['sHome','sLobby','sPass','sPlay','sRes','sEnd','sSetup','sVote','sArc'];
+const SCR=['sHome','sMode','sLobby','sPass','sPlay','sRes','sEnd','sSetup','sVote','sArc'];
 function show(id){SCR.forEach(s=>$(s).classList.toggle('hide',s!==id));window.scrollTo(0,0)}
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 function shuffle(n){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -838,7 +891,8 @@ function renderRes(o){ // o:{round,R,th,rows,gain,names,total,me,isHost,last,tm}
   const th=TH[o.th];
   $('rRound').textContent=`Раунд ${o.round} / ${o.R}`;
   $('rTheme').textContent=th.t;$('rFact').textContent=th.f;
-  $('rRows').innerHTML=o.rows.length?o.rows.map(r=>{const name=typeof r[0]==='number'?th.e[r[0]].name:r[0];const f=r[3];return`<div class="row ${f&1?'uniq':''} ${f&4?'no':''} ${f&16?'dup':''}"><b>${esc(name)}${f&2?'<span class="tag">дауыспен</span>':''}${f&4?'<span class="tag">өтпеді</span>':''}${f&16?'<span class="tag">қайталанды</span>':''}</b><span class="who">${bits(r[1]).map(i=>dot(i)+esc(o.names[i])).join(', ')}</span><span class="p">+${r[2]}</span></div>`}).join(''):'<p style="font-weight:800">Бұл раундта ешкім жауап бермеді.</p>';
+  $('rRows').classList.toggle('one',o.md===3);$('rRows').classList.toggle('rv',o.round+'|'+o.th+'|'+o.total.join()!==resKey);
+  $('rRows').innerHTML=o.rows.length?o.rows.map((r,ri)=>{const name=typeof r[0]==='number'?th.e[r[0]].name:r[0];const f=r[3];return`<div class="row ${f&1?'uniq':''} ${f&4?'no':''} ${f&16?'dup':''}" style="--i:${ri}"><b>${esc(name)}${f&2?'<span class="tag">дауыспен</span>':''}${f&4?'<span class="tag">өтпеді</span>':''}${f&16?'<span class="tag">қайталанды</span>':''}</b><span class="who">${bits(r[1]).map(i=>dot(i)+esc(o.names[i])).join(', ')}</span><span class="p">+${r[2]}</span></div>`}).join(''):'<p style="font-weight:800">Бұл раундта ешкім жауап бермеді.</p>';
   const ord=o.names.map((n,i)=>i).sort((a,b)=>o.total[b]-o.total[a]),mx=Math.max(1,...o.total);
   let tb='';if(o.tm){const tt=[0,0],tg=[0,0];o.names.forEach((n,i)=>{tt[o.tm[i]||0]+=o.total[i];tg[o.tm[i]||0]+=o.gain[i]||0});const tx=Math.max(1,...tt);
     tb=[0,1].map(t=>`<div class="brow"><span style="color:var(--${t?'b':'r'})">${TEAMS[t]} <span class="g">+${tg[t]}</span></span><div><i style="width:${tt[t]/tx*100}%;background:var(--${t?'b':'r'})"></i></div><span>${tt[t]}</span></div>`).join('')+'<div class="bsep"></div>'}
@@ -888,7 +942,7 @@ function renderEnd(names,total,tm){
 /* ---------- жауап жазу экраны ---------- */
 let P=null,tick=null; // P:{th, ans:[], onAns, endsAt()}
 function startPlay(o){
-  P=o;P.ans=o.init?o.init.a.slice():[];P.u=o.init?o.init.u.slice():[];hideSug();const th=TH[o.th];
+  P=o;$('sPlay').classList.toggle('one',!!o.single);$('gEnvT').textContent='Әзірге бос';$('gEnv').classList.remove('full','seal');P.ans=o.init?o.init.a.slice():[];P.u=o.init?o.init.u.slice():[];hideSug();const th=TH[o.th];
   $('gRound').innerHTML=esc(o.label)+(o.team!=null?`<span class="tb t${o.team}">${TEAMS[o.team]}</span>`:'');$('gFeed').innerHTML='';
   $('gIn').placeholder=o.single?'Бір ғана жауап — ең сирегін жаз':'Жаз да, Enter бас';$('gTheme').textContent=th.t;$('gMine').innerHTML='';$('gMineL').textContent='';
   $('gMsg').textContent='';$('gIn').value='';$('gForm').classList.remove('hide');$('gDone').classList.add('hide');$('gLive').innerHTML='';$('gSkip').classList.toggle('hide',!o.canSkip);
@@ -900,7 +954,8 @@ function msg(t,bad){$('gMsg').textContent=t;$('gMsg').className='msg'+(bad?' bad
 function hideSug(){$('gSug').classList.add('hide');$('gSug').innerHTML=''}
 function drawMine(){const old=P.shown||new Set(),nw=x=>old.has(x)?'':' nw';P.shown=new Set([...P.u,...P.ans]);const q=P.u.map(x=>`<span class="chip q${nw(x)}">${esc(x)} ?</span>`),a=P.ans.map(k=>`<span class="chip${nw(k)}">${esc(TH[P.th].e[k].name)}</span>`),n=q.length+a.length;
   $('gMine').innerHTML=q.reverse().concat(a.reverse()).join('');$('gMineL').textContent=n?(P.single?'Сенің жауабың':`Сенің жауаптарың · ${n}`):''}
-function pushAns(){drawMine();P.onAns&&P.onAns(P.ans,P.u)}
+function drawEnv(){if(!P||!P.single)return;const t=P.ans.length?TH[P.th].e[P.ans[0]].name:P.u[0]||'',e=$('gEnv');if($('gEnvT').textContent===(t||'Әзірге бос'))return;$('gEnvT').textContent=t||'Әзірге бос';e.classList.toggle('full',!!t);e.classList.remove('seal');if(t){void e.offsetWidth;e.classList.add('seal')}}
+function pushAns(){drawMine();drawEnv();P.onAns&&P.onAns(P.ans,P.u)}
 function addAns(k,v){
   const en=TH[P.th].e[k];
   if(P.single){P.ans=[k];P.u=[];SFX.play('ok',en.fx?3:en.tr);msg(`Қабылданды${v&&!en.keys.includes(norm(v))?': '+en.name:''}. Уақыт біткенше ауыстыра аласың.`);pushAns();return}
@@ -935,7 +990,8 @@ const MODES=[
 const TEAMS=['Қызылдар','Көктер'];
 let curMd=Math.min(3,Math.max(0,+store.get('sirek-md')||0));
 function renderMds(){
-  document.querySelectorAll('.mds').forEach(el=>el.innerHTML=MODES.map((m,i)=>`<button type="button" data-md="${i}" class="${i===curMd?'on':''}" aria-pressed="${i===curMd}">${m.n}<small>${m.s}</small></button>`).join(''));
+  const ml=curMd===3?[3]:[0,1,2]; // Жалғыз жауап — бөлек ойын, басқа режимдермен араласпайды
+  document.querySelectorAll('.mds').forEach(el=>{el.classList.toggle('one',ml.length<2);el.innerHTML=ml.map(i=>`<button type="button" data-md="${i}" class="${i===curMd?'on':''}" aria-pressed="${i===curMd}">${MODES[i].n}<small>${MODES[i].s}</small></button>`).join('')});
   ['hMdD','lMdD','sMdD'].forEach(id=>$(id).textContent=MODES[curMd].d+(id==='sMdD'&&curMd===2?' Тізімде тақ орындағылар — Қызылдар, жұптағылар — Көктер.':''));
   const fx=MODES[curMd].sec;['l','s'].forEach(p=>{$(p+'SecW').classList.toggle('hide',!!fx);$(p+'SecN').classList.toggle('hide',!fx);$(p+'SecN').textContent=fx?`Раундтағы уақыт: ${fx} секунд`:''});
 }
@@ -971,7 +1027,7 @@ function localResults(){
 }
 function localFinish(items,acc){
   const s=score(L.answers,L.th,items,acc,{md:L.md,tm:L.tm});s.gain.forEach((g,i)=>L.total[i]+=g);
-  renderRes({round:L.round,R:L.R,th:L.th,rows:s.rows,gain:s.gain,names:L.names,total:L.total,me:-1,isHost:true,last:L.round>=L.R,tm:L.md===2?L.tm:null});
+  renderRes({round:L.round,R:L.R,th:L.th,rows:s.rows,gain:s.gain,names:L.names,total:L.total,me:-1,isHost:true,last:L.round>=L.R,tm:L.md===2?L.tm:null,md:L.md});
 }
 
 /* ---------- ХАБАР ЖЕТКІЗУ: екі ашық MQTT сервері қатар ---------- */
@@ -1281,7 +1337,7 @@ function render(){
     if(st.vy&&st.vn)voteTally(st.vy,st.vn,st.nm);
   }else if(st.ph==='res'&&st.res){
     clearInterval(tick);clearInterval(vtick);
-    renderRes({round:st.round,R:st.R,th:st.th,rows:st.res.rows,gain:st.res.gain,names:st.nm,total:st.total,me:myIdx,isHost,last:st.round>=st.R,tm:st.md===2?st.tm:null});
+    renderRes({round:st.round,R:st.R,th:st.th,rows:st.res.rows,gain:st.res.gain,names:st.nm,total:st.total,me:myIdx,isHost,last:st.round>=st.R,tm:st.md===2?st.tm:null,md:st.md});
     const rk='r'+gid+st.round;if(st.md===1&&st.round<st.R){if(bzKey!==rk){bzKey=rk;bzEnd=Date.now()+(isHost?Math.max(0,H.resAt+BLZ*1000-Date.now()):BLZ*1000-500);clearInterval(bzT);
       const up=()=>{const s=Math.max(0,Math.ceil((bzEnd-Date.now())/1000));$('rNext').textContent=`Келесі раунд · ${s}`;$('rWait').textContent=`Келесі раунд ${s} секундтан кейін…`;if(!s||S!==st&&S.ph!=='res')clearInterval(bzT)};up();bzT=setInterval(up,250)}}
     else{clearInterval(bzT);$('rWait').textContent='Жүргізуші келесі раундты ашады…'}
@@ -1368,6 +1424,13 @@ document.addEventListener('visibilitychange',()=>{if(!AR||!AR.on)return;AR.pause
 arcHomeBtn();
 
 $('bCreate').addEventListener('click',()=>enterRoom(newCode(),true));
+function openGame(g){const one=g==='one';if(one)setMd(3);else if(curMd===3)setMd(0);
+  $('sMode').querySelector('.gpage').classList.toggle('one',one);$('mSirek').classList.toggle('hide',one);$('mOne').classList.toggle('hide',!one);
+  $('mKick').textContent=one?'Достармен · 2–20 ойыншы':'Достармен · 2–20 ойыншы';$('mT').textContent=one?'Жалғыз жауап':'Сирек';
+  $('mP').textContent=one?'Әркім бір ғана жауап береді. Ең сирегін тап: басқа ешкім ойламаған жауап қана ұпай әкеледі.':'Тақырып шығады, бәрің бір уақытта жазасыңдар. Режимді таңда да, достарыңды шақыр.';
+  $('mBadge').innerHTML=one?document.querySelector('.g-one .gi').innerHTML:'С<span style="color:var(--y)">.</span>';show('sMode')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-game]');if(b)openGame(b.dataset.game)});
+$('mBack').addEventListener('click',()=>show('sHome'));
 $('joinForm').addEventListener('submit',e=>{e.preventDefault();const c=$('joinCode').value.replace(/\D/g,'');if(!/^[0-9]{4}$/.test(c)){$('homeMsg').textContent='Код 4 цифрдан тұрады.';return}enterRoom(c,false)});
 }
 </script>
