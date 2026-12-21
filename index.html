@@ -458,7 +458,7 @@ html{overscroll-behavior-y:contain}.inrow button{flex:none}@media(max-width:520p
     </div><div id="aCtl">
     <div class="lbl" id="aLbl">Тақырып</div>
     <h2 class="atheme" id="aTheme"></h2>
-    <p class="ahint">Жиі <b>+6с</b> · Орташа <b>+7с</b> · Сирек <b>+9с</b> · Қате <b>−2с</b><span class="acombo hide" id="aCombo"></span></p>
+    <p class="ahint">Жиі <b>+6с</b> · Орташа <b>+7с</b> · Сирек <b>+9с</b> · Өткізу <b>−3с</b><span class="acombo hide" id="aCombo"></span></p>
     <form id="aForm" class="inrow" autocomplete="off"><input id="aIn" placeholder="Жаз да, Enter бас" enterkeyhint="send" autocapitalize="sentences"><button class="go">→</button></form>
     <p class="msg" id="aMsg" role="status"></p>
     <div class="mine" id="aMine"></div>
@@ -1427,7 +1427,7 @@ $('nSnd').addEventListener('click',()=>{SFX.toggle();sndUi()});sndUi();
 // Дұрыс жауап қызды алға серпеді, қате — жігітті жақындатады. Жетсе — қызды өз атына мінгізіп алады.
 // ARC_TOPIC — тақырыпты жабуға керек ұпай: жиі 1, орташа 2, сирек 3 (комбосыз), сирек білген тезірек өтеді
 // телефонда бір жауап жазуға ~5–7 с кетеді, сондықтан жиі жауаптың өзі жоғалған уақытты дерлік қайтарады
-const ARC_MAX=45,ARC_START=30,ARC_TOPIC=8,ARC_ADD=[0,6,7,9],ARC_BAD=2,ARC_SKIP=3,ARC_BONUS=6;
+const ARC_MAX=45,ARC_START=30,ARC_TOPIC=8,ARC_ADD=[0,6,7,9],ARC_SKIP=3,ARC_BONUS=6;
 let AR=null;
 function arcBest(){return store.get('sirek-arc')||{s:0,d:0}}
 function arcHomeBtn(){const b=arcBest();$('bArcS').textContent=b.s?`Рекордың: ${b.s} ұпай · ${b.d} км`:'Жалғыз ойна · жігітке жеткізбе'}
@@ -1464,8 +1464,8 @@ function arcCombo(){const c=$('aCombo'),m=AR.combo>=6?3:AR.combo>=3?2:1;c.classL
 $('aForm').addEventListener('submit',e=>{e.preventDefault();if(!AR||!AR.on)return;const inp=$('aIn');inp.focus();const v=inp.value.trim();if(!v)return;inp.value='';
   const th=TH[AR.th],k=find(th,v);
   if(k<0){if(norm(v).length<2){arcMsg('Тым қысқа.',true);SFX.play('bad');return}
-    AR.combo=0;arcCombo();arcAdd(-ARC_BAD);arcFly('−'+ARC_BAD+'с','r');arcHit();SFX.play('hit');
-    const c=near(th,v);arcMsg(c.length?`Тізімде жоқ. Мүмкін, «${th.e[c[0]].name}»?`:'Тізімде жоқ — жігіт жақындады!',true);return}
+    AR.combo=0;arcCombo();arcHit();SFX.play('bad'); // қате жауапқа уақыт алынбайды (иесінің шешімі), тек комбо үзіледі
+    const c=near(th,v);arcMsg(c.length?`Тізімде жоқ. Мүмкін, «${th.e[c[0]].name}»?`:'Тізімде жоқ.',true);return}
   if(AR.found.includes(k)){arcMsg(`«${th.e[k].name}» жазып қойдың.`,true);SFX.play('bad');return}
   const en=th.e[k],tr=en.fx?3:en.tr,add=ARC_ADD[tr];AR.found.push(k);AR.ans++;AR.tp+=en.fx||tr;arcLbl();AR.combo++;const m=arcCombo(),pt=(en.fx||tr)*m;AR.score+=pt;
   arcAdd(add);arcDash();arcFly('+'+add+'с','g');SFX.play('ok',tr);SFX.play('dash');if(m>1&&AR.combo%3===0)SFX.play('combo',m);
